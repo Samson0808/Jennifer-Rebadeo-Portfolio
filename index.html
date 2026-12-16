@@ -9,6 +9,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="contact-form.css">
   <script type="module" src="https://cdn.jsdelivr.net/npm/@google/model-viewer@3.5.0/dist/model-viewer.min.js"></script>
   <link rel="icon" type="image/png" sizes="32x32" href="images/favicon-32.png"><link rel="apple-touch-icon" href="images/apple-touch-icon.png">
 </head>
@@ -198,13 +199,15 @@
     <section class="contact-section" id="contact">
       <div class="section-wrap section-pad contact-layout">
         <div class="contact-copy reveal"><div class="eyebrow">08 / START A CONVERSATION</div><h2>Have a project<br>in <em>mind?</em></h2><p>For engineering, drafting, 3D visualization, or property inquiries, send a message with a few details.</p><div class="contact-detail"><span>PHONE</span><b>09692248655</b></div>
-        <div class="contact-detail"><span>EMAIL</span><b>jennifer.rebadeo@gmail.com</b></div><div class="contact-detail"><span>LOCATION</span><b>Calabanga, Camarines Sur, Philippines</b></div><div class="contact-detail"><span>REAL ESTATE AFFILIATION</span><b>Move-In Realty Corporation</b><small>Property inquiries accepted nationwide.</small><a class="text-link" href="https://moveinexpertsph.com/" target="_blank" rel="noopener">Company website ↗</a></div></div>
-        <form class="contact-form reveal" id="contactForm">
-          <div class="form-row"><label>Your name<input required name="name" placeholder="Full name"></label><label>Email address<input required type="email" name="email" placeholder="you@example.com"></label></div>
+        <div class="contact-detail"><span>EMAIL</span><b><a class="contact-email" href="mailto:jennifer.rebadeo@gmail.com">jennifer.rebadeo@gmail.com</a></b></div><div class="contact-detail"><span>LOCATION</span><b>Calabanga, Camarines Sur, Philippines</b></div><div class="contact-detail"><span>REAL ESTATE AFFILIATION</span><b>Move-In Realty Corporation</b><small>Property inquiries accepted nationwide.</small><a class="text-link" href="https://moveinexpertsph.com/" target="_blank" rel="noopener">Company website ↗</a></div></div>
+        <form class="contact-form reveal" id="contactForm" action="https://formsubmit.co/jennifer.rebadeo@gmail.com" method="POST">
+          <div class="form-row"><label>Your name<input required name="name" autocomplete="name" placeholder="Full name"></label><label>Email address<input required type="email" name="email" autocomplete="email" placeholder="you@example.com"></label></div>
+          <input type="hidden" name="_subject" value="Portfolio inquiry — Jennifer Rebadeo">
+          <input type="hidden" name="_template" value="table">
           <label>I'm interested in<select name="interest"><option>Structural engineering</option><option>Construction estimate / estimator demo</option><option>CAD drafting / 3D modeling</option><option>Real estate / property inquiry</option><option>Other collaboration</option></select></label>
           <label>Project details<textarea required name="message" rows="5" placeholder="Tell me briefly about your project or inquiry..."></textarea></label>
-          <button class="button button-primary submit-button" type="submit">Prepare inquiry email <span>↗</span></button>
-          <p class="form-note" id="formNote">This form opens your email application with the message prepared.</p>
+          <button class="button button-primary submit-button" type="submit"><span data-submit-label>Send inquiry</span><span aria-hidden="true">↗</span></button>
+          <p class="form-note" id="formNote" role="status" aria-live="polite">FormSubmit delivers your message to Jennifer and retains submissions for up to 30 days. Please avoid sharing confidential project information.</p>
         </form>
       </div>
     </section>

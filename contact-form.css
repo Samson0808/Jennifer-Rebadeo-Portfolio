@@ -1,0 +1,49 @@
+.contact-form .form-note {
+  color: var(--muted);
+  font-size: 12px;
+  line-height: 1.65;
+  letter-spacing: 0;
+  max-width: 70ch;
+}
+
+.submit-button [data-submit-label] {
+  font-size: inherit;
+}
+
+.contact-form .submit-button:disabled {
+  cursor: wait;
+  opacity: 0.7;
+  transform: none;
+}
+
+.contact-form .submit-button:disabled:hover {
+  background: var(--blue);
+}
+
+.contact-form input:focus-visible,
+.contact-form select:focus-visible,
+.contact-form textarea:focus-visible {
+  outline: 2px solid var(--blue);
+  outline-offset: 3px;
+}
+
+.contact-email {
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+
+@media (max-width: 600px) {
+  .contact-form input,
+  .contact-form select,
+  .contact-form textarea {
+    font-size: 16px;
+  }
+
+  .contact-form .submit-button {
+    min-height: 44px;
+  }
+
+  .contact-form .form-note {
+    font-size: 14px;
+  }
+}

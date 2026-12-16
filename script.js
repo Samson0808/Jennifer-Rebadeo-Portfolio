@@ -148,19 +148,61 @@ tabs.forEach(tab => tab.addEventListener("click", () => {
   document.getElementById("stressPulse").innerHTML = `<circle cx="${cx}" cy="${cy}" r="10"/>`;
 }));
 
-// Contact form: mailto handoff; no form data is sent to a server.
-document.getElementById("contactForm").addEventListener("submit", event => {
+// Contact form: FormSubmit delivers inquiries to the portfolio owner's email.
+const contactForm = document.getElementById("contactForm");
+const formNote = document.getElementById("formNote");
+const submitButton = contactForm.querySelector(".submit-button");
+const submitButtonLabel = submitButton.querySelector("[data-submit-label]");
+contactForm.addEventListener("submit", async event => {
   event.preventDefault();
-  const form = new FormData(event.currentTarget);
-  const subject = encodeURIComponent(`JHR Portfolio Inquiry — ${form.get("interest")}`);
-  const body = encodeURIComponent(
-    `Name: ${form.get("name")}\nEmail: ${form.get("email")}\nInterest: ${form.get("interest")}\n\nProject details:\n${form.get("message")}`
-  );
-  if (CONTACT_EMAIL === "your.email@example.com") {
-    document.getElementById("formNote").textContent = "Setup required: open script.js and replace CONTACT_EMAIL with your real professional email address, then submit again.";
+  if (contactForm.dataset.submitting === "true") {
     return;
   }
-  window.location.href = `mailto:${CONTACT_EMAIL}?subject=${subject}&body=${body}`;
+  contactForm.dataset.submitting = "true";
+  contactForm.setAttribute("aria-busy", "true");
+  submitButton.disabled = true;
+  submitButtonLabel.textContent = "Sending…";
+  formNote.textContent = "Sending your inquiry…";
+
+  const submission = Object.fromEntries(new FormData(contactForm).entries());
+  submission._subject = `JHR Portfolio inquiry — ${submission.interest}`;
+  const controller = new AbortController();
+  const timeoutId = window.setTimeout(() => controller.abort(), 20000);
+
+  try {
+    const response = await fetch(`https://formsubmit.co/ajax/${CONTACT_EMAIL}`, {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json",
+        Accept: "application/json"
+      },
+      signal: controller.signal,
+      body: JSON.stringify(submission)
+    });
+    const result = await response.json();
+    if (!response.ok || (result.success !== true && result.success !== "true")) {
+      const reason = typeof result.message === "string"
+        ? result.message
+        : "The email service could not accept your message.";
+      formNote.textContent = `Your inquiry was not sent: ${reason} Please try again or email ${CONTACT_EMAIL} directly.`;
+      return;
+    }
+
+    contactForm.reset();
+    formNote.textContent = "Your inquiry was submitted for delivery to Jennifer. She can reply to the email address you provided.";
+  } catch (error) {
+    console.error("Contact form submission failed:", error);
+    const reason = error && error.name === "AbortError"
+      ? "The request timed out."
+      : "Please check your connection.";
+    formNote.textContent = `Your inquiry could not be sent. ${reason} Try again or email ${CONTACT_EMAIL} directly.`;
+  } finally {
+    window.clearTimeout(timeoutId);
+    contactForm.dataset.submitting = "false";
+    contactForm.removeAttribute("aria-busy");
+    submitButton.disabled = false;
+    submitButtonLabel.textContent = "Send inquiry";
+  }
 });
 // Move-In Realty listings from listings.js (regenerate with: python scraper/scrape_listings.py)
 const propertyGrid = document.getElementById("propertyGrid");
