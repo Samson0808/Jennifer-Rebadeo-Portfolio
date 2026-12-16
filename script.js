@@ -167,7 +167,12 @@ contactForm.addEventListener("submit", async event => {
   const submission = Object.fromEntries(new FormData(contactForm).entries());
   submission._subject = `JHR Portfolio inquiry — ${submission.interest}`;
   const controller = new AbortController();
-  const timeoutId = window.setTimeout(() => controller.abort(), 20000);
+  const slowNoticeId = window.setTimeout(() => {
+    if (contactForm.dataset.submitting === "true") {
+      formNote.textContent = "The email service is taking longer than usual. Please keep this page open.";
+    }
+  }, 15000);
+  const timeoutId = window.setTimeout(() => controller.abort(), 60000);
 
   try {
     const response = await fetch(`https://formsubmit.co/ajax/${CONTACT_EMAIL}`, {
@@ -193,11 +198,12 @@ contactForm.addEventListener("submit", async event => {
   } catch (error) {
     console.error("Contact form submission failed:", error);
     const reason = error && error.name === "AbortError"
-      ? "The request timed out."
-      : "Please check your connection.";
-    formNote.textContent = `Your inquiry could not be sent. ${reason} Try again or email ${CONTACT_EMAIL} directly.`;
+      ? "The email service did not respond within one minute."
+      : "The connection ended before delivery could be confirmed.";
+    formNote.textContent = `We couldn't confirm delivery. ${reason} Your inquiry may still have been sent, so please avoid resubmitting immediately. If needed, email ${CONTACT_EMAIL} directly.`;
   } finally {
     window.clearTimeout(timeoutId);
+    window.clearTimeout(slowNoticeId);
     contactForm.dataset.submitting = "false";
     contactForm.removeAttribute("aria-busy");
     submitButton.disabled = false;
