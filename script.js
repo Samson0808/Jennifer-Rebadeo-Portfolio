@@ -19,6 +19,14 @@ mainNav.querySelectorAll("a").forEach(a => a.addEventListener("click", () => {
   menuToggle.setAttribute("aria-expanded", "false");
 }));
 
+const toolMarquee = document.querySelector(".tool-marquee");
+const toolMarqueeToggle = document.getElementById("toolMarqueeToggle");
+toolMarqueeToggle.addEventListener("click", () => {
+  const isPaused = toolMarquee.classList.toggle("is-paused");
+  toolMarqueeToggle.textContent = isPaused ? "Resume" : "Pause";
+  toolMarqueeToggle.setAttribute("aria-label", isPaused ? "Resume logo motion" : "Pause logo motion");
+});
+
 // Reveal sections as they enter the viewport.
 const revealObserver = new IntersectionObserver(entries => {
   entries.forEach(entry => {

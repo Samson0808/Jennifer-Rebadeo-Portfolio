@@ -9,6 +9,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="tool-marquee.css">
   <link rel="stylesheet" href="contact-form.css">
   <script type="module" src="https://cdn.jsdelivr.net/npm/@google/model-viewer@3.5.0/dist/model-viewer.min.js"></script>
   <link rel="icon" type="image/png" sizes="32x32" href="images/favicon-32.png"><link rel="apple-touch-icon" href="images/apple-touch-icon.png">
@@ -25,6 +26,37 @@
   </header>
 
   <main>
+    <section class="tool-marquee" aria-labelledby="toolMarqueeTitle">
+      <h2 class="tool-marquee__sr-only" id="toolMarqueeTitle">Software and platforms in my workflow</h2>
+      <p class="tool-marquee__label" aria-hidden="true">TOOLS / PLATFORMS</p>
+      <div class="tool-marquee__viewport">
+        <div class="tool-marquee__track" id="toolMarqueeTrack">
+          <ul class="tool-marquee__group">
+            <li><span class="tool-marquee__mark tool-marquee__mark--autocad" aria-hidden="true">A</span><span>AutoCAD</span></li>
+            <li><span class="tool-marquee__mark tool-marquee__mark--staad" aria-hidden="true">S</span><span>STAAD.Pro</span></li>
+            <li><span class="tool-marquee__mark tool-marquee__mark--sketchup" aria-hidden="true">SU</span><span>SketchUp</span></li>
+            <li><span class="tool-marquee__mark tool-marquee__mark--planswift" aria-hidden="true">P</span><span>PlanSwift</span></li>
+            <li><span class="tool-marquee__mark tool-marquee__mark--revit" aria-hidden="true">R</span><span>Revit</span></li>
+            <li><span class="tool-marquee__microsoft-mark" aria-hidden="true"><i></i><i></i><i></i><i></i></span><span>Microsoft Suite</span></li>
+            <li><img class="tool-marquee__brand-image" src="images/logo-jr.webp" alt="" width="28" height="28"><span>JHR Structure</span></li>
+            <li><span class="tool-marquee__mark tool-marquee__mark--etabs" aria-hidden="true">E</span><span>ETABS</span></li>
+            <li><span class="tool-marquee__mark tool-marquee__mark--movein" aria-hidden="true">MI</span><span>Move-In Realty</span></li>
+          </ul>
+          <ul class="tool-marquee__group" aria-hidden="true">
+            <li><span class="tool-marquee__mark tool-marquee__mark--autocad">A</span><span>AutoCAD</span></li>
+            <li><span class="tool-marquee__mark tool-marquee__mark--staad">S</span><span>STAAD.Pro</span></li>
+            <li><span class="tool-marquee__mark tool-marquee__mark--sketchup">SU</span><span>SketchUp</span></li>
+            <li><span class="tool-marquee__mark tool-marquee__mark--planswift">P</span><span>PlanSwift</span></li>
+            <li><span class="tool-marquee__mark tool-marquee__mark--revit">R</span><span>Revit</span></li>
+            <li><span class="tool-marquee__microsoft-mark"><i></i><i></i><i></i><i></i></span><span>Microsoft Suite</span></li>
+            <li><img class="tool-marquee__brand-image" src="images/logo-jr.webp" alt="" width="28" height="28"><span>JHR Structure</span></li>
+            <li><span class="tool-marquee__mark tool-marquee__mark--etabs">E</span><span>ETABS</span></li>
+            <li><span class="tool-marquee__mark tool-marquee__mark--movein">MI</span><span>Move-In Realty</span></li>
+          </ul>
+        </div>
+      </div>
+      <button class="tool-marquee__toggle" id="toolMarqueeToggle" type="button" aria-controls="toolMarqueeTrack" aria-label="Pause logo motion">Pause</button>
+    </section>
     <section class="hero section-wrap" id="home">
       <div class="hero-grid"></div>
       <div class="hero-copy reveal">
