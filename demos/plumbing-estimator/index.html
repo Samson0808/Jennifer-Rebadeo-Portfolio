@@ -1,0 +1,1045 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Plumbing Estimator — by Jennifer Rebadeo</title>
+<meta name="description" content="Plumbing design and estimate: fixture units, water supply, drainage and vents, storm drain, septic tank, tanks and pump — per the Revised National Plumbing Code of the Philippines and Fajardo.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Sans:ital,wght@0,400;0,500;0,700;1,400&display=swap" rel="stylesheet">
+<style>
+  :root{ --bg:#101820; --card:rgba(255,255,255,.04); --line:rgba(255,255,255,.12); --ink:#f2f6fa; --mut:#a9bccb; --acc:#3fa7d6; --acc2:#bfe3f2; --ok:#2d9e6b; --rust:#c0440e; }
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{background:var(--bg);color:var(--ink);font:16px/1.55 "DM Sans","Segoe UI",system-ui,sans-serif;
+    background-image:repeating-linear-gradient(0deg,transparent,transparent 39px,rgba(255,255,255,.025) 39px,rgba(255,255,255,.025) 40px),repeating-linear-gradient(90deg,transparent,transparent 39px,rgba(255,255,255,.025) 39px,rgba(255,255,255,.025) 40px)}
+  a{color:var(--acc)}
+  .stripe{height:8px;background:repeating-linear-gradient(45deg,#1f6fb2 0 14px,#101820 14px 28px)}
+  header{padding:48px 20px 28px;max-width:1080px;margin:0 auto}
+  .byline{color:var(--acc);text-transform:uppercase;letter-spacing:.22em;font-size:.78rem;font-weight:700}
+  h1{font-size:clamp(2rem,5vw,3.2rem);line-height:1.1;margin:.2em 0 .3em;font-family:"Bebas Neue","DM Sans",sans-serif;letter-spacing:.01em}
+  h1 .thin{color:var(--mut);font-weight:300}
+  .lede{color:var(--mut);max-width:680px}
+  nav{position:sticky;top:0;z-index:5;background:rgba(16,24,32,.94);backdrop-filter:blur(6px);border-bottom:1px solid var(--line)}
+  nav .wrap{max-width:1080px;margin:0 auto;padding:0 12px;display:flex;gap:2px;overflow-x:auto}
+  nav button{all:unset;cursor:pointer;padding:14px 16px;color:var(--mut);font-weight:600;font-size:.92rem;white-space:nowrap;border-bottom:3px solid transparent}
+  nav button:hover{color:var(--ink)} nav button.on{color:var(--acc);border-bottom-color:var(--acc)}
+  main{max-width:1080px;margin:0 auto;padding:32px 16px 80px}
+  section{display:none} section.on{display:block} [hidden]{display:none!important}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:20px;margin-bottom:14px}
+  h2{font-size:1.35rem;margin-bottom:2px;font-family:"Bebas Neue","DM Sans",sans-serif;letter-spacing:.02em}
+  .src{color:var(--mut);font-size:.88rem;margin-bottom:16px} .src b{color:var(--acc2);font-weight:600}
+  .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px;margin-bottom:14px}
+  label{display:block;font-size:.78rem;font-weight:600;color:var(--mut);text-transform:uppercase;letter-spacing:.07em;margin-bottom:5px}
+  input,select{width:100%;background:var(--acc2);border:1px solid #6fb6d6;border-radius:8px;color:#0d1820;padding:10px 12px;font-size:1rem;font-weight:500;font-family:inherit}
+  input:focus,select:focus{outline:2px solid #1f6fb2;border-color:#1f6fb2}
+  .res{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin-top:6px}
+  .stat{background:rgba(255,255,255,.05);border:1px solid var(--line);border-left:4px solid var(--acc);border-radius:10px;padding:12px 16px}
+  .stat .v{font:26px/1.1 "Bebas Neue","DM Sans",sans-serif;color:var(--acc2);letter-spacing:.02em} .stat .u{font-size:.85rem;color:var(--mut)}
+  .stat.tot{border-left-color:var(--ok)} .stat.tot .v{color:#6de8b0} .stat.warn{border-left-color:var(--rust)} .stat.warn .v{color:#ff9d66}
+  .steps{margin-top:18px;background:rgba(0,0,0,.25);border:1px dashed var(--line);border-radius:10px;padding:16px 18px}
+  .steps h3{font-size:.78rem;color:var(--acc);letter-spacing:.18em;text-transform:uppercase;margin-bottom:8px}
+  .steps li{margin-left:18px;color:#dbe6ee;font-size:.92rem;padding:2px 0}
+  .tw{overflow-x:auto}
+  table{width:100%;border-collapse:collapse;font-size:.9rem;margin:8px 0 16px}
+  th,td{border:1px solid var(--line);padding:8px 10px;text-align:left} th{background:rgba(255,255,255,.06);color:var(--acc2)}
+  td.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+  table.ed td{padding:4px} table.ed input,table.ed select{padding:6px 8px;font-size:.9rem;min-width:64px}
+  .x{all:unset;cursor:pointer;color:var(--rust);font-weight:700;padding:0 8px}
+  .btn{all:unset;cursor:pointer;background:var(--ok);color:#0e2018;font-weight:700;padding:8px 14px;border-radius:8px;font-size:.9rem}
+  .btn.ghost{background:none;border:1px solid var(--line);color:var(--mut)}
+  label.btn:focus-within{outline:3px solid var(--acc);outline-offset:2px}
+  .fig{background:#fbfdff;border:1px solid var(--line);border-radius:12px;padding:10px 10px 4px;margin:16px 0 18px;box-shadow:6px 6px 0 #060a0e}
+  .fig svg{width:100%;height:auto;display:block}
+  .fig .cap{font-size:.7rem;color:#5d6b77;text-transform:uppercase;letter-spacing:.13em;text-align:center;padding:7px 0}
+  svg .d{font:11px "Segoe UI",sans-serif;fill:#3c4a56} svg .t{font:700 12px "Segoe UI",sans-serif;fill:#14202a} svg .m{font:italic 10px Georgia,serif;fill:#6b7b88}
+  .report{background:#fff;color:#1c2228;border:1px solid var(--line);border-radius:12px;padding:26px 30px 30px;box-shadow:6px 6px 0 #060a0e;overflow-x:auto}
+  .report .rhead{display:flex;justify-content:space-between;gap:18px;flex-wrap:wrap;border-bottom:3px double #7f8c97;padding-bottom:10px;margin-bottom:12px}
+  .report .prj{font:800 1.25rem "Segoe UI",sans-serif} .report .meta{text-align:right;font-size:.72rem;color:#4f5b65;line-height:1.7}
+  .report h3{font-size:.7rem;letter-spacing:.18em;color:#5b6772;margin:20px 0 6px}
+  .rpt th{background:#e9eef2;border:1px solid #98a4ae;padding:5px 7px;font-size:.66rem;letter-spacing:.06em;text-transform:uppercase;color:#2c3640}
+  .rpt td{border:1px solid #98a4ae;padding:4px 7px;color:#1c2228} .rpt td.c{text-align:center}
+  .rpt tr.sub td{background:#cfe6f2;font-weight:700} .rpt tr.grand td{background:#9fd0e8;font-weight:800;font-size:.9rem}
+  .rpt input{all:unset;width:80px;text-align:right;border-bottom:1px dashed #5a8fb0;font-variant-numeric:tabular-nums}
+  .rpt input:focus{background:#eaf6ff}
+  .report .foot{margin-top:12px;font-size:.7rem;color:#5b6772}
+  footer{border-top:1px solid var(--line);padding:26px 20px;text-align:center;color:var(--mut);font-size:.85rem} footer b{color:var(--acc)}
+  :focus-visible{outline:3px solid var(--acc)!important;outline-offset:2px}
+  .skip{position:absolute;left:-9999px;top:0;z-index:99;background:var(--acc);color:#0d1820;padding:10px 16px;font-weight:700} .skip:focus{left:0}
+  @page{size:A4 portrait;margin:14mm 12mm 16mm}
+  @media print{ body{background:#fff} .stripe,header,nav,footer,.noprint{display:none!important} body *{visibility:hidden}
+    #reportBox,#reportBox *{visibility:visible} #reportBox{position:absolute;left:0;top:0;width:100%} .report{box-shadow:none;border:none;padding:0}
+    .rpt tr{page-break-inside:avoid} .rpt th,.rpt tr.sub td,.rpt tr.grand td{-webkit-print-color-adjust:exact;print-color-adjust:exact} .fig{box-shadow:none;page-break-inside:avoid} }
+  .disclaim{max-width:760px;margin:16px 0 0;padding:12px 16px;border:1px solid var(--line,rgba(255,255,255,.14));border-left:4px solid var(--acc,#e8a33d);background:rgba(255,255,255,.04);color:var(--ink);font-size:.95rem;line-height:1.55}
+</style>
+<style>.demo-banner{position:sticky;top:0;z-index:99;background:#0d1b2a;color:#e8eef5;font:600 14px/1.5 "DM Sans",sans-serif;padding:10px 20px;border-bottom:2px solid #e8a33d}.demo-banner a{color:#ffc766}#tabs .demo-locked{font-style:italic}.demo-lock{text-align:center;padding:48px 24px}.demo-lock p{font-size:16px;max-width:52ch;margin:10px auto 0}.demo-lock a{color:inherit;font-weight:700}</style></head>
+<body><div class="demo-banner">PUBLIC DEMO · Tabs marked 🔒 are in the full version only. This demo runs on the built-in sample two-storey residence. Its rooms and fixtures are set on the locked first tab. <a href="../../index.html#contact">Request full access ↗</a> · <a href="../../index.html#tools">← Back to portfolio</a></div>
+<a class="skip" href="#calcmain">Skip to the calculators</a>
+<div class="stripe"></div>
+<header>
+  <div class="byline">Plumbing Design &amp; Estimating Toolkit </div>
+  <h1>Plumbing Estimator <span class="thin">by Jennifer Rebadeo</span></h1>
+  <p class="lede">List the fixtures on each floor and get the water supply and meter size, drainage stack, building drain and vents, storm drains, septic tank, water tanks and pump, and a bill of materials, sized by the <b>Revised National Plumbing Code of the Philippines</b>, with methods described in <b>Max B. Fajardo Jr., <i>Plumbing Design and Estimate</i></b>. Cited for reference; not affiliated with or endorsed by the authors or publishers. Every result shows its solution step by step.</p>
+  <div class="disclaim" role="note"><b>Disclaimer:</b> This tool provides <b>rough estimates based on textbook averages</b>. A licensed civil engineer (Engr. Jennifer H. Rebadeo) or architect must verify all quantities before purchasing materials or bidding on projects.</div>
+</header>
+
+<nav><div class="wrap" id="tabs">
+  <button data-s="fix" class="demo-locked" title="Full version only">🔒 Fixtures &amp; Loads</button>
+  <button data-s="model" class="demo-locked" title="Full version only">🔒 🏠 3D Model</button>
+  <button data-s="water" class="on">Water Supply</button>
+  <button data-s="drain">Drainage &amp; Vents</button>
+  <button data-s="storm">Storm Drain</button>
+  <button data-s="septic">Septic Tank</button>
+  <button data-s="tank">Tanks &amp; Pump</button>
+  <button data-s="sheet" class="demo-locked" title="Full version only">🔒 📋 Estimate Sheet</button>
+  <button data-s="ref" class="demo-locked" title="Full version only">🔒 References</button>
+</div></nav>
+
+<main id="calcmain">
+
+<!-- ================= FIXTURES ================= -->
+<section id="fix"><div class="card demo-lock"><h2>🔒 Fixtures   Loads</h2><p class="src">This part of the Plumbing Estimator is available in the full version only. <a href="../../index.html#contact">Contact Engr. Jennifer Rebadeo</a> for access or a walkthrough.</p></div><div hidden><button id="saveP"></button>
+<input id="openP" type="file">
+<button id="dxfP"></button>
+<button id="newP"></button>
+<span id="pMsg"></span>
+<input id="prj" data-k="prj">
+<input id="owner" data-k="owner">
+<input id="loc" data-k="loc">
+<input id="storey" data-k="storey" type="number" min="0" step="any">
+<table><tbody id="rmRows"></tbody></table>
+<button id="addRm"></button>
+<button id="autoArr"></button>
+<button id="addStack"></button>
+<button id="delStack"></button>
+<input id="olL" type="number" min="0" step="any">
+<input id="olW" type="number" min="0" step="any">
+<table><tbody id="fxRows"></tbody></table>
+<button id="addFx"></button>
+<div id="fxRes"></div>
+<select id="occType" data-k="occType"></select>
+<input id="males" data-k="males" type="number" min="0" step="1">
+<input id="females" data-k="females" type="number" min="0" step="1">
+<input id="units" data-k="units" type="number" min="0" step="1">
+<div id="minFx"></div>
+<div id="flBar"></div>
+<div id="planFig"></div>
+<div id="riserFig"></div></div></section>
+
+<!-- ================= 3D ================= -->
+<section id="model"><div class="card demo-lock"><h2>🔒 3D Model</h2><p class="src">This part of the Plumbing Estimator is available in the full version only. <a href="../../index.html#contact">Contact Engr. Jennifer Rebadeo</a> for access or a walkthrough.</p></div><div hidden><select id="v-fl" ><option value="all"></option></select>
+<input id="v-cut" type="range" min="0" max="1" step="0.05" value="0.4">
+<input id="v-drain" type="checkbox" checked>
+<input id="v-water" type="checkbox" checked>
+<button id="v-reset"></button>
+<button id="v-png"></button>
+<div id="v3d"></div></div></section>
+
+<!-- ================= WATER ================= -->
+<section id="water" class="on">
+  <div class="card">
+    <h2>Water meter &amp; building supply</h2>
+    <p class="src">Method: <b>RNPCP 609 &amp; Table 6-6</b>. Pick the street pressure range and the developed length from the meter to the farthest outlet; the smallest pipe whose column holds your fixture units is the size. Probable demand by <b>Hunter's curve</b> (flush tank or flush valve).</p>
+    <div class="grid">
+      <div><label for="press">Street pressure</label><select id="press" data-k="press"><option value="low">207–310 kPa (30–45 psi)</option><option value="mid">317–413 kPa (46–60 psi)</option><option value="high">over 413 kPa (over 60 psi)</option></select></div>
+      <div><label for="pmain">Pressure at the meter (kPa)</label><input id="pmain" data-k="pmain" type="number" min="0" step="any" placeholder="auto: low end of range"></div>
+      <div><label for="devlen">Developed length (m)</label><input id="devlen" data-k="devlen" type="number" min="0" step="any" placeholder="auto from layout"></div>
+    </div>
+    <div class="res" id="wRes"></div>
+    <div class="steps"><h3>Solution</h3><ol id="wSteps"></ol></div>
+  </div>
+</section>
+
+<!-- ================= DRAIN ================= -->
+<section id="drain">
+  <div class="card">
+    <h2>Soil &amp; waste stack, building drain, vents</h2>
+    <p class="src">Method: <b>RNPCP Table 7-5</b>. Horizontal capacity is for 2 % slope (20.9 mm/m); at 1 % it is × 0.8. No water closet on 51 or 65 mm pipe; a 76 mm pipe takes at most 4 water closets vertical, 3 horizontal. A vent is never under 32 mm nor under half the drain it serves.</p>
+    <div class="grid">
+      <div><label for="slope">Building drain slope</label><select id="slope" data-k="slope"><option value="0.02">2 % (20.9 mm/m)</option><option value="0.01">1 % (10.4 mm/m)</option></select></div>
+      <div><label for="cover">Building drain cover at the stack (m)</label><input id="cover" data-k="cover" type="number" min="0" step="any"></div>
+      <div><label for="ventlen">Vent developed length (m)</label><input id="ventlen" data-k="ventlen" type="number" min="0" step="any" placeholder="auto: height + 3 m"></div>
+    </div>
+    <div class="tw" id="dTable"></div>
+    <div class="res" id="dRes"></div>
+    <div class="steps"><h3>Solution</h3><ol id="dSteps"></ol></div>
+  </div>
+</section>
+
+<!-- ================= STORM ================= -->
+<section id="storm">
+  <div class="card">
+    <h2>Roof leaders &amp; storm drain</h2>
+    <p class="src">Method: <b>RNPCP Tables 11-1 and 11-2</b>, by horizontal projected roof area. Areas are proportional to rainfall; the Code uses <b>102 mm/hr for Metro Manila</b>. Roof water must not go to the septic tank (Fajardo Ch. 4).</p>
+    <div class="grid">
+      <div><label for="roof">Roof area (m²)</label><input id="roof" data-k="roof" type="number" min="0" step="any" placeholder="auto: outline + eaves"></div>
+      <div><label for="rain">Rainfall intensity (mm/hr)</label><input id="rain" data-k="rain" type="number" min="0" step="any"></div>
+      <div><label for="nlead">Number of downspouts</label><input id="nlead" data-k="nlead" type="number" min="1" step="1"></div>
+      <div><label for="sslope">Storm drain slope</label><select id="sslope" data-k="sslope"><option value="0.01">1 % (10.4 mm/m)</option><option value="0.02">2 % (20.9 mm/m)</option></select></div>
+    </div>
+    <div class="fig" id="sFig"></div>
+    <div class="res" id="sRes"></div>
+    <div class="steps"><h3>Solution</h3><ol id="sSteps"></ol></div>
+  </div>
+</section>
+
+<!-- ================= SEPTIC ================= -->
+<section id="septic">
+  <div class="card">
+    <h2>Septic tank</h2>
+    <p class="src">Method: <b>Fajardo Ch. 4-5</b> — liquid volume per person, 1.20 m width per 100 persons, liquid 1.20 m deep (1.50 m for big tanks), minimum 0.90 × 1.50 m, plus a leaching chamber half the digestion length (Fig. 4-9). Or the <b>sewage-flow method</b> (Illus. 4-3, Table 4-2): V = 1,125 + 0.75 Q gallons. Materials by the <a href="../construction-estimator/index.html">Construction Estimator</a>'s CHB and concrete methods.</p>
+    <div class="grid">
+      <div><label for="persons">Persons served</label><input id="persons" data-k="persons" type="number" min="0" step="1"></div>
+      <div><label for="stype">Building</label><select id="stype" data-k="stype"><option value="0.17">Residential — 0.17 m³/person (upper)</option><option value="0.14">Residential — 0.14 m³/person (lower)</option><option value="0.086">School / commercial / industrial — 0.086 m³ (upper)</option><option value="0.057">School / commercial / industrial — 0.057 m³ (lower)</option></select></div>
+      <div><label for="flowuse">Sewage flow use (Table 4-2)</label><select id="flowuse" data-k="flowuse"></select></div>
+    </div>
+    <div class="fig" id="tFig"></div>
+    <div class="res" id="tRes"></div>
+    <div class="steps"><h3>Solution</h3><ol id="tSteps"></ol></div>
+  </div>
+</section>
+
+<!-- ================= TANKS & PUMP ================= -->
+<section id="tank">
+  <div class="card">
+    <h2>Water tanks &amp; booster pump</h2>
+    <p class="src">Design practice from your workbook: daily use × 1.10, <b>roof tank 1 day</b>, <b>ground / cistern 2 days</b>. Pump flow = probable demand (Hunter's curve); head = static lift + friction allowance + pressure at the top fixture; brake hp = gpm × ft ÷ (3960 × efficiency).</p>
+    <div class="grid">
+      <div><label for="occ">Occupants</label><input id="occ" data-k="occ" type="number" min="0" step="1"></div>
+      <div><label for="lpd">Water use (L/person/day)</label><input id="lpd" data-k="lpd" type="number" min="0" step="any"></div>
+      <div><label for="lift">Static lift (m)</label><input id="lift" data-k="lift" type="number" min="0" step="any" placeholder="auto: floors × storey + 2 m"></div>
+      <div><label for="fric">Friction allowance (% of lift)</label><input id="fric" data-k="fric" type="number" min="0" step="any"></div>
+      <div><label for="resid">Pressure at top fixture (kPa)</label><input id="resid" data-k="resid" type="number" min="0" step="any"></div>
+      <div><label for="eff">Pump efficiency (%)</label><input id="eff" data-k="eff" type="number" min="0" step="any"></div>
+    </div>
+    <div class="res" id="kRes"></div>
+    <div class="steps"><h3>Solution</h3><ol id="kSteps"></ol></div>
+  </div>
+</section>
+
+<!-- ================= SHEET ================= -->
+<section id="sheet"><div class="card demo-lock"><h2>🔒 Estimate Sheet</h2><p class="src">This part of the Plumbing Estimator is available in the full version only. <a href="../../index.html#contact">Contact Engr. Jennifer Rebadeo</a> for access or a walkthrough.</p></div><div hidden><input id="bdl" data-k="bdl" type="number" min="0" step="any">
+<input id="bw" data-k="bw" type="number" min="0" step="any">
+<input id="bd" data-k="bd" type="number" min="0" step="any">
+<input id="sdl" data-k="sdl" type="number" min="0" step="any">
+<input id="fit" data-k="fit" type="number" min="0" step="any">
+<input id="labor" data-k="labor" type="number" min="0" step="any">
+<button id="printBtn"></button>
+<div id="reportBox"></div></div></section>
+
+<!-- ================= REFERENCES ================= -->
+<section id="ref"><div class="card demo-lock"><h2>🔒 References</h2><p class="src">This part of the Plumbing Estimator is available in the full version only. <a href="../../index.html#contact">Contact Engr. Jennifer Rebadeo</a> for access or a walkthrough.</p></div><div hidden><div id="tbFix"></div>
+<div id="tb75"></div>
+<select id="tb66p" ><option value="low"></option><option value="mid"></option><option value="high"></option></select>
+<div id="tb66"></div></div></section>
+</main>
+
+<footer>
+  <div class="stripe" style="margin:-26px -20px 26px;height:6px"></div>
+  <b>Plumbing Estimator</b> by Jennifer Rebadeo · Revised National Plumbing Code of the Philippines · methods described in Fajardo, <i>Plumbing Design and Estimate</i> · For study and preliminary estimates — plans must be signed and sealed by a Registered Master Plumber.
+ · Cited for reference; not affiliated with or endorsed by the authors or publishers.
+
+<script src="plumb.js"></script>
+<script src="../building-hub/building.js"></script>
+<script src="../construction-estimator/estimator.js"></script>
+<script>
+(function () {
+  'use strict';
+  var P = window.Plumb, CE = window.Estimator, $ = function (id) { return document.getElementById(id); };
+  var f = function (v, d) { return (+v).toLocaleString('en-US', { maximumFractionDigits: d == null ? 2 : d }); };
+  var esc = function (s) { return String(s == null ? '' : s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); };
+  var num = function (v) { v = parseFloat(v); return isFinite(v) && v > 0 ? v : 0; };
+  var li = function (a) { return a.filter(Boolean).map(function (s) { return '<li>' + esc(s) + '</li>'; }).join(''); };
+  var stats = function (a) { return a.map(function (s) { return '<div class="stat ' + (s[2] || '') + '"><div class="v">' + s[0] + '</div><div class="u">' + s[1] + '</div></div>'; }).join(''); };
+  var flName = function (n) { return +n === 1 ? 'GF' : n + 'F'; };
+  var mm = function (s) { return s ? s + ' mm' : '⚠ over table'; };
+
+  // ---------------- state ----------------
+  var DEF = {
+    prj: 'Two-Storey Residence', owner: '', loc: '', storey: 3,
+    rooms: [
+      { id: 'tb1', n: 'Toilet & bath', fl: 1, L: 2, W: 2.5, x: 0, y: 0 }, { id: 'kit', n: 'Kitchen', fl: 1, L: 3, W: 2.5, x: 2, y: 0 },
+      { id: 'lau', n: 'Laundry', fl: 1, L: 2, W: 2, x: 5, y: 0 },
+      { id: 'tb2', n: 'T&B — master', fl: 2, L: 2, W: 2.5, x: 0, y: 0 }, { id: 'tb3', n: 'T&B — bedroom 2', fl: 2, L: 2, W: 2.5, x: 2, y: 0 }],
+    fixtures: [
+      { fl: 1, k: 'wc', qty: 1, pub: 0, r: 'tb1' }, { fl: 1, k: 'lav', qty: 1, pub: 0, r: 'tb1' }, { fl: 1, k: 'shower', qty: 1, pub: 0, r: 'tb1' },
+      { fl: 1, k: 'floor', qty: 1, pub: 0, r: 'tb1' }, { fl: 1, k: 'sink', qty: 2, pub: 0, r: 'kit' }, { fl: 1, k: 'laundry', qty: 1, pub: 0, r: 'lau' },
+      { fl: 1, k: 'floor', qty: 1, pub: 0, r: 'lau' }, { fl: 1, k: 'hose', qty: 2, pub: 0, r: 'lau' },
+      { fl: 2, k: 'wc', qty: 1, pub: 0, r: 'tb2' }, { fl: 2, k: 'lav', qty: 1, pub: 0, r: 'tb2' }, { fl: 2, k: 'shower', qty: 1, pub: 0, r: 'tb2' }, { fl: 2, k: 'floor', qty: 1, pub: 0, r: 'tb2' },
+      { fl: 2, k: 'wc', qty: 1, pub: 0, r: 'tb3' }, { fl: 2, k: 'lav', qty: 1, pub: 0, r: 'tb3' }, { fl: 2, k: 'shower', qty: 1, pub: 0, r: 'tb3' }, { fl: 2, k: 'floor', qty: 1, pub: 0, r: 'tb3' }],
+    stacks: [], outline: null, meter: null, sept: null, outfall: null, vf: 1,
+    press: 'low', devlen: '', slope: '0.02', ventlen: '', roof: '', rain: 102, nlead: 2, sslope: '0.01',
+    persons: 8, stype: '0.17', flowuse: 'Single family dwelling', occ: 8, lpd: 200, lift: '', fric: 30, resid: 100, eff: 60,
+    bdl: '', bw: 3, bd: 2, sdl: '', fit: 10, labor: 40, prices: {}, pmain: '', occType: 'dwelling', males: 4, females: 4, units: 1, cover: 0.3
+  };
+  var S;
+  if (window.Building) Building.pull('demo.pe.v1', Building.toPlumbing); // opened from the building hub
+  try { S = JSON.parse(localStorage.getItem('demo.pe.v1')) || {}; } catch (e) { S = {}; }
+  Object.keys(DEF).forEach(function (k) { if (S[k] == null) S[k] = JSON.parse(JSON.stringify(DEF[k])); });
+  function save() { try { localStorage.setItem('demo.pe.v1', JSON.stringify(S)); } catch (e) {} }
+
+  // ---------------- tabs ----------------
+  var tabs = $('tabs');
+  function show(id) {
+    [].forEach.call(tabs.children, function (t) { t.classList.toggle('on', t.dataset.s === id); });
+    document.querySelectorAll('main > section').forEach(function (s) { s.classList.toggle('on', s.id === id); });
+    try { localStorage.setItem('demo.pe.tab', id); } catch (e) {}
+    window.dispatchEvent(new Event('pe:tab'));
+  }
+  tabs.addEventListener('click', function (e) { var b = e.target.closest('button'); if (b) show(b.dataset.s); });
+  try { var t0 = localStorage.getItem('demo.pe.tab'); if (t0 && $(t0)) show(t0); } catch (e) {}
+  document.addEventListener('input', function (e) { var el = e.target; if (el.tagName === 'INPUT' && el.type === 'number' && el.min !== '' && +el.value < +el.min) el.value = el.min; });
+
+  $('occType').innerHTML = Object.keys(P.OCC).map(function (k) { return '<option value="' + k + '">' + esc(P.OCC[k].name) + '</option>'; }).join('');
+  $('flowuse').innerHTML = Object.keys(P.FLOW).map(function (k) { return '<option>' + esc(k) + '</option>'; }).join('');
+  function syncInputs() { [].forEach.call(document.querySelectorAll('[data-k]'), function (el) { el.value = S[el.dataset.k]; }); }
+  syncInputs();
+  [].forEach.call(document.querySelectorAll('[data-k]'), function (el) {
+    el.addEventListener('input', function () { S[el.dataset.k] = el.type === 'number' ? (el.value === '' ? '' : +el.value) : el.value; save(); calc(); });
+  });
+
+  // ---------------- fixture rows ----------------
+  var FK = Object.keys(P.FIX);
+  function fxRows() {
+    $('fxRows').innerHTML = S.fixtures.map(function (x, i) {
+      return '<tr data-i="' + i + '"><td><select data-f="fl" aria-label="Floor">' + [1, 2, 3, 4, 5, 6].map(function (n) { return '<option value="' + n + '"' + (+x.fl === n ? ' selected' : '') + '>' + flName(n) + '</option>'; }).join('') + '</select></td>' +
+        '<td><select data-f="r" aria-label="Room"><option value="">— not in a room —</option>' + S.rooms.filter(function (r) { return +r.fl === +x.fl; }).map(function (r) { return '<option value="' + esc(r.id) + '"' + (r.id === x.r ? ' selected' : '') + '>' + esc(r.n) + '</option>'; }).join('') + '</select></td>' +
+        '<td><select data-f="k" aria-label="Fixture">' + FK.map(function (k) { return '<option value="' + k + '"' + (k === x.k ? ' selected' : '') + '>' + esc(P.FIX[k].name) + '</option>'; }).join('') + '</select></td>' +
+        '<td><input data-f="qty" type="number" min="0" step="1" value="' + x.qty + '" aria-label="Quantity"></td>' +
+        '<td><select data-f="pub" aria-label="Use"><option value="0">Private</option><option value="1"' + (+x.pub ? ' selected' : '') + '>Public</option></select></td>' +
+        '<td class="n" data-o="ws"></td><td class="n" data-o="dfu"></td><td class="n" data-o="trap"></td><td><button class="x" data-del aria-label="Remove fixture">✕</button></td></tr>';
+    }).join('');
+  }
+  $('fxRows').addEventListener('input', function (e) {
+    var tr = e.target.closest('tr'), fld = e.target.dataset.f; if (!tr || !fld) return;
+    var x = S.fixtures[+tr.dataset.i];
+    x[fld] = fld === 'k' || fld === 'r' ? e.target.value : +e.target.value;
+    if (fld === 'fl') { x.r = ''; save(); fxRows(); calc(); return; }   // a room belongs to one floor
+    save(); calc();
+  });
+  $('fxRows').addEventListener('change', function (e) { if (e.target.tagName === 'SELECT') { save(); calc(); } });
+  $('fxRows').addEventListener('click', function (e) { if (e.target.closest('[data-del]')) { S.fixtures.splice(+e.target.closest('tr').dataset.i, 1); save(); fxRows(); calc(); } });
+  $('addFx').onclick = function () { S.fixtures.push({ fl: +S.vf || 1, k: 'lav', qty: 1, pub: 0, r: '' }); save(); fxRows(); calc(); };
+
+  // ---------------- svg helpers ----------------
+  function r2(x) { return Math.round(x * 100) / 100; }
+  function ln(x1, y1, x2, y2, st, w, dash) { return '<line x1="' + r2(x1) + '" y1="' + r2(y1) + '" x2="' + r2(x2) + '" y2="' + r2(y2) + '" stroke="' + (st || '#3c4a56') + '" stroke-width="' + (w || 1.2) + '"' + (dash ? ' stroke-dasharray="' + dash + '"' : '') + '/>'; }
+  function rc(x, y, w, h, fill, st, sw) { return '<rect x="' + r2(x) + '" y="' + r2(y) + '" width="' + r2(w) + '" height="' + r2(h) + '" fill="' + (fill || 'none') + '" stroke="' + (st || '#3c4a56') + '" stroke-width="' + (sw == null ? 1.2 : sw) + '"/>'; }
+  function tx(x, y, s, cls, a) { return '<text x="' + r2(x) + '" y="' + r2(y) + '" class="' + (cls || 'd') + '"' + (a ? ' text-anchor="' + a + '"' : '') + '>' + s + '</text>'; }
+
+  // ---------------- rooms ----------------
+  function isNum(v) { return v !== '' && v != null && isFinite(+v); }
+  var uid = function () { return 'r' + Date.now().toString(36) + Math.floor(Math.random() * 1e4); };
+  function rmRows() {
+    $('rmRows').innerHTML = S.rooms.map(function (r, i) {
+      return '<tr data-i="' + i + '"><td><select data-f="fl" aria-label="Floor">' + [1, 2, 3, 4, 5, 6].map(function (n) { return '<option value="' + n + '"' + (+r.fl === n ? ' selected' : '') + '>' + flName(n) + '</option>'; }).join('') + '</select></td>' +
+        '<td><input data-f="n" value="' + esc(r.n) + '" aria-label="Room name"></td>' +
+        ['L', 'W'].map(function (k) { return '<td><input data-f="' + k + '" type="number" min="0" step="any" value="' + r[k] + '" aria-label="' + (k === 'L' ? 'Length' : 'Width') + '"></td>'; }).join('') +
+        ['d', 'wn'].map(function (k) { return '<td><input data-f="' + k + '" type="number" min="0" step="1" value="' + (isNum(r[k]) && r[k] !== '' ? r[k] : 1) + '" aria-label="' + (k === 'd' ? 'Doors' : 'Windows') + '" style="min-width:56px"></td>'; }).join('') +
+        ['x', 'y'].map(function (k) { return '<td><input data-f="' + k + '" type="number" step="0.05" value="' + (isNum(r[k]) ? r[k] : '') + '" placeholder="auto" aria-label="' + k.toUpperCase() + ' position, m"></td>'; }).join('') +
+        '<td><button class="x" data-del aria-label="Remove room">✕</button></td></tr>';
+    }).join('');
+  }
+  $('rmRows').addEventListener('input', function (e) {
+    var tr = e.target.closest('tr'), fld = e.target.dataset.f; if (!tr || !fld) return;
+    var r = S.rooms[+tr.dataset.i], v = e.target.value;
+    r[fld] = fld === 'n' ? v : (v === '' ? '' : +v);
+    if (fld === 'fl') S.fixtures.forEach(function (x) { if (x.r === r.id) x.fl = r.fl; });   // fixtures move with their room
+    save(); if (fld === 'fl') fxRows(); calc();
+  });
+  $('rmRows').addEventListener('click', function (e) {
+    if (!e.target.closest('[data-del]')) return;
+    var r = S.rooms.splice(+e.target.closest('tr').dataset.i, 1)[0];
+    S.fixtures.forEach(function (x) { if (x.r === r.id) x.r = ''; }); save(); rmRows(); fxRows(); calc();
+  });
+  $('addRm').onclick = function () { S.rooms.push({ id: uid(), n: 'Toilet & bath', fl: S.vf || 1, L: 2, W: 2.5, x: '', y: '' }); save(); rmRows(); fxRows(); calc(); };
+  $('autoArr').onclick = function () { S.rooms.forEach(function (r) { r.x = ''; r.y = ''; }); S.stacks = []; S.outline = S.meter = S.sept = S.outfall = null; save(); rmRows(); calc(); };
+
+  // ---------------- layout: place fixtures, route pipes, measure ----------------
+  var LAY = null;
+  function man(a, b) { return Math.abs(a.x - b.x) + Math.abs(a.y - b.y); }
+  function layout() {
+    var rooms = S.rooms.map(function (r) { return { id: r.id, n: r.n, fl: +r.fl || 1, L: +r.L, W: +r.W, d: isNum(r.d) && r.d !== '' ? Math.max(0, Math.round(+r.d)) : 1, wn: isNum(r.wn) && r.wn !== '' ? Math.max(0, Math.round(+r.wn)) : 1, px: isNum(r.x) ? +r.x : null, py: isNum(r.y) ? +r.y : null }; })
+      .filter(function (r) { return num(r.L) && num(r.W); });
+    [1, 2, 3, 4, 5, 6].forEach(function (fl) { // rooms without a position go in a row after the placed ones
+      var mine = rooms.filter(function (r) { return r.fl === fl; }), placed = mine.filter(function (r) { return r.px != null && r.py != null; }), x = 0;
+      placed.forEach(function (r) { r.x = r.px; r.y = r.py; x = Math.max(x, r.x + r.L); });
+      mine.filter(function (r) { return r.px == null || r.py == null; }).forEach(function (r) { r.x = x; r.y = 0; x += r.L; });
+    });
+    var byId = {}; rooms.forEach(function (r) { byId[r.id] = r; });
+    var unplaced = S.fixtures.filter(function (x) { return !byId[x.r] || byId[x.r].fl !== +x.fl; });
+    var empty = { rooms: [], ops: [], items: [], unplaced: S.fixtures.slice(), floors: [], dsegs: [], arms: [], wsegs: [], stacks: [], bsegs: [], ssegs: [], leaders: [], cleanouts: 0 };
+    if (!rooms.length) return empty;
+    var floors = []; rooms.forEach(function (r) { if (floors.indexOf(r.fl) < 0) floors.push(r.fl); }); floors.sort();
+    var top = floors[floors.length - 1], storey = num(S.storey) || 3;
+    var x0 = Math.min.apply(null, rooms.map(function (r) { return r.x; })), y0 = Math.min.apply(null, rooms.map(function (r) { return r.y; }));
+    var x1 = Math.max.apply(null, rooms.map(function (r) { return r.x + r.L; })), y1 = Math.max.apply(null, rooms.map(function (r) { return r.y + r.W; }));
+    var pt = function (o, dflt) { return o && isNum(o.x) && isNum(o.y) ? { x: +o.x, y: +o.y } : dflt; };
+    // the building outline (footprint) carries the roof; by default 1 m around the wet rooms
+    var ol = S.outline && num(S.outline.L) && num(S.outline.W) ? { x: +S.outline.x, y: +S.outline.y, L: +S.outline.L, W: +S.outline.W } : { x: x0 - 1, y: y0 - 1, L: x1 - x0 + 2, W: y1 - y0 + 2 };
+    var wet = rooms.filter(function (r) { return r.fl === top; })[0] || rooms[0];
+    var stacks = (Array.isArray(S.stacks) && S.stacks.length ? S.stacks : [null]).map(function (s, i) { return pt(s, { x: wet.x + 0.15 + i, y: wet.y + 0.15 }); });
+    var meter = pt(S.meter, { x: ol.x - 0.8, y: ol.y + 0.6 }), sept = pt(S.sept, { x: ol.x, y: ol.y + ol.W + 1.2 }), outfall = pt(S.outfall, { x: ol.x + ol.L + 1, y: ol.y + ol.W + 1 });
+    var riser = { x: stacks[0].x + 0.4, y: stacks[0].y }, inlet = { x: sept.x, y: sept.y + 0.5 };
+    var near = function (p) { var bi = 0; stacks.forEach(function (s, i) { if (man(p, s) < man(p, stacks[bi])) bi = i; }); return bi; };
+    var seg = function (a, b) { return { pts: Math.abs(a.x - b.x) > 1e-6 && Math.abs(a.y - b.y) > 1e-6 ? [a, { x: b.x, y: a.y }, b] : [a, b], len: man(a, b) }; };
+    var fu = function (list) { // water supply units of a set of fixtures: Table 6-5, flushometers by Table 6-4 on their count
+      var w = 0, nw = 0, nu = 0;
+      list.forEach(function (it) { var q = P.FIX[it.k]; if (q.fv === 'wc') nw++; else if (q.fv === 'ur') nu++; else w += q.ws[it.pub]; });
+      return w + P.flushometerFU(nw, 'wc') + P.flushometerFU(nu, 'ur');
+    };
+    // fixtures: wet wall first — walk the walls from the corner nearest the room's stack, 0.8 m apart, 0.35 m in; floor drains mid-room
+    var items = [], ops = [];
+    rooms.forEach(function (r) {
+      r.si = near({ x: r.x + r.L / 2, y: r.y + r.W / 2 });
+      // the four walls, with the perimeter parameter t used for placement (N: x, E: y, S: back along x, W: back along y)
+      var walls = [{ o: 'h', c: r.y, s0: r.x, s1: r.x + r.L, t0: 0, fwd: 1 }, { o: 'v', c: r.x + r.L, s0: r.y, s1: r.y + r.W, t0: r.L, fwd: 1 },
+        { o: 'h', c: r.y + r.W, s0: r.x, s1: r.x + r.L, t0: r.L + r.W, fwd: 0 }, { o: 'v', c: r.x, s0: r.y, s1: r.y + r.W, t0: 2 * r.L + r.W, fwd: 0 }];
+      walls.forEach(function (w) {
+        w.len = w.s1 - w.s0; w.mid = w.o === 'h' ? { x: (w.s0 + w.s1) / 2, y: w.c } : { x: w.c, y: (w.s0 + w.s1) / 2 };
+        w.shared = rooms.some(function (q) { // another wet room on this floor shares the wall
+          if (q === r || q.fl !== r.fl) return false;
+          return w.o === 'h' ? (Math.abs(q.y - w.c) < 0.01 || Math.abs(q.y + q.W - w.c) < 0.01) && Math.min(q.x + q.L, w.s1) - Math.max(q.x, w.s0) > 0.3
+            : (Math.abs(q.x - w.c) < 0.01 || Math.abs(q.x + q.L - w.c) < 0.01) && Math.min(q.y + q.W, w.s1) - Math.max(q.y, w.s0) > 0.3;
+        });
+        w.ext = w.o === 'h' ? Math.abs(w.c - ol.y) < 0.3 || Math.abs(w.c - ol.y - ol.W) < 0.3 : Math.abs(w.c - ol.x) < 0.3 || Math.abs(w.c - ol.x - ol.L) < 0.3;
+      });
+      var tb = /t\s*&\s*b|toilet|bath|\bcr\b|comfort/i.test(r.n), rops = [], stk0 = stacks[r.si];
+      var tOf = function (w, v) { return w.fwd ? w.t0 + (v - w.s0) : w.t0 + (w.s1 - v); };
+      var open = function (w, wd, kind, sill) { // one opening per wall, centred
+        if (rops.some(function (q) { return q.w === w; })) return false;
+        var m = (w.s0 + w.s1) / 2, a = Math.max(w.s0 + 0.1, m - wd / 2), b = Math.min(w.s1 - 0.1, a + wd);
+        if (b - a < 0.4) return false;
+        rops.push({ w: w, o: w.o, c: w.c, a: a, b: b, kind: kind, sill: sill, fl: r.fl, rid: r.id, ta: Math.min(tOf(w, a), tOf(w, b)), tb: Math.max(tOf(w, a), tOf(w, b)),
+          dir: w.o === 'h' ? (r.y + r.W / 2 > w.c ? 1 : -1) : (r.x + r.L / 2 > w.c ? 1 : -1) });
+        return true;
+      };
+      // door on the wall farthest from the stack — the wet wall stays clear — avoiding walls shared with another wet room
+      var far = walls.slice().sort(function (p, q) { return man(q.mid, stk0) - man(p.mid, stk0); }), dw = far.filter(function (w) { return !w.shared; });
+      if (!dw.length) dw = far;
+      for (var di = 0, nd = r.d; di < dw.length && nd > 0; di++) if (open(dw[di], tb ? 0.7 : 0.8, 'door', 0)) nd--;
+      // windows on outside walls (on the building outline) first, never on a shared wall; toilets get a high 0.60 m window
+      var wc = walls.filter(function (w) { return !w.shared; }).sort(function (p, q) { return (q.ext - p.ext) || (q.len - p.len); });
+      for (var wi = 0, nw = r.wn; wi < wc.length && nw > 0; wi++) if (open(wc[wi], tb ? 0.6 : 1.0, 'win', tb ? 1.5 : 1.0)) nw--;
+      rops.forEach(function (q) { delete q.w; ops.push(q); });
+      var list = [];
+      S.fixtures.forEach(function (x) { if (x.r === r.id && P.FIX[x.k]) for (var q = 0; q < Math.round(num(x.qty)); q++) list.push(x); });
+      var wall = list.filter(function (x) { return x.k !== 'floor'; }), fd = list.filter(function (x) { return x.k === 'floor'; }), Pm = 2 * (r.L + r.W), ins = 0.35;
+      var corners = [[0, r.x, r.y], [r.L, r.x + r.L, r.y], [r.L + r.W, r.x + r.L, r.y + r.W], [2 * r.L + r.W, r.x, r.y + r.W]], st = stacks[r.si], t0 = 0;
+      t0 = corners.reduce(function (b, c) { return man({ x: c[1], y: c[2] }, st) < man({ x: b[1], y: b[2] }, st) ? c : b; })[0];
+      var doors = rops.filter(function (q) { return q.kind === 'door'; }), tw = t0 + 0.45;
+      var blocked = function (v) { v = ((v % Pm) + Pm) % Pm; return doors.some(function (q) { return v > q.ta - 0.45 && v < q.tb + 0.45; }); }; // opening + door swing
+      wall.forEach(function (x) {
+        for (var g0 = 0; blocked(tw) && g0 < 300; g0++) tw += 0.1;
+        var t = tw % Pm, p; tw += 0.8;
+        if (t < r.L) p = [r.x + Math.min(Math.max(t, ins), r.L - ins), r.y + ins]; else if (t < r.L + r.W) p = [r.x + r.L - ins, r.y + Math.min(Math.max(t - r.L, ins), r.W - ins)];
+        else if (t < 2 * r.L + r.W) p = [r.x + Math.max(r.L - (t - r.L - r.W), ins), r.y + r.W - ins]; else p = [r.x + ins, r.y + Math.max(r.W - (t - 2 * r.L - r.W), ins)];
+        items.push({ x: p[0], y: p[1], fl: r.fl, k: x.k, pub: +x.pub ? 1 : 0, rid: r.id });
+      });
+      fd.forEach(function (x, i) { items.push({ x: r.x + r.L / 2 + i * 0.3, y: r.y + r.W / 2, fl: r.fl, k: 'floor', pub: +x.pub ? 1 : 0, rid: r.id }); });
+    });
+    // sanitary: one branch per room — from the farthest fixture past the others to the room's exit, then to its stack;
+    // each segment carries the fixture units upstream of it (Table 7-5 horizontal, 2 %), each fixture adds a 0.6 m trap drop
+    var dsegs = [], arms = [], cleanouts = 0, loads = stacks.map(function () { return { up: 0, wcUp: 0, all: 0, wcAll: 0 }; });
+    rooms.forEach(function (r) {
+      var its = items.filter(function (it) { return it.rid === r.id && P.FIX[it.k].dfu[0]; }); if (!its.length) return;
+      var st = stacks[r.si], ex = { x: Math.min(Math.max(st.x, r.x + 0.2), r.x + r.L - 0.2), y: Math.min(Math.max(st.y, r.y + 0.2), r.y + r.W - 0.2) };
+      its.sort(function (a, b) { return man(b, ex) - man(a, ex); });
+      var dfu = 0, wcs = 0, cur = null;
+      its.concat([ex, st]).forEach(function (p, i) {
+        if (cur) { var s = seg(cur, p), dz = P.drainSize(dfu, wcs, false, 0.02); if (s.len > 1e-6) dsegs.push({ fl: r.fl, pts: s.pts, len: s.len, dfu: dfu, wcs: wcs, size: dz.size, si: r.si, rid: r.id, j: i, n: its.length, arm: i < its.length ? P.FIX[p.k].trap : 0 }); }
+        if (i < its.length) { var q = P.FIX[p.k]; dfu += q.dfu[p.pub]; wcs += q.wc ? 1 : 0; arms.push({ fl: r.fl, size: q.trap, len: 0.6, x: p.x, y: p.y }); }
+        cur = p;
+      });
+      cleanouts++;                                                                               // upper end of each horizontal branch
+      var Ld = loads[r.si]; Ld.all += dfu; Ld.wcAll += wcs; if (r.fl > 1) { Ld.up += dfu; Ld.wcUp += wcs; }
+    });
+    var stackH = (top - 1) * storey, vlen = stackH + storey + 0.6;
+    var stk = stacks.map(function (s, i) {
+      var L0 = loads[i], sz = L0.up ? P.drainSize(L0.up, L0.wcUp, true).size : P.drainSize(L0.all, L0.wcAll, false, 0.02).size;
+      return { x: s.x, y: s.y, up: L0.up, all: L0.all, wcUp: L0.wcUp, wcAll: L0.wcAll, size: sz, vent: P.ventSize(L0.all, vlen, sz).size };
+    });
+    // building drain: farthest stack first, past the others, to the septic tank; each run carries the stacks above it
+    var order = stk.map(function (s, i) { return i; }).sort(function (a, b) { return man(stk[b], inlet) - man(stk[a], inlet); }), bsegs = [], bd = 0, bw = 0;
+    order.concat([-1]).forEach(function (i, k) {
+      if (k) { var a = stk[order[k - 1]], b = i < 0 ? inlet : stk[i], s = seg(a, b); bsegs.push({ pts: s.pts, len: s.len, dfu: bd, wcs: bw, size: P.drainSize(bd, bw, false, num(S.slope)).size }); cleanouts += s.pts.length - 2; }
+      if (i >= 0) { bd += stk[i].all; bw += stk[i].wcAll; }
+    });
+    cleanouts += stk.length + 1;                                                                     // each stack foot and the upper end of the building drain
+    // water: meter → riser, up the riser, then per floor a chain through the fixtures; each run sized for the units it still serves
+    var wsegs = [], chains = [];
+    floors.forEach(function (fl) {
+      var left = items.filter(function (it) { return it.fl === fl && (P.FIX[it.k].ws[0] || P.FIX[it.k].fv); }), cur = riser, seq = [], run = 0;
+      while (left.length) { var bi = 0, bdn = Infinity; left.forEach(function (it, i) { var d0 = man(it, cur); if (d0 < bdn) { bdn = d0; bi = i; } }); cur = left.splice(bi, 1)[0]; seq.push(cur); run += bdn; }
+      chains.push({ fl: fl, seq: seq, run: run, fu: fu(seq) });
+    });
+    var main = seg(meter, riser), far = 0;
+    chains.forEach(function (c) { far = Math.max(far, (c.fl - 1) * storey + 0.6 + c.run); });
+    var devlen = r2(main.len + far), Lc = isNum(S.devlen) && S.devlen !== '' ? num(S.devlen) : devlen, T = P.T66[S.press] || P.T66.low, col = 0;
+    for (var ci = 0; ci < P.LEN.length; ci++) if (P.LEN[ci] >= Lc) { col = ci; break; }
+    var pipeFor = function (u) { for (var j = 0; j < T.length; j++) if (T[j][2][col] >= u) return T[j][1]; return null; };
+    var total = chains.reduce(function (a, c) { return a.concat(c.seq); }, []);
+    wsegs.push({ fl: 1, pts: main.pts, len: main.len, fu: fu(total), size: pipeFor(fu(total)), main: true });
+    floors.forEach(function (fl) { // riser runs between floors carry the floors above
+      if (fl === 1) return;
+      var above = chains.filter(function (c) { return c.fl >= fl; }).reduce(function (a, c) { return a.concat(c.seq); }, []);
+      wsegs.push({ fl: fl, riser: true, len: storey, fu: fu(above), size: pipeFor(fu(above)) });
+    });
+    chains.forEach(function (c) {
+      var cur = riser;
+      c.seq.forEach(function (it, i) { var down = c.seq.slice(i), s = seg(cur, it), u = fu(down); wsegs.push({ fl: c.fl, pts: s.pts, len: s.len + 0.6, fu: u, size: Math.max(pipeFor(u) || 13, 13), k: i, it: it, last: i === c.seq.length - 1 }); cur = it; });
+    });
+    // storm: downspouts at the outline corners, then mid-sides; storm drain past each to the outfall, carrying the roof it serves
+    var nl = Math.max(1, Math.round(num(S.nlead) || 1)), roof = num(S.roof) || r2((ol.L + 1.2) * (ol.W + 1.2));
+    var spots = [[ol.x, ol.y + ol.W], [ol.x + ol.L, ol.y + ol.W], [ol.x + ol.L, ol.y], [ol.x, ol.y], [ol.x + ol.L / 2, ol.y + ol.W], [ol.x + ol.L / 2, ol.y]];
+    var leaders = []; for (var li = 0; li < nl; li++) { var sp = spots[li % spots.length]; leaders.push({ x: sp[0] + (li >= spots.length ? 0.4 : 0), y: sp[1] }); }
+    var lsz = P.leaders(roof, S.rain, nl), lo = leaders.slice().sort(function (a, b) { return man(b, outfall) - man(a, outfall); }), ssegs = [], area = 0;
+    lo.concat([outfall]).forEach(function (p, k) { if (k) { var s = seg(lo[k - 1], p); ssegs.push({ pts: s.pts, len: s.len, area: area, size: P.stormSize(area, S.rain, 'horizontal', num(S.sslope)).size }); } if (k < lo.length) area += roof / nl; });
+    return { rooms: rooms, ops: ops, items: items, unplaced: unplaced, floors: floors, top: top, outline: ol, stacks: stk, stack: stk[0], riser: riser, meter: meter, sept: sept, inlet: inlet, outfall: outfall,
+      dsegs: dsegs, arms: arms, bsegs: bsegs, wsegs: wsegs, leaders: leaders, leaderSize: lsz.size, ssegs: ssegs, roof: roof, cleanouts: cleanouts,
+      devlen: devlen, stackH: stackH, vlen: vlen, bdLen: r2(bsegs.reduce(function (a, s) { return a + s.len; }, 0)), sdLen: r2(ssegs.reduce(function (a, s) { return a + s.len; }, 0)) };
+  }
+
+  // ---------------- 2D plan ----------------
+  var DRAG = null, VIEW = null;
+  var SYM = { // fixture symbols around the fixture point
+    wc: function (X, Y, p) { return rc(X(p.x) - 7, Y(p.y) - 11, 14, 8, '#fff', '#14202a', 1.2) + '<ellipse cx="' + r2(X(p.x)) + '" cy="' + r2(Y(p.y) + 5) + '" rx="7" ry="9" fill="#fff" stroke="#14202a" stroke-width="1.2"/>'; },
+    lav: function (X, Y, p) { return rc(X(p.x) - 9, Y(p.y) - 7, 18, 14, '#fff', '#14202a', 1.2) + '<ellipse cx="' + r2(X(p.x)) + '" cy="' + r2(Y(p.y)) + '" rx="6" ry="4" fill="none" stroke="#14202a"/>'; },
+    shower: function (X, Y, p) { return rc(X(p.x) - 11, Y(p.y) - 11, 22, 22, '#eef6fb', '#14202a', 1.2) + ln(X(p.x) - 11, Y(p.y) - 11, X(p.x) + 11, Y(p.y) + 11) + ln(X(p.x) - 11, Y(p.y) + 11, X(p.x) + 11, Y(p.y) - 11); },
+    tub: function (X, Y, p) { return rc(X(p.x) - 14, Y(p.y) - 8, 28, 16, '#fff', '#14202a', 1.2) + rc(X(p.x) - 11, Y(p.y) - 5, 22, 10, 'none', '#14202a', 0.8); },
+    sink: function (X, Y, p) { return rc(X(p.x) - 11, Y(p.y) - 7, 22, 14, '#fff', '#14202a', 1.2) + '<circle cx="' + r2(X(p.x)) + '" cy="' + r2(Y(p.y)) + '" r="3" fill="#14202a"/>'; },
+    floor: function (X, Y, p) { return '<circle cx="' + r2(X(p.x)) + '" cy="' + r2(Y(p.y)) + '" r="5" fill="#fff" stroke="#14202a"/>' + ln(X(p.x) - 4, Y(p.y), X(p.x) + 4, Y(p.y)) + ln(X(p.x), Y(p.y) - 4, X(p.x), Y(p.y) + 4); },
+    hose: function (X, Y, p) { return '<path d="M' + r2(X(p.x) - 6) + ' ' + r2(Y(p.y) + 5) + 'L' + r2(X(p.x) + 6) + ' ' + r2(Y(p.y) + 5) + 'L' + r2(X(p.x)) + ' ' + r2(Y(p.y) - 6) + 'Z" fill="#1f6fb2"/>'; }
+  };
+  SYM.wcEco = SYM.wcValve = SYM.wc; SYM.bidet = SYM.lav; SYM.fountain = SYM.lav; SYM.laundry = SYM.service = SYM.sink; SYM.urinal = SYM.urValve = SYM.lav;
+  function mid(s) { var a = s.pts[0], b = s.pts[s.pts.length - 1], c = s.pts.length > 2 ? s.pts[1] : null; return c ? (man(a, c) >= man(c, b) ? { x: (a.x + c.x) / 2, y: (a.y + c.y) / 2 } : { x: (c.x + b.x) / 2, y: (c.y + b.y) / 2 }) : { x: (a.x + b.x) / 2, y: (a.y + b.y) / 2 }; }
+  function planSVG(lay, fl, live) {
+    if (!lay.rooms.length) return '<p class="cap">Add a room to draw the plan</p>';
+    var o = lay.outline, pts = [[o.x - 0.6, o.y - 0.6, o.x + o.L + 0.6, o.y + o.W + 0.6], [lay.meter.x - 0.5, lay.meter.y - 0.5, lay.meter.x + 0.5, lay.meter.y + 0.5],
+      [lay.sept.x, lay.sept.y, lay.sept.x + D.sep.total, lay.sept.y + D.sep.W], [lay.outfall.x - 0.4, lay.outfall.y - 0.4, lay.outfall.x + 0.4, lay.outfall.y + 0.4]].concat(lay.rooms.map(function (r) { return [r.x, r.y, r.x + r.L, r.y + r.W]; }));
+    var mx = Math.min.apply(null, pts.map(function (p) { return p[0]; })) - 0.3, my = Math.min.apply(null, pts.map(function (p) { return p[1]; })) - 0.3;
+    var W = Math.max.apply(null, pts.map(function (p) { return p[2]; })) + 0.3 - mx, H = Math.max.apply(null, pts.map(function (p) { return p[3]; })) + 0.3 - my;
+    var VW = 760, M = 40, V = live && DRAG ? DRAG.view : { mx: mx, my: my, s: Math.min((VW - 2 * M) / W, 480 / H) };
+    if (!V.VH) V.VH = H * V.s + 2 * M; if (live) VIEW = V;
+    var s = V.s, X = function (v) { return M + (v - V.mx) * s; }, Y = function (v) { return M + (v - V.my) * s; };
+    var g = '<svg viewBox="0 0 ' + VW + ' ' + r2(V.VH) + '" role="img" aria-label="Plumbing layout, ' + flName(fl) + ' — drag rooms, stacks, outline, meter, septic tank and outfall"' + (live ? ' style="touch-action:none"' : '') + '>';
+    g += rc(X(o.x), Y(o.y), o.L * s, o.W * s, 'none', '#7d8b96', 1.4).replace('/>', ' stroke-dasharray="10 5"/>') + tx(X(o.x) + 4, Y(o.y) - 6, 'BUILDING OUTLINE ' + f(o.L) + ' × ' + f(o.W) + ' m', 'm');
+    lay.rooms.forEach(function (r) { if (r.fl !== fl) g += rc(X(r.x), Y(r.y), r.L * s, r.W * s, 'none', '#c4ced6', 1).replace('/>', ' stroke-dasharray="4 4"/>'); });
+    lay.rooms.forEach(function (r) {
+      if (r.fl !== fl) return;
+      g += rc(X(r.x), Y(r.y), r.L * s, r.W * s, live && DRAG && DRAG.rid === r.id ? '#fff3c4' : '#fbfdff', '#14202a', 3);
+      g += tx(X(r.x + r.L / 2), Y(r.y + r.W * 0.62), esc(r.n.toUpperCase()), 't', 'middle') + tx(X(r.x + r.L / 2), Y(r.y + r.W * 0.62) + 12, f(r.L) + ' × ' + f(r.W) + ' m', 'm', 'middle');
+    });
+    lay.ops.forEach(function (q) {
+      if (q.fl !== fl) return;
+      var R = (q.b - q.a) * s, dir = q.dir;
+      if (q.o === 'h') {
+        var yy = Y(q.c), xa = X(q.a), xb = X(q.b);
+        g += rc(xa, yy - 3.5, R, 7, '#fbfdff', 'none', 0) + ln(xa, yy - 4, xa, yy + 4, '#14202a', 1.4) + ln(xb, yy - 4, xb, yy + 4, '#14202a', 1.4);
+        g += q.kind === 'win' ? ln(xa, yy - 3, xb, yy - 3, '#1f6fb2', 1) + ln(xa, yy, xb, yy, '#1f6fb2', 0.8) + ln(xa, yy + 3, xb, yy + 3, '#1f6fb2', 1)
+          : ln(xa, yy, xa, yy + dir * R, '#14202a', 1.6) + '<path d="M' + r2(xa) + ' ' + r2(yy + dir * R) + 'A' + r2(R) + ' ' + r2(R) + ' 0 0 ' + (dir > 0 ? 0 : 1) + ' ' + r2(xb) + ' ' + r2(yy) + '" fill="none" stroke="#6b7b88" stroke-width=".9" stroke-dasharray="3 2"/>';
+      } else {
+        var xx = X(q.c), ya = Y(q.a), yb = Y(q.b);
+        g += rc(xx - 3.5, ya, 7, R, '#fbfdff', 'none', 0) + ln(xx - 4, ya, xx + 4, ya, '#14202a', 1.4) + ln(xx - 4, yb, xx + 4, yb, '#14202a', 1.4);
+        g += q.kind === 'win' ? ln(xx - 3, ya, xx - 3, yb, '#1f6fb2', 1) + ln(xx, ya, xx, yb, '#1f6fb2', 0.8) + ln(xx + 3, ya, xx + 3, yb, '#1f6fb2', 1)
+          : ln(xx, ya, xx + dir * R, ya, '#14202a', 1.6) + '<path d="M' + r2(xx + dir * R) + ' ' + r2(ya) + 'A' + r2(R) + ' ' + r2(R) + ' 0 0 ' + (dir > 0 ? 1 : 0) + ' ' + r2(xx) + ' ' + r2(yb) + '" fill="none" stroke="#6b7b88" stroke-width=".9" stroke-dasharray="3 2"/>';
+      }
+    });
+    var lbl = function (sg, txt, col) { var m0 = mid(sg); return '<text x="' + r2(X(m0.x) + 4) + '" y="' + r2(Y(m0.y) - 4) + '" class="m" style="fill:' + col + '">' + txt + '</text>'; };
+    if (fl === 1) {
+      g += rc(X(lay.sept.x), Y(lay.sept.y), D.sep.total * s, D.sep.W * s, '#eef3ee', '#5d6b55', 1.5).replace('/>', ' stroke-dasharray="6 4"/>') + tx(X(lay.sept.x + D.sep.total / 2), Y(lay.sept.y + D.sep.W / 2) + 4, 'SEPTIC TANK', 't', 'middle');
+      lay.bsegs.forEach(function (b) { g += path(b.pts, X, Y, '#8a5a2b', 4) + lbl(b, mm(b.size) + ' · ' + f(b.len, 1) + ' m', '#8a5a2b'); });
+      lay.ssegs.forEach(function (b) { g += path(b.pts, X, Y, '#2d9e6b', 2.5, '9 4') + lbl(b, mm(b.size), '#2d7e5b'); });
+      g += '<circle cx="' + r2(X(lay.outfall.x)) + '" cy="' + r2(Y(lay.outfall.y)) + '" r="7" fill="none" stroke="#2d9e6b" stroke-width="2"/>' + tx(X(lay.outfall.x) + 10, Y(lay.outfall.y) + 4, 'to street drain', 'm');
+      lay.leaders.forEach(function (p) { g += '<circle cx="' + r2(X(p.x)) + '" cy="' + r2(Y(p.y)) + '" r="6" fill="#2d9e6b"/>'; });
+      var mw = lay.wsegs.filter(function (w) { return w.main; })[0];
+      g += path(mw.pts, X, Y, '#1f6fb2', 2.5, '6 3') + rc(X(lay.meter.x) - 12, Y(lay.meter.y) - 9, 24, 18, '#1f6fb2', '#1f6fb2', 1) + tx(X(lay.meter.x), Y(lay.meter.y) + 4, 'WM', 't', 'middle').replace('class="t"', 'class="t" style="fill:#fff"');
+    }
+    lay.dsegs.forEach(function (d0) { if (d0.fl === fl) g += path(d0.pts, X, Y, '#8a5a2b', d0.size >= 76 ? 2.6 : 1.6) + (d0.len > 0.9 ? lbl(d0, mm(d0.size), '#8a5a2b') : ''); });
+    lay.wsegs.forEach(function (w) { if (w.fl === fl && w.pts && !w.main) g += path(w.pts, X, Y, '#1f6fb2', 1.5, '6 3'); });
+    lay.items.forEach(function (it) { if (it.fl === fl) g += (SYM[it.k] || SYM.lav)(X, Y, it); });
+    lay.stacks.forEach(function (st, i) {
+      g += '<circle cx="' + r2(X(st.x)) + '" cy="' + r2(Y(st.y)) + '" r="9" fill="#8a5a2b"/>' + tx(X(st.x), Y(st.y) + 4, 'S' + (lay.stacks.length > 1 ? i + 1 : ''), 'b', 'middle').replace('class="b"', 'class="t" style="fill:#fff;font-size:10px"');
+      g += tx(X(st.x) + 12, Y(st.y) - 8, mm(st.size) + (st.vent ? ' · vent ' + st.vent : ''), 'd');
+    });
+    g += '<circle cx="' + r2(X(lay.riser.x)) + '" cy="' + r2(Y(lay.riser.y)) + '" r="5" fill="#1f6fb2"/>';
+    g += '</svg><div style="display:flex;flex-wrap:wrap;gap:6px 14px;font-size:.72rem;color:#3c4a56;padding:0 8px 6px"><span style="color:#8a5a2b">━ sanitary (size per run)</span><span style="color:#1f6fb2">┅ cold water</span><span style="color:#2d9e6b">┅ storm drain · ● downspout</span><span>● S soil &amp; waste stack</span><span>▭ WM water meter</span><span>┅ building outline</span><span>◜ door swing</span><span style="color:#1f6fb2">≡ window</span></div>';
+    return g + '<div class="cap">' + flName(fl) + ' plumbing layout — to scale; every run is measured and sized from this plan · ' + lay.cleanouts + ' cleanouts' + (lay.unplaced.length ? ' · ' + lay.unplaced.length + ' fixture row(s) not in a room use the allowances' : '') + '</div>';
+  }
+  function path(pts, X, Y, col, w, dash) { return '<path d="' + pts.map(function (p, i) { return (i ? 'L' : 'M') + r2(X(p.x)) + ' ' + r2(Y(p.y)); }).join('') + '" fill="none" stroke="' + col + '" stroke-width="' + w + '"' + (dash ? ' stroke-dasharray="' + dash + '"' : '') + ' stroke-linejoin="round"/>'; }
+
+  // drag: rooms (snapping), stacks, outline, meter, septic tank, outfall
+  var fig = $('planFig'), curFl = function () { return LAY && LAY.floors.indexOf(+S.vf) >= 0 ? +S.vf : 1; };
+  function toPlan(e) { var b = fig.querySelector('svg').getBoundingClientRect(), k = 760 / b.width; return { x: ((e.clientX - b.left) * k - 40) / VIEW.s + VIEW.mx, y: ((e.clientY - b.top) * k - 40) / VIEW.s + VIEW.my }; }
+  function snap(a, len, edges) { var best = null; edges.forEach(function (e) { [e - a, e - a - len].forEach(function (d0) { if (Math.abs(d0) < 0.3 && (best === null || Math.abs(d0) < Math.abs(best))) best = d0; }); }); return best === null ? Math.round(a * 20) / 20 : a + best; }
+  function pin() { // freeze everything where it is drawn, so only the dragged thing moves
+    LAY.rooms.forEach(function (r) { var sr = S.rooms.filter(function (q) { return q.id === r.id; })[0]; if (sr) { sr.x = r2(r.x); sr.y = r2(r.y); } });
+    S.stacks = LAY.stacks.map(function (s) { return { x: r2(s.x), y: r2(s.y) }; });
+    ['meter', 'sept', 'outfall'].forEach(function (k) { S[k] = { x: r2(LAY[k].x), y: r2(LAY[k].y) }; });
+    S.outline = { x: r2(LAY.outline.x), y: r2(LAY.outline.y), L: r2(LAY.outline.L), W: r2(LAY.outline.W) };
+  }
+  fig.addEventListener('pointerdown', function (e) {
+    if (!LAY || !LAY.rooms.length || !VIEW || !fig.querySelector('svg')) return;
+    var p = toPlan(e), fl = curFl(), hit = null, near = function (o, r) { return Math.abs(p.x - o.x) < r && Math.abs(p.y - o.y) < r; }, o = LAY.outline;
+    LAY.stacks.forEach(function (st, i) { if (!hit && near(st, 0.35)) hit = { what: 'stack', i: i, o: st }; });
+    if (!hit && fl === 1 && near(LAY.meter, 0.4)) hit = { what: 'meter', o: LAY.meter };
+    if (!hit && fl === 1 && near(LAY.outfall, 0.4)) hit = { what: 'outfall', o: LAY.outfall };
+    if (!hit && fl === 1 && p.x >= LAY.sept.x && p.x <= LAY.sept.x + D.sep.total && p.y >= LAY.sept.y && p.y <= LAY.sept.y + D.sep.W) hit = { what: 'sept', o: LAY.sept };
+    if (!hit) for (var i = LAY.rooms.length - 1; i >= 0; i--) { var r = LAY.rooms[i]; if (r.fl === fl && p.x >= r.x && p.x <= r.x + r.L && p.y >= r.y && p.y <= r.y + r.W) { hit = { what: 'room', o: r, rid: r.id }; break; } }
+    if (!hit && p.x >= o.x - 0.3 && p.x <= o.x + o.L + 0.3 && p.y >= o.y - 0.3 && p.y <= o.y + o.W + 0.3 &&
+      (Math.abs(p.x - o.x) < 0.3 || Math.abs(p.x - o.x - o.L) < 0.3 || Math.abs(p.y - o.y) < 0.3 || Math.abs(p.y - o.y - o.W) < 0.3)) hit = { what: 'outline', o: o }; // grab its edge
+    if (!hit) return;
+    pin();
+    DRAG = { what: hit.what, i: hit.i, rid: hit.rid, dx: p.x - hit.o.x, dy: p.y - hit.o.y, view: VIEW };
+    fig.setPointerCapture(e.pointerId); e.preventDefault();
+  });
+  var raf = 0;
+  fig.addEventListener('pointermove', function (e) {
+    if (!DRAG) return;
+    var p = toPlan(e), nx = Math.round((p.x - DRAG.dx) * 20) / 20, ny = Math.round((p.y - DRAG.dy) * 20) / 20; DRAG.moved = true;
+    if (DRAG.what === 'room') {
+      var me = LAY.rooms.filter(function (r) { return r.id === DRAG.rid; })[0], others = LAY.rooms.filter(function (r) { return r.id !== DRAG.rid; }), sr = S.rooms.filter(function (r) { return r.id === DRAG.rid; })[0];
+      sr.x = r2(snap(p.x - DRAG.dx, me.L, [].concat.apply([], others.map(function (r) { return [r.x, r.x + r.L]; }))));
+      sr.y = r2(snap(p.y - DRAG.dy, me.W, [].concat.apply([], others.map(function (r) { return [r.y, r.y + r.W]; }))));
+    } else if (DRAG.what === 'stack') S.stacks[DRAG.i] = { x: nx, y: ny };
+    else if (DRAG.what === 'outline') { S.outline.x = nx; S.outline.y = ny; }
+    else S[DRAG.what] = { x: nx, y: ny };
+    if (!raf) raf = requestAnimationFrame(function () { raf = 0; calc(); });
+  });
+  function endDrag() { if (!DRAG) return; var mv = DRAG.moved; DRAG = null; save(); if (mv) { rmRows(); calc(); } }
+  fig.addEventListener('pointerup', endDrag); fig.addEventListener('pointercancel', endDrag);
+  $('flBar').addEventListener('click', function (e) { var b = e.target.closest('[data-fl]'); if (b) { S.vf = +b.dataset.fl; save(); calc(); } });
+  $('addStack').onclick = function () { if (!LAY || !LAY.rooms.length) return; pin(); var l = S.stacks[S.stacks.length - 1]; S.stacks.push({ x: l.x + 1.5, y: l.y }); save(); calc(); };
+  $('delStack').onclick = function () { if (!LAY || !LAY.rooms.length) return; pin(); if (S.stacks.length > 1) { S.stacks.pop(); save(); calc(); } };
+  $('olL').oninput = $('olW').oninput = function () { if (!LAY || !LAY.rooms.length) return; pin(); S.outline.L = num($('olL').value) || S.outline.L; S.outline.W = num($('olW').value) || S.outline.W; save(); calc(); };
+
+  // ---------------- DXF export (AutoCAD R12, 1 unit = 1 m, one layer per system) ----------------
+  function dxf(lay) {
+    var out = ['0', 'SECTION', '2', 'ENTITIES'], ox = 0, o = lay.outline;
+    var bx = Math.min(o.x, lay.meter.x, lay.sept.x) - 1, by = Math.min(o.y, lay.meter.y) - 1, Wd = Math.max(o.x + o.L, lay.sept.x + D.sep.total, lay.outfall.x) + 1 - bx;
+    var X = function (v) { return r2(v - bx + ox); }, Y = function (v) { return r2(-(v - by)); };
+    var ascii = function (s) { return String(s).replace(/×/g, 'x').replace(/²/g, '2').replace(/[—–]/g, '-').replace(/·/g, '-').replace(/[^\x20-\x7E]/g, '?'); };
+    function put(t, l, c, p) { out.push('0', t, '8', l, '62', String(c)); for (var i = 0; i < p.length; i += 2) out.push(String(p[i]), String(p[i + 1])); }
+    function line(l, c, a, b) { put('LINE', l, c, [10, X(a.x), 20, Y(a.y), 11, X(b.x), 21, Y(b.y)]); }
+    function poly(l, c, pts) { for (var i = 1; i < pts.length; i++) line(l, c, pts[i - 1], pts[i]); }
+    function rect(l, c, x, y, w, h) { poly(l, c, [{ x: x, y: y }, { x: x + w, y: y }, { x: x + w, y: y + h }, { x: x, y: y + h }, { x: x, y: y }]); }
+    function circle(l, c, p, r) { put('CIRCLE', l, c, [10, X(p.x), 20, Y(p.y), 40, r]); }
+    function text(l, c, p, h, s) { put('TEXT', l, c, [10, X(p.x), 20, Y(p.y), 40, h, 1, ascii(s)]); }
+    (lay.floors.length ? lay.floors : [1]).forEach(function (fl, k) {
+      ox = k * (Wd + 3);
+      text('TEXT', 7, { x: bx + 0.5, y: by + 0.4 }, 0.35, flName(fl) + ' PLUMBING LAYOUT - ' + (S.prj || ''));
+      rect('OUTLINE', 8, o.x, o.y, o.L, o.W);
+      lay.rooms.forEach(function (r) {
+        if (r.fl !== fl) return;
+        [['h', r.y, r.x, r.x + r.L], ['h', r.y + r.W, r.x, r.x + r.L], ['v', r.x, r.y, r.y + r.W], ['v', r.x + r.L, r.y, r.y + r.W]].forEach(function (e0) {
+          var segs = [[e0[2], e0[3]]];
+          lay.ops.forEach(function (q) { if (q.fl === fl && q.o === e0[0] && Math.abs(q.c - e0[1]) < 0.01) segs = segs.reduce(function (acc, g1) { if (q.b <= g1[0] || q.a >= g1[1]) acc.push(g1); else { if (q.a > g1[0]) acc.push([g1[0], q.a]); if (q.b < g1[1]) acc.push([q.b, g1[1]]); } return acc; }, []); });
+          segs.forEach(function (g1) { if (e0[0] === 'h') line('WALLS', 7, { x: g1[0], y: e0[1] }, { x: g1[1], y: e0[1] }); else line('WALLS', 7, { x: e0[1], y: g1[0] }, { x: e0[1], y: g1[1] }); });
+        });
+      });
+      lay.ops.forEach(function (q) {
+        if (q.fl !== fl) return;
+        var w = q.b - q.a, dr = q.dir;
+        if (q.kind === 'win') [-0.05, 0, 0.05].forEach(function (k0) { if (q.o === 'h') line('WINDOWS', 5, { x: q.a, y: q.c + k0 }, { x: q.b, y: q.c + k0 }); else line('WINDOWS', 5, { x: q.c + k0, y: q.a }, { x: q.c + k0, y: q.b }); });
+        else if (q.o === 'h') { line('DOORS', 30, { x: q.a, y: q.c }, { x: q.a, y: q.c + dr * w }); put('ARC', 'DOORS', 30, [10, X(q.a), 20, Y(q.c), 40, r2(w), 50, dr > 0 ? 270 : 0, 51, dr > 0 ? 360 : 90]); }
+        else { line('DOORS', 30, { x: q.c, y: q.a }, { x: q.c + dr * w, y: q.a }); put('ARC', 'DOORS', 30, [10, X(q.c), 20, Y(q.a), 40, r2(w), 50, dr > 0 ? 270 : 180, 51, dr > 0 ? 360 : 270]); }
+      });
+      lay.rooms.forEach(function (r) { if (r.fl === fl) { text('TEXT', 7, { x: r.x + 0.15, y: r.y + r.W - 0.15 }, 0.2, r.n.toUpperCase()); } });
+      lay.items.forEach(function (it) { if (it.fl === fl) { circle('FIXTURES', 2, it, 0.18); text('FIXTURES', 2, { x: it.x + 0.22, y: it.y }, 0.12, P.FIX[it.k].name); } });
+      lay.dsegs.forEach(function (sg) { if (sg.fl === fl) { poly('SANITARY', 30, sg.pts); var m0 = mid(sg); text('SANITARY', 30, m0, 0.12, sg.size + ' mm'); } });
+      lay.wsegs.forEach(function (w) { if (w.fl === fl && w.pts && !w.main) { poly('WATER', 5, w.pts); var m0 = mid(w); text('WATER', 5, { x: m0.x, y: m0.y + 0.18 }, 0.1, w.size + ' mm'); } });
+      lay.stacks.forEach(function (st, i) { circle('STACK', 30, st, 0.15); text('STACK', 30, { x: st.x + 0.2, y: st.y - 0.2 }, 0.15, 'S' + (i + 1) + ' ' + st.size + ' mm, vent ' + st.vent + ' mm'); });
+      if (fl === 1) {
+        rect('SEPTIC', 3, lay.sept.x, lay.sept.y, D.sep.total, D.sep.W); text('SEPTIC', 3, { x: lay.sept.x + 0.1, y: lay.sept.y + D.sep.W / 2 }, 0.18, 'SEPTIC TANK ' + D.sep.W + ' x ' + D.sep.total + ' m');
+        lay.bsegs.forEach(function (sg) { poly('SANITARY', 30, sg.pts); text('SANITARY', 30, mid(sg), 0.14, 'BD ' + sg.size + ' mm'); });
+        var mw = lay.wsegs.filter(function (w) { return w.main; })[0]; poly('WATER', 5, mw.pts); rect('WATER', 5, lay.meter.x - 0.2, lay.meter.y - 0.15, 0.4, 0.3); text('WATER', 5, { x: lay.meter.x - 0.2, y: lay.meter.y - 0.25 }, 0.14, 'WM ' + (D.sup.meter || '?') + ' mm');
+        lay.leaders.forEach(function (p) { circle('STORM', 3, p, 0.1); });
+        lay.ssegs.forEach(function (sg) { poly('STORM', 3, sg.pts); text('STORM', 3, mid(sg), 0.12, sg.size + ' mm'); });
+      }
+    });
+    out.push('0', 'ENDSEC', '0', 'EOF');
+    return out.join('\r\n');
+  }
+  $('dxfP').onclick = function () {
+    if (!LAY || !LAY.rooms.length) { $('pMsg').textContent = 'Add rooms first'; return; }
+    var a = document.createElement('a');
+    a.href = URL.createObjectURL(new Blob([dxf(LAY)], { type: 'application/dxf' }));
+    a.download = (S.prj || 'plumbing-layout').replace(/[^\w-]+/g, '-').replace(/^-|-$/g, '') + '.dxf';
+    document.body.appendChild(a); a.click(); a.remove(); setTimeout(function () { URL.revokeObjectURL(a.href); }, 1000);
+    $('pMsg').textContent = 'DXF saved — 1 unit = 1 m, layers per system';
+  };
+  window.PE = { lay: function () { return LAY; }, d: function () { return D; }, storey: function () { return num(S.storey) || 3; } };
+
+  // ---------------- the design (one pass) ----------------
+  var D = {};
+  function design() {
+    var lay = LAY = layout(), placed = lay.items.length > 0;
+    var devlen = isNum(S.devlen) && S.devlen !== '' ? num(S.devlen) : (placed ? lay.devlen : 30);
+    var bdl = isNum(S.bdl) && S.bdl !== '' ? num(S.bdl) : (placed ? lay.bdLen : 15);
+    var fx = S.fixtures, L = P.loads(fx), floors = [];
+    fx.forEach(function (x) { if (num(x.qty) && floors.indexOf(+x.fl) < 0) floors.push(+x.fl); });
+    floors.sort(function (a, b) { return a - b; });
+    var top = floors.length ? floors[floors.length - 1] : 1, storey = num(S.storey) || 3;
+    var perFl = floors.map(function (fl) { var l = P.loads(fx.filter(function (x) { return +x.fl === fl; })); l.fl = fl; return l; });
+    // water: Table 6-6, Hunter
+    var fv = L.flushValves > 0, sup = P.supplySize(L.ws, devlen, S.press), gpm = P.demandGPM(L.ws, fv);
+    // drainage: the stack carries everything above GF, the building drain carries all
+    var above = perFl.filter(function (l) { return l.fl > 1; }), sDfu = 0, sWc = 0;
+    above.forEach(function (l) { sDfu += l.dfu; sWc += l.wcs; });
+    var stack = above.length ? P.drainSize(sDfu, sWc, true) : null;
+    if (placed && above.length) { var big = lay.stacks.reduce(function (a, b) { return b.up > a.up ? b : a; }); stack = P.drainSize(big.up, big.wcUp, true); }
+    var bdrain = P.drainSize(L.dfu, L.wcs, false, num(S.slope));
+    var branches = perFl.map(function (l) { return { fl: l.fl, dfu: l.dfu, wcs: l.wcs, r: P.drainSize(l.dfu, l.wcs, false, 0.02) }; });
+    var height = top * storey, vlen = num(S.ventlen) || height + 3;
+    var vent = P.ventSize(L.dfu, vlen, stack ? stack.size : bdrain.size);
+    // storm
+    var roof = num(S.roof) || lay.roof || 0, lead = P.leaders(roof, S.rain, S.nlead), sdrain = P.stormSize(roof, S.rain, 'horizontal', num(S.sslope));
+    var sdl = isNum(S.sdl) && S.sdl !== '' ? num(S.sdl) : (lay.rooms.length ? lay.sdLen : 20);
+    // septic
+    var sep = P.septicFajardo(S.persons, num(S.stype)), flow = P.septicFlow(S.persons, P.FLOW[S.flowuse] || 75);
+    // tanks & pump
+    var tk = P.tanks(S.occ, S.lpd), lift = num(S.lift) || height + 2, pp = P.pump(gpm, lift, S.fric, S.resid, num(S.eff) / 100);
+    return D = { lay: lay, devlen: devlen, bdl: bdl, placed: placed, L: L, perFl: perFl, floors: floors, top: top, storey: storey, fv: fv, sup: sup, gpm: gpm, stack: stack, sDfu: sDfu, sWc: sWc,
+      bdrain: bdrain, branches: branches, roof: roof, sdl: sdl, height: height, vlen: vlen, vent: vent, lead: lead, sdrain: sdrain, sep: sep, flow: flow, tk: tk, lift: lift, pp: pp };
+  }
+
+  function calc() {
+    var d = design(), L = d.L;
+    // fixture row outputs
+    [].forEach.call($('fxRows').children, function (tr, i) {
+      var x = S.fixtures[i], fx = P.FIX[x.k], p = +x.pub ? 1 : 0, q = Math.round(num(x.qty));
+      tr.querySelector('[data-o=ws]').textContent = fx.fv ? 'Table 6-4' : f(fx.ws[p] * q);
+      tr.querySelector('[data-o=dfu]').textContent = f(fx.dfu[p] * q);
+      tr.querySelector('[data-o=trap]').textContent = fx.trap ? fx.trap + ' mm' : '—';
+    });
+    var mf = P.minFixtures(S.occType, S.males, S.females, S.units), byK = {};
+    S.fixtures.forEach(function (x) { byK[x.k] = (byK[x.k] || 0) + Math.round(num(x.qty)); });
+    var have = { wc: (byK.wc || 0) + (byK.wcEco || 0) + (byK.wcValve || 0), ur: (byK.urinal || 0) + (byK.urValve || 0), lav: byK.lav || 0, shower: (byK.shower || 0) + (byK.tub || 0), fountain: byK.fountain || 0 };
+    $('minFx').innerHTML = mf ? '<table><thead><tr><th>Fixture</th><th>Required (Table 4-1)</th><th>Listed</th><th></th></tr></thead><tbody>' +
+      [['wc', 'Water closets'], ['ur', 'Urinals'], ['lav', 'Lavatories'], ['shower', 'Showers / bathtubs'], ['fountain', 'Drinking fountains']].filter(function (r) { return mf[r[0]] || have[r[0]]; }).map(function (r) {
+        var ok = have[r[0]] >= mf[r[0]]; return '<tr><td>' + r[1] + '</td><td class="n">' + mf[r[0]] + '</td><td class="n">' + have[r[0]] + '</td><td>' + (ok ? '✔' : '⚠ add ' + (mf[r[0]] - have[r[0]])) + '</td></tr>';
+      }).join('') + '</tbody></table>' + (S.occType !== 'dwelling' && S.occType !== 'ward' ? '<p class="src" style="margin:0">Urinals may count toward men\'s water closets only as Table 4-1 notes allow; check the full table for your occupancy.</p>' : '') : '';
+    $('fxRes').innerHTML = stats([[f(L.ws), 'water supply fixture units', 'tot'], [f(L.dfu), 'drainage fixture units'], [L.wcs, 'water closets'],
+      [d.floors.length || 0, 'floors with fixtures']].concat(L.fvFU ? [[f(L.fvFU), 'of them from flushometers (Table 6-4)']] : []));
+    $('riserFig').innerHTML = riser(d);
+    var fls = d.lay.floors.length ? d.lay.floors : [1], vf = fls.indexOf(+S.vf) >= 0 ? +S.vf : fls[0];
+    $('flBar').innerHTML = fls.length > 1 ? fls.map(function (n) { return '<button class="btn' + (n === vf ? '' : ' ghost') + '" data-fl="' + n + '" aria-pressed="' + (n === vf) + '">' + flName(n) + '</button>'; }).join('') : '';
+    $('planFig').innerHTML = planSVG(d.lay, vf, true);
+    if (d.lay.outline) ['olL', 'olW'].forEach(function (id, i) { var el = $(id); if (el !== document.activeElement) el.value = f(i ? d.lay.outline.W : d.lay.outline.L); });
+
+    // water
+    var sup = d.sup;
+    $('wRes').innerHTML = stats(sup.over ? [['⚠', sup.why, 'warn']] : [[sup.meter + ' mm', 'water meter & street service', 'tot'], [sup.pipe + ' mm', 'building supply & main branch'],
+      [f(d.gpm, 1) + ' gpm', 'probable demand (' + (d.fv ? 'flush valve' : 'flush tank') + ')'], [f(d.gpm * 0.0631, 2) + ' L/s', 'same, metric']]);
+    var pc = pressure(d);
+    if (pc) $('wRes').innerHTML += stats([[f(pc.res, 0) + ' kPa', 'pressure at the critical fixture (' + pc.name + ', ' + flName(pc.fl) + ')', pc.res >= 103 ? 'tot' : 'warn'], [f(pc.vmax, 2) + ' m/s', 'highest velocity (' + pc.vsize + ' mm run)', pc.vmax > 2.4 ? 'warn' : '']]);
+    $('wSteps').innerHTML = li([
+      'Total water supply fixture units (Table 6-5' + (L.fvFU ? ' + Table 6-4 for ' + L.flushValves + ' flushometer valve(s) = ' + L.fvFU + ' FU' : '') + ') = ' + f(L.ws) + ' FU',
+      'Table 6-6, ' + P.PRESS[S.press] + ': developed length ' + f(d.devlen) + ' m' + (isNum(S.devlen) && S.devlen !== '' ? ' (entered)' : d.placed ? ' (measured on the plan: meter → riser → farthest outlet)' : ' (no layout yet — default)') + ' → use the ' + (sup.col || '—') + ' m column',
+      sup.over ? '⚠ ' + sup.why : 'Smallest row holding ' + f(L.ws) + ' FU in that column: ' + sup.cap + ' FU → ' + sup.meter + ' mm meter, ' + sup.pipe + ' mm building supply',
+      'Probable demand by Hunter\'s curve (' + (d.fv ? 'flush-valve system' : 'flush-tank system') + '): ' + f(L.ws) + ' FU → ' + f(d.gpm, 1) + ' gpm',
+      pc ? 'Pressure walk (Hazen-Williams, C = 150, PPR PN20 inside diameters, pipe length + 25 % for fittings): ' + f(pc.p0, 0) + ' kPa at the meter − ' + f(pc.fr, 1) + ' kPa friction − ' + f(pc.el, 1) + ' kPa for ' + f(pc.h, 2) + ' m rise (9.79 kPa/m) = ' + f(pc.res, 0) + ' kPa at the ' + pc.name + ' on ' + flName(pc.fl) + (pc.res >= 103 ? ' ≥ 103 kPa ✔ (RNPCP 608.1)' : ' — ⚠ under 103 kPa: provide an elevated tank or booster pump (RNPCP 608.1), or upsize the runs') : '',
+      pc ? 'Highest velocity ' + f(pc.vmax, 2) + ' m/s on a ' + pc.vsize + ' mm run' + (pc.vmax > 2.4 ? ' — ⚠ over 2.4 m/s (8 ft/s, the usual limit against noise and erosion): upsize that run' : ' — within 2.4 m/s') : '',
+      'Hot and cold water branches to each fixture: not under the fixture\'s supply size; size each branch with the same table for the units it carries (RNPCP 609.8)']);
+
+    // drainage
+    var rows = d.branches.map(function (b) { return '<tr><td>' + flName(b.fl) + ' horizontal branch</td><td class="n">' + b.dfu + '</td><td class="n">' + b.wcs + '</td><td>' + mm(b.r.size) + '</td><td class="n">' + (b.r.cap || '—') + '</td></tr>'; });
+    if (d.placed && d.lay.stacks.length > 1) d.lay.stacks.forEach(function (st, i) { rows.push('<tr><td>Stack S' + (i + 1) + ' (' + (st.up ? 'upper floors ' + st.up + ' DFU' : 'ground floor only') + ')</td><td class="n">' + st.all + '</td><td class="n">' + st.wcAll + '</td><td>' + mm(st.size) + '</td><td class="n">vent ' + mm(st.vent) + '</td></tr>'); });
+    else if (d.stack) rows.push('<tr><td>Soil &amp; waste stack (2F and up)</td><td class="n">' + d.sDfu + '</td><td class="n">' + d.sWc + '</td><td>' + mm(d.stack.size) + '</td><td class="n">' + (d.stack.cap || '—') + '</td></tr>');
+    rows.push('<tr><td><b>Building drain &amp; sewer</b> at ' + (+S.slope * 100) + ' %</td><td class="n">' + L.dfu + '</td><td class="n">' + L.wcs + '</td><td><b>' + mm(d.bdrain.size) + '</b></td><td class="n">' + (d.bdrain.cap || '—') + '</td></tr>');
+    rows.push('<tr><td>Main vent / vent stack, ' + f(d.vlen) + ' m developed</td><td class="n">' + L.dfu + '</td><td></td><td>' + mm(d.vent.size) + '</td><td class="n">' + (d.vent.cap || '—') + '</td></tr>');
+    $('dTable').innerHTML = '<table><thead><tr><th>Pipe</th><th>DFU</th><th>WCs</th><th>Size</th><th>Capacity (DFU)</th></tr></thead><tbody>' + rows.join('') + '</tbody></table>';
+    $('dRes').innerHTML = stats([[mm(d.bdrain.size), 'building drain & sewer', 'tot'], [d.stack ? mm(d.stack.size) : '—', 'soil & waste stack'], [mm(d.vent.size), 'main vent']]);
+    var prof = d.placed ? d.lay.bsegs.reduce(function (a, b) { a.len += b.len; return a; }, { len: 0 }) : { len: d.bdl };
+    var inv0 = num(S.cover) || 0.3, inv1 = inv0 + prof.len * num(S.slope);
+    $('dRes').innerHTML += stats([[f(inv1, 2) + ' m', 'building drain invert at the septic tank (below grade)']]);
+    $('dSteps').innerHTML = li([
+      'Drainage fixture units (Table 7-2) = ' + L.dfu + ' DFU with ' + L.wcs + ' water closet(s)',
+      d.stack ? 'Stack carries the upper floors: ' + d.sDfu + ' DFU, ' + d.sWc + ' WC → Table 7-5 vertical: ' + mm(d.stack.size) + ' (holds ' + d.stack.cap + ' DFU' + (d.stack.maxLen ? ', max ' + d.stack.maxLen + ' m long' : '') + ')' : 'One floor only: fixtures discharge straight to the building drain',
+      'Building drain: ' + L.dfu + ' DFU horizontal at ' + (+S.slope * 100) + ' %' + (+S.slope < 0.02 ? ' (capacity × 0.8)' : '') + ' → ' + mm(d.bdrain.size) + (L.wcs ? '; at least 76 mm because it carries water closets' + (L.wcs > 3 ? ', and over 76 mm for more than 3' : '') : ''),
+      'Vent: ' + L.dfu + ' DFU over ' + f(d.vlen) + ' m → ' + mm(d.vent.size) + ' (Table 7-5 vent row; ≥ 32 mm and ≥ half the ' + mm(d.stack ? d.stack.size : d.bdrain.size) + ' drain)',
+      'Profile: invert ' + f(inv0, 2) + ' m below grade at the stack, falling ' + (+S.slope * 1000) + ' mm/m over ' + f(prof.len, 1) + ' m → ' + f(inv1, 2) + ' m at the septic tank inlet; set the tank inlet tee at this depth or lower',
+      'Individual fixture vents: half the trap size, never under 32 mm (Table 7-5 note); traps per Table 7-2 in the fixture list']);
+
+    // storm
+    var lead = d.lead, sd = d.sdrain;
+    $('sRes').innerHTML = stats([[mm(lead.size), num(S.nlead) + ' downspout(s), each ' + f(lead.each) + ' m²', lead.over ? 'warn' : 'tot'], [mm(sd.size), 'horizontal storm drain at ' + (+S.sslope * 100) + ' %', sd.over ? 'warn' : '']]);
+    $('sSteps').innerHTML = li([
+      'Roof ' + f(d.roof) + ' m²' + (num(S.roof) ? '' : ' (building outline + 0.60 m eaves)') + ' ÷ ' + num(S.nlead) + ' downspouts = ' + f(lead.each) + ' m² each',
+      'Table 11-1 at ' + f(num(S.rain) || 102) + ' mm/hr (area × 102 ÷ rainfall): ' + (lead.over ? '⚠ more than a 178 mm leader takes — add downspouts' : mm(lead.size) + ' leader holds ' + f(lead.cap) + ' m²'),
+      'Table 11-2' + (+S.sslope >= 0.02 ? 'b' : 'a') + ' horizontal at ' + (+S.sslope * 100) + ' %: whole roof ' + f(d.roof) + ' m² → ' + (sd.over ? '⚠ over 381 mm — split the system' : mm(sd.size) + ' (holds ' + f(sd.cap) + ' m²)'),
+      'Gutters, roof drains and strainers per RNPCP 1104; storm water goes to the street drain, never to the septic tank']);
+    $('sFig').innerHTML = roofFig(d);
+
+    // septic
+    var s = d.sep, fl = d.flow, mat = septicMat(s);
+    $('tRes').innerHTML = stats([[f(s.W) + ' × ' + f(s.total) + ' m', 'inside, liquid ' + f(s.D) + ' m deep', 'tot'], [f(s.V) + ' m³', 'liquid volume (Fajardo)'],
+      [f(fl.Vm3) + ' m³', 'by sewage flow (Table 4-2)'], [mat.blocks + ' pcs', '15 cm CHB'], [f(mat.cement, 0) + ' bags', '40 kg cement, total']]);
+    $('tSteps').innerHTML = li([
+      'Volume = ' + num(S.persons) + ' persons × ' + num(S.stype) + ' m³ = ' + f(s.V) + ' m³ (Fajardo technical data)',
+      'Width = 1.20 m per 100 persons, not under 0.90 m → ' + f(s.W) + ' m; liquid depth ' + f(s.D) + ' m',
+      'Digestion chamber length = ' + f(s.V) + ' ÷ (' + f(s.W) + ' × ' + f(s.D) + '), not under 1.50 m → ' + f(s.L) + ' m; leaching chamber ' + f(s.leach) + ' m; total ' + f(s.total) + ' m',
+      'Check by sewage flow: ' + num(S.persons) + ' × ' + (P.FLOW[S.flowuse] || 75) + ' gpd = ' + f(fl.Q, 0) + ' gpd → V = ' + (fl.Q <= 1500 ? '1.5 Q' : '1,125 + 0.75 Q') + ' = ' + f(fl.Vgal, 0) + ' gal = ' + f(fl.Vm3) + ' m³' + (fl.Vm3 > s.V ? ' — larger, consider it' : ''),
+      'Walls 15 cm CHB, ' + f(mat.wallL) + ' m long × ' + f(mat.wallH) + ' m high incl. baffle; both faces plastered; floor and cover slabs 100 mm Class A concrete (' + f(mat.slab) + ' m³)',
+      'Keep the tank liquid within 1.50 m of the ground and the inlet tee 1.20 m above the floor (Fajardo 4-4)']);
+    $('tFig').innerHTML = septicFig(s);
+
+    // tanks & pump
+    var tk = d.tk, pp = d.pp;
+    $('kRes').innerHTML = stats([[f(tk.roof) + ' m³', 'roof / elevated tank (1 day)', 'tot'], [f(tk.ground) + ' m³', 'ground / cistern (2 days)'],
+      [f(d.gpm, 1) + ' gpm', 'pump flow'], [f(pp.H) + ' m', 'total head'], [pp.motor ? pp.motor + ' hp' : '⚠', 'pump motor (' + f(pp.bhp) + ' bhp)']]);
+    $('kSteps').innerHTML = li([
+      'Daily use = ' + num(S.occ) + ' persons × ' + num(S.lpd) + ' L = ' + f(tk.daily) + ' m³; × 1.10 = ' + f(tk.design) + ' m³',
+      'Roof tank 1 day = ' + f(tk.roof) + ' m³; ground tank 2 days = ' + f(tk.ground) + ' m³',
+      'Pump flow = probable demand ' + f(d.gpm, 1) + ' gpm (' + f(pp.lps) + ' L/s)',
+      'Head = ' + f(d.lift) + ' m lift + ' + num(S.fric) + ' % friction + ' + num(S.resid) + ' kPa (' + f(num(S.resid) / 9.81) + ' m) at the top fixture = ' + f(pp.H) + ' m (' + f(pp.Hft) + ' ft)',
+      'Brake hp = ' + f(d.gpm, 1) + ' × ' + f(pp.Hft) + ' ÷ (3960 × ' + num(S.eff) / 100 + ') = ' + f(pp.bhp) + ' → ' + (pp.motor ? pp.motor + ' hp motor' : 'beyond 50 hp')]);
+    buildSheet();
+    window.dispatchEvent(new Event('pe:plan'));
+  }
+
+  // walk the water tree to every fixture: friction (+25 % for fittings) and elevation from the meter; the lowest pressure is critical
+  function pressure(d) {
+    var lay = d.lay; if (!d.placed || !lay.wsegs.length) return null;
+    var p0 = num(S.pmain) || { low: 207, mid: 317, high: 414 }[S.press] || 207, storey = num(S.storey) || 3, Q = function (u) { return P.demandGPM(u, d.fv); };
+    var loss = function (w, L) { return P.friction(Q(w.fu), w.size, L * 1.25); }, vmax = 0, vsize = 0;
+    var main = lay.wsegs.filter(function (w) { return w.main; })[0], m0 = loss(main, main.len), worst = null;
+    lay.wsegs.forEach(function (w) { var v = loss(w, w.len || 1).v; if (v > vmax) { vmax = v; vsize = w.size; } });
+    lay.floors.forEach(function (fl) {
+      var up = lay.wsegs.filter(function (w) { return w.riser && w.fl <= fl; }).reduce(function (a, w) { return a + loss(w, storey).kPa; }, 0), run = 0;
+      lay.wsegs.filter(function (w) { return w.it && w.fl === fl; }).forEach(function (w) {
+        run += loss(w, w.len).kPa;
+        var h = (fl - 1) * storey + 1.0, fr = m0.kPa + up + run, res = p0 - fr - 9.79 * h;
+        if (!worst || res < worst.res) worst = { res: res, fr: fr, h: h, el: 9.79 * h, fl: fl, name: P.FIX[w.it.k].name.split(',')[0].toLowerCase() };
+      });
+    });
+    if (worst) { worst.p0 = p0; worst.vmax = vmax; worst.vsize = vsize; }
+    return worst;
+  }
+
+  // septic tank materials: walls (outer + one baffle) in 15 cm CHB, plastered both faces; floor & cover slabs
+  function septicMat(s) {
+    var wallL = 2 * (s.total + s.W) + s.W, wallH = s.D + 0.3;                          // 0.30 m freeboard to the cover
+    var wall = CE ? CE.chbWall({ length: wallL, height: wallH, thick: 15, wastage: 5, layCls: 'B', bag: 40, plasterOn: true, plasterThick: 16, faces: 2, plasterCls: 'B' }) : null;
+    var slab = r2(2 * (s.total + 0.3) * (s.W + 0.3) * 0.10), conc = CE ? CE.concrete(slab, 'A', 40) : null;
+    return { wallL: r2(wallL), wallH: r2(wallH), slab: slab, blocks: wall ? wall.blocks : '—', cement: (wall ? wall.totalBags : 0) + (conc ? conc.bags : 0),
+      sand: r2((wall ? wall.totalSand : 0) + (conc ? conc.sand : 0)), gravel: conc ? conc.gravel : 0 };
+  }
+
+  // ---------------- figures ----------------
+  function riser(d) {
+    if (!d.floors.length) return '<p class="cap">Add fixtures to draw the riser diagram</p>';
+    var VW = 760, H0 = 70, fh = 110, n = d.top, VH = H0 + n * fh + 120, sx = 300, base = H0 + n * fh + 30;
+    var g = '<svg viewBox="0 0 ' + VW + ' ' + VH + '" role="img" aria-label="Drainage riser diagram">';
+    g += ln(sx, 30, sx, base, '#14202a', 5) + tx(sx + 10, 44, 'VENT THROUGH ROOF ' + mm(d.vent.size), 't');
+    for (var i = 1; i <= n; i++) {
+      var y = base - (i - 1) * fh, b = d.branches.filter(function (x) { return x.fl === i; })[0];
+      g += ln(40, y - fh + 12, VW - 30, y - fh + 12, '#c8d2da', 1, '6 4') + tx(44, y - fh + 26, flName(i), 't');
+      if (b) {
+        g += ln(sx - 200, y - 22, sx, y - 22, '#1f6fb2', 3) + tx(sx - 200, y - 30, b.dfu + ' DFU · ' + b.wcs + ' WC → ' + mm(b.r.size) + ' branch', 'd');
+        g += ln(sx + 40, y - 70, sx, y - 70, '#8a9aa6', 1.5, '4 3') + tx(sx + 46, y - 66, 'vent ' + mm(d.vent.size), 'm');
+      }
+    }
+    g += ln(sx, base, VW - 40, base, '#14202a', 6) + tx(sx + 14, base + 20, 'BUILDING DRAIN ' + mm(d.bdrain.size) + ' @ ' + (+S.slope * 100) + ' % → SEPTIC TANK / SEWER', 't');
+    if (d.stack) g += tx(sx + 10, base - fh * (n - 1) / 2, 'STACK ' + mm(d.stack.size) + ' (' + d.sDfu + ' DFU)', 't');
+    g += tx(40, VH - 18, 'Water: ' + (d.sup.over ? 'beyond Table 6-6' : d.sup.meter + ' mm meter, ' + d.sup.pipe + ' mm supply') + ' · ' + f(d.gpm, 1) + ' gpm probable demand', 'd');
+    return g + '</svg><div class="cap">Riser diagram — sizes from RNPCP Table 7-5, one stack</div>';
+  }
+  function roofFig(d) {
+    // shortcut: drawn as a 1.5 : 1 rectangle of the entered area — the code sizes by area, not shape
+    var A = num(S.roof), side = Math.sqrt(A / 1.5) || 1, VW = 640, VH = 300, s = Math.min(420 / (side * 1.5), 180 / side), w = side * 1.5 * s, h = side * s, x0 = (VW - w) / 2, y0 = (VH - h) / 2 - 10, nl = Math.max(1, Math.round(num(S.nlead)));
+    var g = '<svg viewBox="0 0 ' + VW + ' ' + VH + '" role="img" aria-label="Roof plan with downspouts">' + rc(x0, y0, w, h, '#eef4f8', '#3c4a56', 2);
+    g += ln(x0, y0 + h / 2, x0 + w, y0 + h / 2, '#8a9aa6', 1, '5 4') + tx(VW / 2, y0 + h / 2 - 6, 'ROOF ' + f(A) + ' m² (projected)', 't', 'middle');
+    for (var i = 0; i < nl; i++) { var cx = x0 + w * (i + 0.5) / nl; g += '<circle cx="' + r2(cx) + '" cy="' + r2(y0 + h) + '" r="7" fill="#1f6fb2"/>' + tx(cx, y0 + h + 22, mm(d.lead.size), 'd', 'middle'); }
+    g += ln(x0, y0 + h + 34, x0 + w, y0 + h + 34, '#1f6fb2', 3) + tx(VW / 2, y0 + h + 50, 'storm drain ' + mm(d.sdrain.size) + ' @ ' + (+S.sslope * 100) + ' %', 'd', 'middle');
+    return g + '</svg><div class="cap">Roof plan — gutters to ' + nl + ' downspout(s)</div>';
+  }
+  function septicFig(s) {
+    var VW = 640, VH = 260, k = Math.min(520 / (s.total + 0.3), 160 / (s.D + 0.6)), x0 = (VW - s.total * k) / 2, y0 = 50, Dk = (s.D + 0.3) * k;
+    var g = '<svg viewBox="0 0 ' + VW + ' ' + VH + '" role="img" aria-label="Septic tank section">';
+    g += rc(x0, y0, s.total * k, Dk, '#f3f6f8', '#14202a', 3) + ln(x0 + s.L * k, y0, x0 + s.L * k, y0 + Dk, '#14202a', 3);
+    g += rc(x0 + 2, y0 + 0.3 * k, s.L * k - 4, s.D * k - 2, '#cfe3ee', 'none', 0) + rc(x0 + s.L * k + 2, y0 + 0.3 * k, s.leach * k - 4, s.D * k - 2, '#e4eedd', 'none', 0);
+    g += tx(x0 + s.L * k / 2, y0 + Dk / 2, 'DIGESTION CHAMBER', 't', 'middle') + tx(x0 + (s.L + s.leach / 2) * k, y0 + Dk / 2, 'LEACHING', 't', 'middle');
+    g += tx(x0 + s.L * k / 2, y0 - 12, f(s.L) + ' m', 'd', 'middle') + tx(x0 + (s.L + s.leach / 2) * k, y0 - 12, f(s.leach) + ' m', 'd', 'middle');
+    g += tx(x0 - 8, y0 + Dk / 2, f(s.D) + ' m', 'd', 'end') + tx(VW / 2, y0 + Dk + 32, 'Inside ' + f(s.W) + ' m wide × ' + f(s.total) + ' m long · inlet & outlet sanitary tees · 0.30 m freeboard', 'd', 'middle');
+    return g + '</svg><div class="cap">Section of septic tank, to scale (after Fajardo Fig. 4-9)</div>';
+  }
+
+  // ---------------- estimate sheet ----------------
+  var PRICE = { fx_wc: 6500, fx_wcEco: 7500, fx_wcValve: 14000, fx_lav: 3500, fx_shower: 2500, fx_tub: 18000, fx_bidet: 4500, fx_sink: 4500, fx_laundry: 3500,
+    fx_service: 5000, fx_urinal: 5500, fx_urValve: 9000, fx_fountain: 9000, fx_floor: 350, fx_hose: 450,
+    // per piece. † = 'Construction Materials – Pampanga' retail pick-up list: PPR ½″ ¾″ 1″ (4 m); sanitary S1000 2″ 3″ 4″ 6″ (3 m);
+    // 32 / 38 mm drains priced as the list's 1¼″ / 1½″ PVC water-line pipe (no sanitary pipe that small is listed). The rest are samples.
+    ppr: { 13: 185, 19: 280, 25: 475, 32: 1160, 38: 1680, 51: 2600, 64: 4000 }, pvc: { 32: 99, 38: 120, 51: 280, 65: 780, 76: 380, 102: 480, 127: 2160, 152: 1200, 203: 5100, 254: 7800, 305: 10800, 381: 15600 },
+    meter: 2500, chb: 18, cement: 270, sand: 1300, gravel: 1500, tankpe: 9000, pump: 12000 };
+  var LISTED = { ppr13: 1, ppr19: 1, ppr25: 1, pvc32: 1, pvc38: 1, pvc51: 1, pvc76: 1, pvc102: 1, pvc152: 1 };
+  // fittings: † Pampanga list (retail). PPR ½″ ¾″ 1″; sanitary PVC 2″ 3″ 4″ (32/38 mm priced as 2″). Other sizes are samples.
+  var PPRF = { el: { 13: 17, 19: 27, 25: 39 }, tee: { 13: 15, 19: 25, 25: 30 }, cpl: { 13: 18, 19: 23, 25: 28 }, red: { 19: 23, 25: 26 }, gv: { 13: 250, 19: 320, 25: 470 }, ma: { 13: 88, 19: 98, 25: 210 }, fa: { 13: 82, 19: 90, 25: 195 } };
+  var SANF = { el: { 2: 30, 3: 60, 4: 100 }, cpl: { 2: 25, 3: 35, 4: 65 }, trap: { 2: 70, 3: 170 }, co: { 2: 40, 3: 60, 4: 90 }, wye: { 22: 40, 32: 70, 33: 90, 42: 120, 43: 150, 44: 170 }, red: { 32: 50, 42: 60, 43: 70 } };
+  var inch = function (mmS) { return mmS <= 51 ? 2 : mmS <= 76 ? 3 : mmS <= 102 ? 4 : 0; };
+  function fittings(d) {
+    var lay = d.lay, bag = {}, put = function (g, key, desc, qty, pr, listed) { if (!qty) return; var b = bag[key] || (bag[key] = { g: g, key: key, desc: desc.replace(/ \(.*?\)/, '') + (listed ? ' †' : ''), qty: 0, price: pr }); b.qty += qty; };
+    var ppr = function (kind, size, label, qty) { var p = PPRF[kind][size]; put('w', 'f' + kind + size, label + ', ' + size + ' mm PPR', qty, p || ((PPRF[kind][25] || 200) * 2), !!p); };
+    var san = function (kind, a, b, label, qty) { var ia = inch(a), ib = inch(b || a), k = b ? ia * 10 + ib : ia, p = ia && SANF[kind][k];
+      put('s', 's' + kind + k + (ia ? '' : a), label + ', ' + (b ? a + ' × ' + b : a) + ' mm PVC', qty, p || ((SANF[kind][b ? 44 : 4] || 150) * 3), !!p); };
+    var turns = function (pts) { return Math.max(0, pts.length - 2); };
+    // water: elbows at turns and at each fixture rise, tees at take-offs, reducers at size steps, couplings every 4 m, adapters and valves
+    var prev = null;
+    lay.wsegs.forEach(function (w) {
+      if (w.pts) ppr('el', w.size, '90° elbow', turns(w.pts));
+      if (w.it) { ppr('el', w.size, '90° elbow', 1); ppr('fa', w.size, 'Female adapter (to angle valve / faucet)', 1); if (!w.last) ppr('tee', w.size, 'Tee', 1); }
+      if (w.riser) ppr('tee', w.size, 'Tee', 1);
+      if (prev && prev.size > w.size && PPRF.red[prev.size]) ppr('red', prev.size, 'Coupling reducer', 1);
+      ppr('cpl', w.size, 'Coupling', Math.max(0, Math.ceil((w.len || 3) / 4) - 1)); prev = w;
+    });
+    var main = lay.wsegs.filter(function (w) { return w.main; })[0];
+    ppr('gv', main.size, 'Gate valve', 1 + lay.rooms.filter(function (r) { return lay.items.some(function (it) { return it.rid === r.id && (P.FIX[it.k].ws[0] || P.FIX[it.k].fv); }); }).length);
+    ppr('ma', main.size, 'Male adapter (meter)', 2);
+    // sanitary: P-traps, an elbow at each trap arm and turn, wyes at junctions, reducers at size steps, couplings every 3 m, cleanouts
+    lay.items.forEach(function (it) { var q = P.FIX[it.k]; if (q.dfu[0] && !q.wc && q.k !== 'urinal' && it.k !== 'urinal' && it.k !== 'urValve') san('trap', Math.max(q.trap, 51), 0, 'P-trap', 1); });
+    lay.arms.forEach(function (a) { san('el', Math.max(a.size, 51), 0, '90° ¼ bend elbow (trap arm)', 1); });
+    var pd = null;
+    lay.dsegs.forEach(function (b) {
+      san('el', b.size, 0, '90° ¼ bend elbow', turns(b.pts)); san('cpl', b.size, 0, 'Coupling', Math.max(0, Math.ceil(b.len / 3) - 1));
+      if (pd && pd.rid === b.rid && b.size > pd.size) san('red', b.size, pd.size, 'Bushing reducer', 1);           // the run grows downstream
+      if (b.j >= 1 && b.j < b.n) san('wye', Math.max(b.size, b.arm), Math.min(b.size, Math.max(b.arm, 32)), 'Wye', 1); // a fixture joins the run
+      pd = b;
+    });
+    var rb = {}; lay.dsegs.forEach(function (b) { if (b.j === b.n + 1) rb[b.rid] = b; });   // the run from each room's exit into its stack
+    Object.keys(rb).forEach(function (k) { var b = rb[k], st = lay.stacks[b.si]; san('wye', st.size, b.size, 'Wye (branch into stack)', 1); });
+    lay.stacks.forEach(function (st) { san('el', st.size, 0, '90° long-sweep elbow (stack foot)', 1); san('cpl', st.size, 0, 'Coupling', Math.max(0, Math.ceil((lay.stackH + 0.6) / 3) - 1)); });
+    lay.bsegs.forEach(function (b, i) { san('el', b.size, 0, '90° ¼ bend elbow', turns(b.pts)); san('cpl', b.size, 0, 'Coupling', Math.max(0, Math.ceil(b.len / 3) - 1)); if (i) san('wye', b.size, lay.bsegs[i - 1].size, 'Wye (stack into building drain)', 1); });
+    san('co', (lay.bsegs[lay.bsegs.length - 1] || {}).size || 102, 0, 'Cleanout (branch ends, stack feet, building drain turns)', lay.cleanouts);
+    lay.leaders.forEach(function () { san('el', lay.leaderSize || 76, 0, '90° elbow (downspout foot)', 1); });
+    lay.ssegs.forEach(function (b) { san('el', b.size, 0, '90° ¼ bend elbow (storm)', turns(b.pts)); });
+    return Object.keys(bag).map(function (k) { return bag[k]; });
+  }
+  function price(k, dflt) { var p = S.prices[k]; return p != null && p !== '' ? +p : dflt; }
+  function buildSheet() {
+    var d = D, L = d.L, g1 = [], g2 = [], g3 = [], g4 = [], add = function (g, key, desc, unit, qty, dflt) { if (qty) g.push([key, desc + (LISTED[key] ? ' †' : ''), unit, qty, price(key, dflt)]); };
+    if (!L.rows.length) {
+      if (window.Building) Building.report('plumbing', { direct: 0, grand: 0, note: 'no plumbing fixtures — no T&B, kitchen or laundry in the building' });
+      $('reportBox').innerHTML = '<div class="report"><p>Add fixtures on the <b>Fixtures &amp; Loads</b> tab to build the bill of materials.</p></div>'; return;
+    }
+    // A. fixtures (summed by type)
+    var byK = {}; L.rows.forEach(function (r) { byK[r.k] = (byK[r.k] || 0) + r.qty; });
+    Object.keys(byK).forEach(function (k) { add(g1, 'fx_' + k, P.FIX[k].name + (P.FIX[k].trap ? ', complete with trap &amp; fittings' : ', with fittings'), 'set', byK[k], PRICE['fx_' + k]); });
+    // B. water supply (PPR): main = developed length, branches per fixture at 19 mm (13 mm for lavatories)
+    var nfx = L.rows.reduce(function (a, r) { return a + (P.FIX[r.k].ws[0] || P.FIX[r.k].fv ? r.qty : 0); }, 0);
+    var pprLen = {}, pl = function (s, m) { if (s) pprLen[s] = (pprLen[s] || 0) + m; };
+    // measured on the plan where fixtures sit in rooms; the allowance only for fixtures not in a room
+    if (d.placed) d.lay.wsegs.forEach(function (w) { pl(w.main && !d.sup.over ? d.sup.pipe : w.size, w.len * 1.05); });   // each run at its own size
+    else if (!d.sup.over) pl(d.sup.pipe, d.devlen * 1.05);
+    var unWs = d.lay.unplaced.reduce(function (a, x) { var q = P.FIX[x.k]; return a + (q && (q.ws[0] || q.fv) ? Math.round(num(x.qty)) : 0); }, 0);
+    pl(19, d.placed ? unWs * num(S.bw) : nfx * num(S.bw));
+    Object.keys(pprLen).sort(function (a, b) { return a - b; }).forEach(function (s) { var pcs = Math.ceil(pprLen[s] / 4); add(g2, 'ppr' + s, s + ' mm PPR pipe PN20, 4.00 m (' + f(pprLen[s], 1) + ' m)', 'pc', pcs, PRICE.ppr[s] || 4000); });
+    if (!d.sup.over) add(g2, 'meter', d.sup.meter + ' mm water meter with gate valve &amp; check valve', 'set', 1, PRICE.meter);
+    // C. sanitary & storm (uPVC, 3 m lengths)
+    var pv = {}, pvl = function (s, m) { if (s && m) pv[s] = (pv[s] || 0) + m; };
+    if (d.placed) {
+      if (isNum(S.bdl) && S.bdl !== '') pvl(d.bdrain.size, d.bdl); else d.lay.bsegs.forEach(function (b) { pvl(b.size, b.len); });
+      d.lay.stacks.forEach(function (st) { pvl(st.size, d.lay.stackH + 0.6); pvl(st.vent, d.storey + 0.6); });   // stack to the top floor, vent through the roof
+    } else { pvl(d.bdrain.size, d.bdl); if (d.stack) pvl(d.stack.size, d.height); pvl(d.vent.size, d.vlen); }
+    if (d.placed) { // measured branches; allowance for fixtures not in a room
+      d.lay.dsegs.forEach(function (b) { pvl(b.size, b.len); }); d.lay.arms.forEach(function (a) { pvl(a.size, a.len); });
+      d.lay.unplaced.forEach(function (x) { var q = P.FIX[x.k]; if (q && q.dfu[0]) pvl(q.trap, Math.round(num(x.qty)) * num(S.bd)); });
+    } else L.rows.forEach(function (r) { pvl(P.FIX[r.k].trap, r.qty * num(S.bd)); });                        // each fixture's branch at its Table 7-2 trap size
+    pvl(d.lead.size, num(S.nlead) * d.height);
+    if (d.placed && !(isNum(S.sdl) && S.sdl !== '')) d.lay.ssegs.forEach(function (b) { pvl(b.size, b.len); }); else pvl(d.sdrain.size, d.sdl);
+    Object.keys(pv).sort(function (a, b) { return a - b; }).forEach(function (s) { var pcs = Math.ceil(pv[s] / 3); add(g3, 'pvc' + s, s + ' mm uPVC pipe, 3.00 m (' + f(pv[s], 1) + ' m)', 'pc', pcs, PRICE.pvc[s] || 1200); });
+    if (d.placed) fittings(d).forEach(function (it) { add(it.g === 'w' ? g2 : g3, it.key, it.desc, 'pc', it.qty, it.price); });
+    var pipeCost = g2.concat(g3).reduce(function (a, it) { return a + it[3] * it[4]; }, 0);
+    add(g3, 'fit', (d.placed ? 'Solvent cement, Teflon tape, hangers &amp; sundries — ' : 'Fittings, solvent &amp; supports — ') + f(num(S.fit)) + ' % of pipe cost', 'lot', 1, Math.round(pipeCost * num(S.fit) / 100));
+    // D. septic tank, tanks, pump
+    var m = septicMat(d.sep);
+    add(g4, 'chb', '15 cm concrete hollow blocks — septic tank', 'pc', m.blocks, PRICE.chb);
+    add(g4, 'cement', 'Portland cement 40 kg — septic tank', 'bag', Math.ceil(m.cement), PRICE.cement);
+    add(g4, 'sand', 'Sand — septic tank', 'cu.m', Math.ceil(m.sand * 10) / 10, PRICE.sand);
+    add(g4, 'gravel', 'Gravel ¾″ — septic tank slabs', 'cu.m', Math.ceil(m.gravel * 10) / 10, PRICE.gravel);
+    add(g4, 'tankpe', 'Water tank, ' + f(d.tk.roof) + ' m³ (roof / elevated)', 'unit', d.tk.roof ? 1 : 0, PRICE.tankpe);
+    add(g4, 'pump', 'Booster pump ' + (d.pp.motor || '?') + ' hp with pressure tank', 'set', d.pp.motor ? 1 : 0, PRICE.pump);
+    var groups = [['A. PLUMBING FIXTURES', g1], ['B. WATER SUPPLY', g2], ['C. SANITARY, VENT &amp; STORM DRAINAGE', g3], ['D. SEPTIC TANK, TANKS &amp; PUMP', g4]], mat = 0, body = '';
+    groups.forEach(function (gr) {
+      if (!gr[1].length) return;
+      var sub = 0; body += '<tr class="sub"><td colspan="5">' + gr[0] + '</td></tr>';
+      gr[1].forEach(function (it, i) { var amt = it[3] * it[4]; sub += amt;
+        body += '<tr><td class="c">' + (i + 1) + '</td><td>' + it[1] + '</td><td class="n">' + f(it[3], 1) + ' ' + it[2] + '</td><td class="n"><input data-p="' + it[0] + '" value="' + it[4] + '" inputmode="decimal" aria-label="Unit cost"></td><td class="n">' + f(amt) + '</td></tr>'; });
+      body += '<tr class="sub"><td></td><td>Subtotal</td><td></td><td></td><td class="n">' + f(sub) + '</td></tr>'; mat += sub;
+    });
+    var lab = mat * num(S.labor) / 100;
+    $('reportBox').innerHTML = '<div class="report"><div class="rhead"><div><div class="prj">' + esc(S.prj || 'Plumbing Estimate') + '</div><div style="font-size:.8rem;color:#4f5b65">' +
+      esc(S.owner ? 'Owner: ' + S.owner : '') + (S.loc ? ' · ' + esc(S.loc) : '') + '</div></div><div class="meta">PLUMBING BILL OF MATERIALS<br>' + f(L.ws) + ' WSFU · ' + L.dfu + ' DFU<br>' +
+      new Date().toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric' }) + '</div></div>' +
+      '<h3>DESIGN SUMMARY</h3><table class="rpt"><tbody>' +
+      '<tr><td>Water meter / building supply</td><td>' + (d.sup.over ? '⚠ beyond Table 6-6' : d.sup.meter + ' mm / ' + d.sup.pipe + ' mm') + ' · ' + f(d.gpm, 1) + ' gpm</td></tr>' +
+      '<tr><td>Building drain / stack / vent</td><td>' + mm(d.bdrain.size) + ' / ' + (d.stack ? mm(d.stack.size) : '—') + ' / ' + mm(d.vent.size) + '</td></tr>' +
+      '<tr><td>Downspouts / storm drain</td><td>' + num(S.nlead) + ' × ' + mm(d.lead.size) + ' / ' + mm(d.sdrain.size) + '</td></tr>' +
+      '<tr><td>Septic tank (inside)</td><td>' + f(d.sep.W) + ' × ' + f(d.sep.total) + ' m, liquid ' + f(d.sep.D) + ' m (' + f(d.sep.V) + ' m³)</td></tr>' +
+      '<tr><td>Tanks / pump</td><td>' + f(d.tk.roof) + ' m³ roof, ' + f(d.tk.ground) + ' m³ ground · ' + (d.pp.motor || '?') + ' hp, ' + f(d.pp.H) + ' m head</td></tr></tbody></table>' +
+      (d.lay.rooms.length ? (d.lay.floors.length ? d.lay.floors : [1]).map(function (n) { return '<div class="fig">' + planSVG(d.lay, n, false) + '</div>'; }).join('') : '') +
+      '<div class="fig">' + riser(d) + '</div>' +
+      '<h3>BILL OF MATERIALS</h3><table class="rpt"><thead><tr><th>Item</th><th>Description</th><th>Quantity</th><th>Unit cost ₱</th><th>Amount ₱</th></tr></thead><tbody>' + body +
+      '<tr class="sub"><td></td><td>Total materials</td><td></td><td></td><td class="n">' + f(mat) + '</td></tr><tr><td></td><td>Labor (' + f(num(S.labor)) + ' % of materials)</td><td></td><td></td><td class="n">' + f(lab) + '</td></tr>' +
+      '<tr class="grand"><td></td><td>TOTAL ESTIMATED COST</td><td></td><td></td><td class="n">₱ ' + f(mat + lab) + '</td></tr></tbody></table>' +
+      (window.Building ? (Building.report('plumbing', { direct: mat + lab, grand: mat + lab, note: 'materials + ' + f(num(S.labor)) + ' % labor' }), '') : '') +
+      '<div class="foot">† Unit cost from the <i>Construction Materials – Pampanga</i> price list (retail, pick-up; date not printed on the list — confirm before bidding). Other unit costs are samples.<br>Prepared with the Plumbing Estimator by Jennifer Rebadeo · RNPCP and Fajardo, <i>Plumbing Design and Estimate</i> · quantities subject to the final plans and take-off</div></div>';
+  }
+  $('reportBox').addEventListener('change', function (e) { var k = e.target.dataset.p; if (!k) return; S.prices[k] = e.target.value === '' ? null : +e.target.value; save(); buildSheet(); });
+  $('printBtn').onclick = function () { window.print(); };
+
+  // ---------------- references ----------------
+  $('tbFix').innerHTML = '<table><tr><th>Fixture</th><th>WSFU private</th><th>WSFU public</th><th>DFU private</th><th>DFU public</th><th>Trap mm</th></tr>' +
+    FK.map(function (k) { var x = P.FIX[k]; return '<tr><td>' + esc(x.name) + '</td><td class="n">' + (x.fv ? 'Table 6-4' : x.ws[0]) + '</td><td class="n">' + (x.fv ? 'Table 6-4' : x.ws[1]) + '</td><td class="n">' + x.dfu[0] + '</td><td class="n">' + x.dfu[1] + '</td><td class="n">' + (x.trap || '—') + '</td></tr>'; }).join('') + '</table>';
+  $('tb75').innerHTML = '<table><tr><th>Pipe mm</th>' + P.DSZ.map(function (s) { return '<th>' + s + '</th>'; }).join('') + '</tr>' +
+    [['Vertical DFU', P.DV], ['Horizontal DFU (2 %)', P.DH], ['Vent DFU', P.VFU], ['Vent max length m', P.VLEN]].map(function (r) { return '<tr><td>' + r[0] + '</td>' + P.DSZ.map(function (_, i) { return '<td class="n">' + (r[1][i] == null ? '' : r[1][i]) + '</td>'; }).join('') + '</tr>'; }).join('') + '</table>';
+  function tb66() {
+    $('tb66').innerHTML = '<table><tr><th>Meter mm</th><th>Pipe mm</th>' + P.LEN.map(function (l) { return '<th>' + l + '</th>'; }).join('') + '</tr>' +
+      P.T66[$('tb66p').value].map(function (r) { return '<tr><td class="n">' + r[0] + '</td><td class="n">' + r[1] + '</td>' + r[2].map(function (v) { return '<td class="n">' + v + '</td>'; }).join('') + '</tr>'; }).join('') + '</table>';
+  }
+  $('tb66p').onchange = tb66; tb66();
+
+  // ---------------- save / open / new ----------------
+  function cleanNum(v) { return v === '' || v == null || !isFinite(+v) ? '' : +v; }
+  function loadProject(dta) { // trust boundary: keep only known fields
+    if (!dta || typeof dta !== 'object' || !Array.isArray(dta.fixtures)) throw new Error('This is not a Plumbing Estimator project file.');
+    var n = JSON.parse(JSON.stringify(DEF)), str = function (v, dv) { return typeof v === 'string' ? v.slice(0, 120) : dv; };
+    ['prj', 'owner', 'loc'].forEach(function (k) { n[k] = str(dta[k], ''); });
+    if (P.PRESS[dta.press]) n.press = dta.press;
+    if (dta.slope === '0.01' || dta.slope === '0.02') n.slope = dta.slope;
+    if (dta.sslope === '0.01' || dta.sslope === '0.02') n.sslope = dta.sslope;
+    if (['0.17', '0.14', '0.086', '0.057'].indexOf(dta.stype) >= 0) n.stype = dta.stype;
+    if (P.FLOW[dta.flowuse]) n.flowuse = dta.flowuse;
+    if (P.OCC[dta.occType]) n.occType = dta.occType;
+    ['storey', 'devlen', 'ventlen', 'roof', 'rain', 'nlead', 'persons', 'occ', 'lpd', 'lift', 'fric', 'resid', 'eff', 'bdl', 'bw', 'bd', 'sdl', 'fit', 'labor', 'pmain', 'males', 'females', 'units', 'cover'].forEach(function (k) { if (k in dta) n[k] = cleanNum(dta[k]); });
+    n.fixtures = dta.fixtures.filter(function (x) { return x && P.FIX[x.k]; }).slice(0, 300).map(function (x) { return { fl: Math.min(6, Math.max(1, Math.round(+x.fl) || 1)), k: x.k, qty: cleanNum(x.qty), pub: +x.pub ? 1 : 0, r: typeof x.r === 'string' ? x.r.slice(0, 40) : '' }; });
+    if (Array.isArray(dta.rooms)) n.rooms = dta.rooms.filter(function (r) { return r && typeof r.id === 'string'; }).slice(0, 100).map(function (r) {
+      return { id: r.id.slice(0, 40), n: str(r.n, 'Room'), fl: Math.min(6, Math.max(1, Math.round(+r.fl) || 1)), L: cleanNum(r.L), W: cleanNum(r.W), d: cleanNum(r.d), wn: cleanNum(r.wn), x: cleanNum(r.x), y: cleanNum(r.y) }; });
+    ['meter', 'sept', 'outfall'].forEach(function (k) { n[k] = dta[k] && isFinite(+dta[k].x) && isFinite(+dta[k].y) ? { x: +dta[k].x, y: +dta[k].y } : null; });
+    n.stacks = Array.isArray(dta.stacks) ? dta.stacks.filter(function (p) { return p && isFinite(+p.x) && isFinite(+p.y); }).slice(0, 10).map(function (p) { return { x: +p.x, y: +p.y }; }) : [];
+    var o = dta.outline; n.outline = o && [o.x, o.y, o.L, o.W].every(function (v) { return isFinite(+v); }) && +o.L > 0 && +o.W > 0 ? { x: +o.x, y: +o.y, L: +o.L, W: +o.W } : null;
+    n.vf = Math.min(6, Math.max(1, Math.round(+dta.vf) || 1));
+    if (dta.prices && typeof dta.prices === 'object') Object.keys(dta.prices).forEach(function (k) { if (/^\w{1,12}$/.test(k) && isFinite(+dta.prices[k])) n.prices[k] = +dta.prices[k]; });
+    S = n; save(); syncInputs(); rmRows(); fxRows(); calc();
+  }
+  $('saveP').onclick = function () {
+    var a = document.createElement('a');
+    a.href = URL.createObjectURL(new Blob([JSON.stringify(S, null, 1)], { type: 'application/json' }));
+    a.download = (S.prj || 'plumbing-project').replace(/[^\w-]+/g, '-').replace(/^-|-$/g, '') + '.plumbing.json';
+    document.body.appendChild(a); a.click(); a.remove(); setTimeout(function () { URL.revokeObjectURL(a.href); }, 1000);
+  };
+  $('openP').onchange = function () {
+    var file = this.files[0], inp = this; if (!file) return;
+    file.text().then(function (t) {
+      try { loadProject(JSON.parse(t)); $('pMsg').textContent = 'Opened ' + file.name; }
+      catch (e) { $('pMsg').textContent = '⚠ ' + (e instanceof SyntaxError ? 'That file is not valid JSON.' : e.message); }
+      inp.value = '';
+    });
+  };
+  $('newP').onclick = function () { if (confirm('Start a new project from the sample house? Save first if you want to keep this one.')) { loadProject(JSON.parse(JSON.stringify(DEF))); $('pMsg').textContent = 'New project started'; } };
+
+  if (!CE) $('pMsg').textContent = '⚠ Septic tank materials need ../construction-estimator/estimator.js next to this folder';
+  rmRows(); fxRows(); calc();
+})();
+</script>
+
+</body>
+</html>

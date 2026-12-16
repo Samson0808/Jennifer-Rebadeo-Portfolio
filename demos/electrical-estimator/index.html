@@ -1,0 +1,1187 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Electrical Estimator — by Jennifer Rebadeo</title>
+<meta name="description" content="Interactive electrical layout and estimate based on Electrical Layout and Estimate by Max B. Fajardo Jr. and Leo R. Fajardo.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Sans:ital,wght@0,400;0,500;0,700;1,400&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#1a1410; --card:rgba(255,255,255,.04); --line:rgba(255,255,255,.12);
+    --ink:#faf6f0; --mut:#c8b89a; --yel:#e8a020; --yel2:#e8d5b0; --ok:#2d9e6b; --rust:#c0440e;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{background:var(--bg);color:var(--ink);font:16px/1.55 "DM Sans","Segoe UI",system-ui,sans-serif;
+    background-image:repeating-linear-gradient(0deg,transparent,transparent 39px,rgba(255,255,255,.025) 39px,rgba(255,255,255,.025) 40px),
+    repeating-linear-gradient(90deg,transparent,transparent 39px,rgba(255,255,255,.025) 39px,rgba(255,255,255,.025) 40px)}
+  a{color:var(--yel)}
+  .stripe{height:8px;background:repeating-linear-gradient(45deg,var(--rust) 0 14px,#1a1410 14px 28px)}
+  header{padding:48px 20px 28px;max-width:1080px;margin:0 auto}
+  .byline{color:var(--yel);text-transform:uppercase;letter-spacing:.22em;font-size:.78rem;font-weight:700}
+  h1{font-size:clamp(2rem,5vw,3.2rem);line-height:1.1;margin:.2em 0 .3em;font-family:"Bebas Neue","DM Sans",sans-serif;letter-spacing:.01em}
+  h1 .thin{color:var(--mut);font-weight:300}
+  .lede{color:var(--mut);max-width:660px}
+  nav{position:sticky;top:0;z-index:5;background:rgba(26,20,16,.94);backdrop-filter:blur(6px);border-bottom:1px solid var(--line)}
+  nav .wrap{max-width:1080px;margin:0 auto;padding:0 12px;display:flex;gap:2px;overflow-x:auto}
+  nav button{all:unset;cursor:pointer;padding:14px 16px;color:var(--mut);font-weight:600;font-size:.92rem;white-space:nowrap;border-bottom:3px solid transparent}
+  nav button:hover{color:var(--ink)}
+  nav button.on{color:var(--yel);border-bottom-color:var(--yel)}
+  main{max-width:1080px;margin:0 auto;padding:32px 16px 80px}
+  section{display:none} section.on{display:block}
+  [hidden]{display:none!important}
+  label.btn:focus-within{outline:3px solid var(--yel);outline-offset:2px}
+  #sched td:not(:nth-child(2)),.rpt td:not(:nth-child(2)){white-space:nowrap}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:20px;margin-bottom:14px}
+  h2{font-size:1.35rem;margin-bottom:2px;font-family:"Bebas Neue","DM Sans",sans-serif;letter-spacing:.02em}
+  .src{color:var(--mut);font-size:.88rem;margin-bottom:18px}
+  .src b{color:var(--yel2);font-weight:600}
+  .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px;margin-bottom:14px}
+  label{display:block;font-size:.78rem;font-weight:600;color:var(--mut);text-transform:uppercase;letter-spacing:.07em;margin-bottom:5px}
+  input,select{width:100%;background:var(--yel);border:1px solid #b97c12;border-radius:8px;color:#14161b;padding:10px 12px;font-size:1rem;font-weight:500;font-family:inherit}
+  input:focus,select:focus{outline:2px solid #8a5d00;border-color:#8a5d00}
+  .res{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin-top:6px}
+  .stat{background:rgba(255,255,255,.05);border:1px solid var(--line);border-left:4px solid var(--yel);border-radius:10px;padding:12px 16px}
+  .stat .v{font:26px/1.1 "Bebas Neue","DM Sans",sans-serif;color:var(--yel2);letter-spacing:.02em}
+  .stat .u{font-size:.85rem;color:var(--mut)}
+  .stat.tot{border-left-color:var(--ok)} .stat.tot .v{color:#6de8b0}
+  .steps{margin-top:18px;background:rgba(0,0,0,.25);border:1px dashed var(--line);border-radius:10px;padding:16px 18px}
+  .steps h3{font-size:.78rem;color:var(--yel);letter-spacing:.18em;text-transform:uppercase;margin-bottom:8px}
+  .steps li{margin-left:18px;color:#e2d8c8;font-size:.92rem;padding:2px 0}
+  .steps details{margin:6px 0} .steps summary{cursor:pointer;color:var(--yel2);font-size:.9rem}
+  .tw{overflow-x:auto}
+  table{width:100%;border-collapse:collapse;font-size:.9rem;margin:8px 0 16px}
+  th,td{border:1px solid var(--line);padding:8px 10px;text-align:left}
+  th{background:rgba(255,255,255,.06);color:var(--yel2)}
+  td.n{font-variant-numeric:tabular-nums;text-align:right}
+  /* editable rows */
+  table.ed td{padding:4px}
+  table.ed input,table.ed select{padding:6px 8px;font-size:.9rem;min-width:70px}
+  table.ed td.o{color:var(--yel2);text-align:center;white-space:nowrap}
+  .x{all:unset;cursor:pointer;color:var(--rust);font-weight:700;padding:0 8px}
+  .btn{all:unset;cursor:pointer;background:var(--ok);color:#0e2018;font-weight:700;padding:8px 14px;border-radius:8px;font-size:.9rem}
+  .btn.ghost{background:none;border:1px solid var(--line);color:var(--mut)}
+  .fig{background:#fdfcf7;border:1px solid var(--line);border-radius:12px;padding:10px 10px 4px;margin:16px 0 18px;box-shadow:6px 6px 0 #0c0d10}
+  .fig svg{width:100%;height:auto;display:block}
+  .fig .cap{font-size:.7rem;color:#6f6a5c;text-transform:uppercase;letter-spacing:.13em;text-align:center;padding:7px 0}
+  svg .d{font:11px "Segoe UI",sans-serif;fill:#5a4632}
+  svg .t{font:700 12px "Segoe UI",sans-serif;fill:#26221a}
+  svg .b{font:700 10px "Segoe UI",sans-serif;fill:#1a1408}
+  svg .m{font:italic 10px Georgia,serif;fill:#8a7f68}
+  .legend{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:.72rem;color:#5a4632;padding:0 8px 6px}
+  .legend i{display:inline-block;width:18px;height:3px;vertical-align:middle;margin-right:4px}
+  /* estimate sheet */
+  .report{background:#fff;color:#22221d;border:1px solid var(--line);border-radius:12px;padding:26px 30px 30px;box-shadow:6px 6px 0 #0c0d10;overflow-x:auto}
+  .report .rhead{display:flex;justify-content:space-between;gap:18px;flex-wrap:wrap;border-bottom:3px double #8a8574;padding-bottom:10px;margin-bottom:12px}
+  .report .prj{font:800 1.25rem "Segoe UI",sans-serif}
+  .report .meta{text-align:right;font-size:.72rem;color:#5c5748;line-height:1.7}
+  .report h3{font-size:.7rem;letter-spacing:.18em;color:#6d6757;margin:20px 0 6px}
+  table.rpt{font-size:.84rem;background:#fff}
+  .rpt th{background:#efeee6;border:1px solid #a9a394;padding:5px 7px;font-size:.66rem;letter-spacing:.06em;text-transform:uppercase;color:#3d3831}
+  .rpt td{border:1px solid #a9a394;padding:4px 7px;color:#22221d}
+  .rpt td.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+  .rpt td.c{text-align:center}
+  .rpt tr.sub td{background:#c9e3a5;font-weight:700}
+  .rpt tr.grand td{background:#b4d68a;font-weight:800;font-size:.9rem}
+  .rpt input{all:unset;width:80px;text-align:right;border-bottom:1px dashed #b98a4d;font-variant-numeric:tabular-nums}
+  .rpt input:focus{background:#fffbe6}
+  .report .foot{margin-top:12px;font-size:.7rem;color:#6d6757;display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px}
+  .book{display:flex;gap:22px;align-items:flex-start;flex-wrap:wrap;margin-bottom:8px}
+  .cover{flex:0 0 150px;height:215px;border-radius:6px 12px 12px 6px;background:linear-gradient(160deg,#f5b301,#c78a00);box-shadow:8px 8px 0 #0b0c0f;padding:18px 14px;color:#1a1408;display:flex;flex-direction:column;justify-content:space-between;font-weight:800}
+  .cover .t{font-size:1.05rem;line-height:1.25} .cover .a{font-size:.8rem}
+  .two{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:14px}
+  footer{border-top:1px solid var(--line);padding:26px 20px;text-align:center;color:var(--mut);font-size:.85rem}
+  footer b{color:var(--yel)}
+  :focus-visible{outline:3px solid var(--yel)!important;outline-offset:2px}
+  .skip{position:absolute;left:-9999px;top:0;z-index:99;background:var(--yel);color:#14161b;padding:10px 16px;font-weight:700}
+  .skip:focus{left:0}
+  @page{size:A4 portrait;margin:14mm 12mm 16mm}
+  @media print{
+    body{background:#fff}
+    .stripe,header,nav,footer,.noprint{display:none!important}
+    body *{visibility:hidden}
+    #reportBox,#reportBox *{visibility:visible}
+    #reportBox{position:absolute;left:0;top:0;width:100%}
+    .report{box-shadow:none;border:none;padding:0}
+    .rpt tr{page-break-inside:avoid}
+    .rpt th,.rpt tr.sub td,.rpt tr.grand td{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+    .fig{box-shadow:none;page-break-inside:avoid}
+  }
+  .disclaim{max-width:760px;margin:16px 0 0;padding:12px 16px;border:1px solid var(--line,rgba(255,255,255,.14));border-left:4px solid var(--acc,#e8a33d);background:rgba(255,255,255,.04);color:var(--ink);font-size:.95rem;line-height:1.55}
+</style>
+<style>.demo-banner{position:sticky;top:0;z-index:99;background:#0d1b2a;color:#e8eef5;font:600 14px/1.5 "DM Sans",sans-serif;padding:10px 20px;border-bottom:2px solid #e8a33d}.demo-banner a{color:#ffc766}#tabs .demo-locked{font-style:italic}.demo-lock{text-align:center;padding:48px 24px}.demo-lock p{font-size:16px;max-width:52ch;margin:10px auto 0}.demo-lock a{color:inherit;font-weight:700}</style></head>
+<body><div class="demo-banner">PUBLIC DEMO · Tabs marked 🔒 are in the full version only.  <a href="../../index.html#contact">Request full access ↗</a> · <a href="../../index.html#tools">← Back to portfolio</a></div>
+<a class="skip" href="#calcmain">Skip to the calculators</a>
+<div class="stripe"></div>
+<header>
+  <div class="byline">Electrical Layout &amp; Estimating Toolkit </div>
+  <h1>Electrical Estimator <span class="thin">by Jennifer Rebadeo</span></h1>
+  <p class="lede">List your rooms and appliances and get the lighting and outlet layout, the schedule of loads, wire and conduit sizes, breakers, service entrance and a bill of materials. Uses the estimating methods described in <b>Max B. Fajardo Jr. &amp; Leo R. Fajardo, <i>Electrical Layout and Estimate</i></b>. Cited for reference; not affiliated with or endorsed by the authors or publishers. Every plan draws itself <b>to scale</b> from your inputs.</p>
+  <div class="disclaim" role="note"><b>Disclaimer:</b> This tool provides <b>rough estimates based on textbook averages</b>. A licensed civil engineer (Engr. Jennifer H. Rebadeo) or architect must verify all quantities before purchasing materials or bidding on projects.</div>
+</header>
+
+<nav><div class="wrap" id="tabs">
+  <button data-s="layout" class="demo-locked" title="Full version only">🔒 Layout &amp; Load Schedule</button>
+  <button data-s="model" class="demo-locked" title="Full version only">🔒 🏠 3D Model</button>
+  <button data-s="lighting" class="on">Illumination</button>
+  <button data-s="motors">Motors</button>
+  <button data-s="ohms">Voltage Drop</button>
+  <button data-s="sheet" class="demo-locked" title="Full version only">🔒 📋 Estimate Sheet</button>
+  <button data-s="book" class="demo-locked" title="Full version only">🔒 The Book</button>
+</div></nav>
+
+<main id="calcmain">
+
+<!-- ================= LAYOUT ================= -->
+<section id="layout"><div class="card demo-lock"><h2>🔒 Layout   Load Schedule</h2><p class="src">This part of the Electrical Estimator is available in the full version only. <a href="../../index.html#contact">Contact Engr. Jennifer Rebadeo</a> for access or a walkthrough.</p></div><div hidden><button id="saveP"></button>
+<input id="openP" type="file">
+<button id="dxfP"></button>
+<button id="newP"></button>
+<span id="pMsg"></span>
+<input id="prj" data-k="prj">
+<input id="owner" data-k="owner">
+<input id="loc" data-k="loc">
+<select id="svc" data-k="svc"><option value="2"></option><option value="3"></option></select>
+<select id="ins" data-k="ins"><option value="TW"></option><option value="THW"></option></select>
+<select id="method" data-k="method"><option value="opt"></option><option value="flat"></option></select>
+<select id="egc" data-k="egc"><option value="1"></option><option value="0"></option></select>
+<select id="amb" data-k="amb"><option value="30"></option><option value="40"></option><option value="50"></option><option value="60"></option><option value="70"></option></select>
+<input id="kva" data-k="kva" type="number" min="0" step="any">
+<input id="z" data-k="z" type="number" min="0" step="any">
+<select id="lp2" data-k="lp2"><option value=""></option><option value="1"></option></select>
+<table><tbody id="roomRows"></tbody></table>
+<button id="addRoom"></button>
+<button id="autoArr"></button>
+<select id="lamp" data-k="lamp"></select>
+<input id="lamps" data-k="lamps" type="number" min="1" step="1">
+<select id="cu" data-k="cu"></select>
+<select id="mf" data-k="mf"></select>
+<input id="ceil" data-k="ceil" type="number" min="0" step="any">
+<table><tbody id="appRows"></tbody></table>
+<button id="addApp"></button>
+<div id="flBar"></div>
+<div id="planFig"></div>
+<div id="sched"></div>
+<div id="svcRes"></div>
+<ol id="svcSteps"></ol>
+<div id="ckSteps"></div>
+<div id="riserFig"></div></div></section>
+
+<!-- ================= 3D MODEL ================= -->
+<section id="model"><div class="card demo-lock"><h2>🔒 3D Model</h2><p class="src">This part of the Electrical Estimator is available in the full version only. <a href="../../index.html#contact">Contact Engr. Jennifer Rebadeo</a> for access or a walkthrough.</p></div><div hidden><div id="v-flbox"></div>
+<select id="v-fl" ><option value="all"></option></select>
+<select id="v-room" ><option value="-1"></option></select>
+<input id="v-cut" type="range" min="0" max="1" step="0.05" value="0.55">
+<input id="v-wire" type="checkbox" checked>
+<input id="v-lit" type="checkbox" checked>
+<button id="v-reset"></button>
+<button id="v-png"></button>
+<div id="v3d"></div></div></section>
+
+<!-- ================= ILLUMINATION ================= -->
+<section id="lighting" class="on">
+  <div class="card">
+    <h2>Lumen method — number of fixtures</h2>
+    <p class="src">Method: <b>Illustrations 6-6 &amp; 6-7</b>. Fixtures = illumination × area ÷ (lamps per fixture × lumens × cu × mf). Spacing check by <b>Table 6-8</b> S/MH ratio (Illus. 6-8).</p>
+    <div class="grid">
+      <div><label for="i-l">Room length (m)</label><input id="i-l" type="number" min="0" step="any" value="8"></div>
+      <div><label for="i-w">Room width (m)</label><input id="i-w" type="number" min="0" step="any" value="20"></div>
+      <div><label for="i-mh">Mounting height (m)</label><input id="i-mh" type="number" min="0" step="any" value="3"></div>
+      <div><label for="i-use">Use (Table 6-13)</label><select id="i-use"></select></div>
+      <div><label for="i-lux">Illumination (lux)</label><input id="i-lux" type="number" min="0" step="any" value="538"></div>
+      <div><label for="i-lamp">Lamp (Table 5-3)</label><select id="i-lamp"></select></div>
+      <div><label for="i-n">Lamps per fixture</label><input id="i-n" type="number" min="1" step="1" value="3"></div>
+      <div><label for="i-cu">cu (Table 6-3)</label><input id="i-cu" type="number" min="0" step="any" value="0.38"></div>
+      <div><label for="i-mf">mf (Table 6-4)</label><input id="i-mf" type="number" min="0" step="any" value="0.75"></div>
+      <div><label for="i-dist">Light distribution (Table 6-8)</label><select id="i-dist"></select></div>
+      <div><label for="i-occ">Occupancy (Table 4-3)</label><select id="i-occ"></select></div>
+    </div>
+    <div class="fig" id="i-fig"></div>
+    <div class="res" id="i-res"></div>
+    <div class="steps"><h3>Solution</h3><ol id="i-steps"></ol></div>
+  </div>
+</section>
+
+<!-- ================= MOTORS ================= -->
+<section id="motors">
+  <div class="card">
+    <h2>Motor branch circuits &amp; feeder</h2>
+    <p class="src">Method: <b>Illustrations 4-5 &amp; 4-6</b>. I = hp × 746 ÷ (k × E × pf × eff). Branch wire at <b>125 %</b>; protection <b>250 %</b>, nearest standard rating not exceeding it. Feeder = 125 % of the largest motor + the rest; feeder protection = 250 % of the largest + the rest.</p>
+    <div class="grid">
+      <div><label for="mo-ins">Conductor</label><select id="mo-ins"><option value="THW">THW copper</option><option value="TW">TW copper</option></select></div>
+      <div><label for="mo-oth">Other load on feeder (A)</label><input id="mo-oth" type="number" min="0" step="any" value="0"></div>
+    </div>
+    <div class="tw"><table class="ed"><thead><tr><th>Motor</th><th>hp</th><th>Volts</th><th>System (k)</th><th>pf</th><th>eff</th><th>FLC (A)</th><th></th></tr></thead>
+      <tbody id="moRows"></tbody></table></div>
+    <button class="btn" id="addMo">➕ Add motor</button>
+    <div class="tw" id="moTable" style="margin-top:14px"></div>
+    <div class="res" id="mo-res"></div>
+    <div class="steps"><h3>Solution</h3><ol id="mo-steps"></ol></div>
+  </div>
+</section>
+
+<!-- ================= OHMS ================= -->
+<section id="ohms">
+  <div class="card">
+    <h2>Voltage drop &amp; power loss</h2>
+    <p class="src">Method: <b>Ch. 1-5 Ohm's law &amp; 1-9</b>. Voltage drop = current × resistance of the wire; power loss = I²R. The book's 5 kW pump example shows why 240 V beats 120 V.</p>
+    <div class="grid">
+      <div><label for="v-w">Load (watts)</label><input id="v-w" type="number" min="0" step="any" value="5000"></div>
+      <div><label for="v-v">Supply voltage (V)</label><input id="v-v" type="number" min="0" step="any" value="120"></div>
+      <div><label for="v-r">Line resistance (Ω)</label><input id="v-r" type="number" min="0" step="any" value="0.42"></div>
+    </div>
+    <div class="res" id="v-res"></div>
+    <div class="steps"><h3>Solution</h3><ol id="v-steps"></ol></div>
+  </div>
+</section>
+
+<!-- ================= SHEET ================= -->
+<section id="sheet"><div class="card demo-lock"><h2>🔒 Estimate Sheet</h2><p class="src">This part of the Electrical Estimator is available in the full version only. <a href="../../index.html#contact">Contact Engr. Jennifer Rebadeo</a> for access or a walkthrough.</p></div><div hidden><input id="feed" data-k="feed" type="number" min="0" step="any">
+<input id="labor" data-k="labor" type="number" min="0" step="any">
+<button id="printBtn"></button>
+<div id="reportBox"></div></div></section>
+
+<!-- ================= BOOK ================= -->
+<section id="book"><div class="card demo-lock"><h2>🔒 The Book</h2><p class="src">This part of the Electrical Estimator is available in the full version only. <a href="../../index.html#contact">Contact Engr. Jennifer Rebadeo</a> for access or a walkthrough.</p></div><div hidden><div id="tb41"></div>
+<div id="tb43"></div>
+<div id="tb42"></div>
+<div id="tb41a"></div>
+<div id="tb6"></div>
+<div id="tb53"></div></div></section>
+
+</main>
+<footer>
+  <div class="stripe" style="margin:-26px -20px 26px;height:6px"></div>
+  <b>Electrical Estimator</b> by Jennifer Rebadeo · methods described in <i>Electrical Layout and Estimate</i> (2nd ed.) by Max B. Fajardo Jr. and Leo R. Fajardo · For study and rough estimates only — have the design signed by a Professional Electrical Engineer.
+ · Cited for reference; not affiliated with or endorsed by the authors or publishers.
+
+<script src="elec.js"></script>
+<script src="../building-hub/building.js"></script>
+<script>
+(function () {
+  'use strict';
+  var E = window.Elec, $ = function (id) { return document.getElementById(id); };
+  var f = function (v, d) { return (+v).toLocaleString('en-US', { maximumFractionDigits: d == null ? 2 : d }); };
+  var esc = function (s) { return String(s == null ? '' : s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); };
+  var num = function (v) { v = parseFloat(v); return isFinite(v) && v > 0 ? v : 0; };
+  function opts(sel, obj, cur, valFn) {
+    sel.innerHTML = Object.keys(obj).map(function (k) {
+      var v = valFn ? valFn(k) : k;
+      return '<option value="' + esc(v) + '"' + (String(v) === String(cur) ? ' selected' : '') + '>' + esc(k) + (valFn ? '' : '') + '</option>';
+    }).join('');
+  }
+
+  // ---------------- state ----------------
+  var DEF = {
+    prj: 'Two-Bedroom Residence', owner: '', loc: '', svc: '3', ins: 'TW', method: 'opt',
+    lamp: 'F40 T12 WW (40 W)', lamps: 1, cu: 0.35, mf: 0.7, ceil: 3, feed: 10, labor: 40, lp2: "", egc: "1", amb: "30", kva: 37.5, z: 2,
+    rooms: [
+      { n: 'Living room', L: 5, W: 4, t: 'Living room' }, { n: 'Dining', L: 3.5, W: 3, t: 'Dining' },
+      { n: 'Kitchen', L: 3, W: 3, t: 'Kitchen' }, { n: 'Master bedroom', L: 4, W: 4, t: 'Bedroom' },
+      { n: 'Bedroom 2', L: 3.5, W: 3.5, t: 'Bedroom' }, { n: 'Toilet & bath', L: 2, W: 2.5, t: 'Toilet & bath' },
+      { n: 'Laundry', L: 2, W: 3, t: 'Hallway / stairs / garage' }],
+    apps: [
+      { n: 'Electric range 8 kW', k: 'range', w: 8000, run: 12 }, { n: 'Water heater 2.5 kW', k: 'app', w: 2500, run: 10 },
+      { n: 'Aircon 1.5 hp — master BR', k: 'aircon', w: 1.5, run: 12 }, { n: 'Aircon 1.5 hp — bedroom 2', k: 'aircon', w: 1.5, run: 14 }],
+    motors: [
+      { n: 'Motor 1', hp: 20, v: 220, k: 1.73, pf: 0.85, eff: 0.9, fl: 45 }, { n: 'Motor 2', hp: 15, v: 220, k: 1.73, pf: 0.85, eff: 0.9, fl: 39 },
+      { n: 'Motor 3', hp: 10, v: 220, k: 1.73, pf: 0.85, eff: 0.9, fl: 29 }, { n: 'Motor 4', hp: 7.5, v: 220, k: 1.73, pf: 0.85, eff: 0.9, fl: 21 }],
+    prices: {}
+  };
+  var S;
+  if (window.Building) Building.pull('demo.ee.v1', Building.toElectrical); // opened from the building hub
+  try { S = JSON.parse(localStorage.getItem('demo.ee.v1')) || {}; } catch (e) { S = {}; }
+  Object.keys(DEF).forEach(function (k) { if (S[k] == null) S[k] = JSON.parse(JSON.stringify(DEF[k])); });
+  function save() { try { localStorage.setItem('demo.ee.v1', JSON.stringify(S)); } catch (e) {} }
+  // floors: 1 = GF, 2 = 2F, 3 = 3F … (up to 6)
+  var MAXFL = 6, FLN = ['Ground floor', 'Second floor', 'Third floor', 'Fourth floor', 'Fifth floor', 'Sixth floor'];
+  function flOf(v) { return Math.min(MAXFL, Math.max(1, Math.round(+v) || 1)); }
+  function flTag(fl) { return fl === 1 ? 'GF' : fl + 'F'; }
+  function flName(fl) { return FLN[fl - 1] || fl + 'th floor'; }
+  function flOpts(v) { var o = ''; for (var i = 1; i <= MAXFL; i++) o += '<option value="' + i + '"' + (flOf(v) === i ? ' selected' : '') + '>' + flTag(i) + '</option>'; return o; }
+  if (S.panel2) { S.panels = S.panels || {}; S.panels[2] = S.panel2; delete S.panel2; } // saved before upper floors had one sub-panel each
+
+  // ---------------- tabs ----------------
+  var tabs = $('tabs');
+  function show(id) {
+    [].forEach.call(tabs.children, function (t) { t.classList.toggle('on', t.dataset.s === id); });
+    document.querySelectorAll('main > section').forEach(function (s) { s.classList.toggle('on', s.id === id); });
+    try { localStorage.setItem('demo.ee.tab', id); } catch (e) {}
+    window.dispatchEvent(new Event('ee:tab'));
+  }
+  tabs.addEventListener('click', function (e) { var b = e.target.closest('button'); if (b) show(b.dataset.s); });
+  try { var t0 = localStorage.getItem('demo.ee.tab'); if (t0 && $(t0)) show(t0); } catch (e) {}
+
+  // trust boundary: no negative dimensions
+  document.addEventListener('input', function (e) {
+    var el = e.target;
+    if (el.tagName === 'INPUT' && el.type === 'number' && el.min === '0' && +el.value < 0) el.value = 0;
+  });
+
+  // ---------------- project inputs ----------------
+  opts($('lamp'), E.LAMPS, S.lamp);
+  opts($('cu'), E.CU, S.cu, function (k) { return E.CU[k]; });
+  opts($('mf'), E.MF, S.mf, function (k) { return E.MF[k]; });
+  function syncInputs() { [].forEach.call(document.querySelectorAll('[data-k]'), function (el) { el.value = S[el.dataset.k]; }); }
+  [].forEach.call(document.querySelectorAll('[data-k]'), function (el) {
+    el.value = S[el.dataset.k];
+    el.addEventListener('input', function () {
+      S[el.dataset.k] = el.type === 'number' || el.id === 'cu' || el.id === 'mf' ? +el.value : el.value;
+      save(); calcAll();
+      if (el.id === 'amb' || el.id === 'ins') calcMotors();
+    });
+  });
+
+  // ---------------- editable rows ----------------
+  var OUTK = ['Carport (outdoor)', 'Garden / walk (outdoor)', 'Porch / balcony (outdoor)'];
+  var LUXK = Object.keys(E.LUX).concat(OUTK);
+  var KINDS = { app: 'Appliance (W)', range: 'Range / cooking (W)', aircon: 'Aircon (hp)' };
+  function roomRows() {
+    $('roomRows').innerHTML = S.rooms.map(function (r, i) {
+      return '<tr data-i="' + i + '"><td><input data-f="n" value="' + esc(r.n) + '" aria-label="Room name"></td>' +
+        '<td><select data-f="fl" aria-label="Floor" style="min-width:64px">' + flOpts(r.fl) + '</select></td>' +
+        '<td><input data-f="L" type="number" min="0" step="any" value="' + r.L + '" aria-label="Length"></td>' +
+        '<td><input data-f="W" type="number" min="0" step="any" value="' + r.W + '" aria-label="Width"></td>' +
+        '<td><input data-f="x" type="number" step="0.05" value="' + (isNum(r.x) ? r.x : '') + '" aria-label="X position, m from the left" style="min-width:64px"></td>' +
+        '<td><input data-f="y" type="number" step="0.05" value="' + (isNum(r.y) ? r.y : '') + '" aria-label="Y position, m from the top" style="min-width:64px"></td>' +
+        '<td><select data-f="t" aria-label="Room use">' + LUXK.map(function (k) { return '<option' + (k === r.t ? ' selected' : '') + '>' + esc(k) + '</option>'; }).join('') + '</select></td>' +
+        '<td><input data-f="d" type="number" min="0" step="1" value="' + dflt(r, 'd') + '" aria-label="Doors" style="min-width:56px"></td>' +
+        '<td><input data-f="wn" type="number" min="0" step="1" value="' + dflt(r, 'wn') + '" aria-label="Windows" style="min-width:56px"></td>' +
+        '<td class="o" data-o="fx"></td><td class="o" data-o="co"></td><td><button class="x" data-del aria-label="Remove room">✕</button></td></tr>';
+    }).join('');
+  }
+  function appRows() {
+    $('appRows').innerHTML = S.apps.map(function (a, i) {
+      return '<tr data-i="' + i + '"><td><input data-f="n" value="' + esc(a.n) + '" aria-label="Appliance"></td>' +
+        '<td><select data-f="fl" aria-label="Floor" style="min-width:64px">' + flOpts(a.fl) + '</select></td>' +
+        '<td><select data-f="k" aria-label="Type">' + Object.keys(KINDS).map(function (k) { return '<option value="' + k + '"' + (k === a.k ? ' selected' : '') + '>' + KINDS[k] + '</option>'; }).join('') + '</select></td>' +
+        '<td><input data-f="w" type="number" min="0" step="any" value="' + a.w + '" aria-label="Watts or hp"></td>' +
+        '<td><input data-f="run" type="number" min="0" step="any" value="' + a.run + '" aria-label="Run length"></td>' +
+        '<td><button class="x" data-del aria-label="Remove appliance">✕</button></td></tr>';
+    }).join('');
+  }
+  function moRows() {
+    $('moRows').innerHTML = S.motors.map(function (m, i) {
+      return '<tr data-i="' + i + '"><td><input data-f="n" value="' + esc(m.n) + '" aria-label="Motor"></td>' +
+        ['hp', 'v'].map(function (k) { return '<td><input data-f="' + k + '" type="number" min="0" step="any" value="' + m[k] + '" aria-label="' + k + '"></td>'; }).join('') +
+        '<td><select data-f="k" aria-label="System">' + [[1, '1φ 2-wire (1.0)'], [2, '1φ 3-wire (2.0)'], [1.73, '3φ 3-wire (1.73)'], [3, '3φ 4-wire (3.0)']].map(function (o) {
+          return '<option value="' + o[0] + '"' + (+m.k === o[0] ? ' selected' : '') + '>' + o[1] + '</option>'; }).join('') + '</select></td>' +
+        ['pf', 'eff', 'fl'].map(function (k) { return '<td><input data-f="' + k + '" type="number" min="0" step="any" value="' + (m[k] || '') + '" aria-label="' + k + '"' + (k === 'fl' ? ' placeholder="computed"' : '') + '></td>'; }).join('') +
+        '<td><button class="x" data-del aria-label="Remove motor">✕</button></td></tr>';
+    }).join('');
+  }
+  function bindRows(tb, list, rerender, recalc) {
+    tb.addEventListener('input', function (e) {
+      var tr = e.target.closest('tr'), fld = e.target.dataset.f; if (!tr || !fld) return;
+      var v = e.target.value, isNum = e.target.type === 'number' || (e.target.tagName === 'SELECT' && v !== '' && !isNaN(+v));
+      list()[+tr.dataset.i][fld] = isNum && v !== '' ? +v : v;
+      save(); recalc();
+    });
+    tb.addEventListener('change', function (e) { if (e.target.tagName === 'SELECT') { save(); recalc(); } });
+    tb.addEventListener('click', function (e) {
+      if (!e.target.closest('[data-del]')) return;
+      list().splice(+e.target.closest('tr').dataset.i, 1); save(); rerender(); recalc();
+    });
+  }
+  bindRows($('roomRows'), function () { return S.rooms; }, roomRows, calcAll);
+  bindRows($('appRows'), function () { return S.apps; }, appRows, calcAll);
+  bindRows($('moRows'), function () { return S.motors; }, moRows, calcMotors);
+  $('addRoom').onclick = function () { S.rooms.push({ n: 'Room ' + (S.rooms.length + 1), L: 3, W: 3, t: 'Bedroom', fl: curFl() }); save(); roomRows(); calcAll(); };
+  $('addApp').onclick = function () { S.apps.push({ n: 'Appliance', k: 'app', w: 1500, run: 10 }); save(); appRows(); calcAll(); };
+  $('addMo').onclick = function () { S.motors.push({ n: 'Motor ' + (S.motors.length + 1), hp: 5, v: 230, k: 1.73, pf: 0.85, eff: 0.88, fl: '' }); save(); moRows(); calcMotors(); };
+
+  // ---------------- svg helpers ----------------
+  function r2(x) { return Math.round(x * 100) / 100; }
+  function ln(x1, y1, x2, y2, st, w, dash) { return '<line x1="' + r2(x1) + '" y1="' + r2(y1) + '" x2="' + r2(x2) + '" y2="' + r2(y2) + '" stroke="' + (st || '#3d3831') + '" stroke-width="' + (w || 1.2) + '"' + (dash ? ' stroke-dasharray="' + dash + '"' : '') + '/>'; }
+  function rc(x, y, w, h, fill, st, sw) { return '<rect x="' + r2(x) + '" y="' + r2(y) + '" width="' + r2(w) + '" height="' + r2(h) + '" fill="' + (fill || 'none') + '" stroke="' + (st || '#3d3831') + '" stroke-width="' + (sw == null ? 1.2 : sw) + '"/>'; }
+  function tx(x, y, s, cls, a) { return '<text x="' + r2(x) + '" y="' + r2(y) + '" class="' + (cls || 'd') + '"' + (a ? ' text-anchor="' + a + '"' : '') + '>' + s + '</text>'; }
+  var PAL = ['#c0440e', '#1f6fb2', '#2d9e6b', '#8a3fb0', '#c78a00', '#0f8a8a', '#b2346a', '#5a6b1f'];
+
+  // ---------------- layout + schedule ----------------
+  var LAST = {};
+  function grid(N, L, W) { var cols = Math.max(1, Math.round(Math.sqrt(N * L / W))), rows = Math.ceil(N / cols); return { rows: rows, cols: cols, got: rows * cols }; }
+  function ground() { return S.egc !== '0'; }
+  // "2 – 3.5 + 3.5G mm² TW" like a PEC schedule; a load beyond Table 4-2 says so instead of a size
+  function wtxt(s, br, nw) { return s == null ? '⚠ beyond Table 4-2' : (nw || 2) + ' – ' + E.sz(s) + (ground() && br ? ' + ' + E.sz(E.egc(br)) + 'G' : '') + ' mm² ' + S.ins; }
+  function cdOf(s, br, nw) { // conduit for nw live conductors plus the ground
+    if (s == null) return null;
+    var a = []; for (var i = 0; i < (nw || 2); i++) a.push(s);
+    if (ground() && br) a.push(E.egc(br));
+    return E.conduit(a, S.ins);
+  }
+  function kTxt(fc) { return fc && fc.kaic ? ', ' + fc.kaic + ' kAIC' : ''; }
+  function vdTxt(v) { return v == null ? '—' : (v > 3 ? '⚠ ' : '') + f(v) + ' %'; } // PEC: ≤ 3 % on a branch circuit or feeder
+  function isNum(v) { return v !== '' && v != null && isFinite(+v); }
+  function dflt(r, k) { return r[k] != null && r[k] !== '' ? Math.max(0, Math.round(+r[k])) : (k === 'd' ? 1 : /toilet|bath|laundry|kitchen/i.test(r.t + r.n) ? 1 : 2); }
+  function onLine(q, o, c) { return q.o === o && Math.abs(q.c - c) < 0.01; }
+  function inward(o, c, r) { return o === 'h' ? (r.y + r.W / 2 > c ? 1 : -1) : (r.x + r.L / 2 > c ? 1 : -1); }
+  function touches(q, r) {
+    return q.o === 'h' ? (Math.abs(q.c - r.y) < 0.01 || Math.abs(q.c - r.y - r.W) < 0.01) && q.a < r.x + r.L && q.b > r.x
+      : (Math.abs(q.c - r.x) < 0.01 || Math.abs(q.c - r.x - r.L) < 0.01) && q.a < r.y + r.W && q.b > r.y;
+  }
+  function cut(segs, a, b) { // remove [a,b] from a list of [lo,hi] intervals
+    return segs.reduce(function (o, g) {
+      if (b <= g[0] || a >= g[1]) o.push(g); else { if (a > g[0]) o.push([g[0], a]); if (b < g[1]) o.push([b, g[1]]); }
+      return o;
+    }, []);
+  }
+  function buildPlan() {
+    var lp = E.LAMPS[S.lamp] || E.LAMPS['F40 T12 WW (40 W)'];
+    var rooms = S.rooms.map(function (r, si) {
+      var out = OUTK.indexOf(r.t) >= 0, lux = E.LUX[r.t] || (/carport/i.test(r.t) ? 150 : 0); // carport = garage, Table 6-13
+      return { si: si, n: r.n, L: +r.L, W: +r.W, t: r.t, fl: flOf(r.fl), out: out, d: out ? 0 : dflt(r, 'd'), wn: out ? 0 : dflt(r, 'wn'),
+        px: isNum(r.x) ? +r.x : null, py: isNum(r.y) ? +r.y : null,
+        // shortcut: garden / walk / porch light outlets at 1 per 12 sq.m (the book gives no outdoor lux); upgrade if a lux target is wanted
+        lu: lux ? E.lumen({ L: r.L, W: r.W, lux: lux, lamps: S.lamps || 1, lm: lp.lm, cu: S.cu, mf: S.mf, w: lp.w }) : grid(Math.max(1, Math.ceil(r.L * r.W / 12)), +r.L, +r.W),
+        co: out ? 1 : E.outletsFor(r.L, r.W) };
+    }).filter(function (r) { return num(r.L) && num(r.W); });
+    // rooms keep the position you dragged or typed; the rest are shelf-packed (in list order), each floor on its own
+    var floors = rooms.map(function (r) { return r.fl; }).filter(function (v, i, a) { return a.indexOf(v) === i; }).sort(function (a, b) { return a - b; });
+    floors.forEach(function (fl) {
+      var mine = rooms.filter(function (r) { return r.fl === fl; });
+      var placed = mine.filter(function (r) { return r.px != null && r.py != null; }), loose = mine.filter(function (r) { return r.px == null || r.py == null; });
+      placed.forEach(function (r) { r.x = r.px; r.y = r.py; });
+      var area = loose.reduce(function (a, r) { return a + r.L * r.W; }, 0), maxL = Math.max.apply(null, loose.map(function (r) { return r.L; }).concat(1));
+      var PW = Math.max(maxL, Math.sqrt(area) * 1.35), x = 0, rowH = 0;
+      var y = placed.length ? Math.max.apply(null, placed.map(function (r) { return r.y + r.W; })) + 1 : 0;
+      var x0 = placed.length ? Math.min.apply(null, placed.map(function (r) { return r.x; })) : 0;
+      loose.forEach(function (r) { if (x > 0 && x + r.L > PW + 1e-6) { x = 0; y += rowH; rowH = 0; } r.x = x0 + x; r.y = y; x += r.L; rowH = Math.max(rowH, r.W); });
+    });
+    var gf = rooms.filter(function (r) { return r.fl === 1 && !r.out; })[0] || rooms[0];
+    var panel = S.panel && isNum(S.panel.x) ? { x: +S.panel.x, y: +S.panel.y } : { x: gf ? gf.x + 0.2 : 0.2, y: gf ? gf.y + gf.W / 2 : 0 };
+    var two = floors.some(function (f) { return f > 1; }), lp2 = !!(S.lp2 && two);
+    // a sub-panel on each upper floor (LP-2 on 2F, LP-3 on 3F …); by default straight above LP-1 so its feeder is a short riser
+    var SP = S.panels || {}, subs = {};
+    if (lp2) floors.forEach(function (fl) {
+      var up = rooms.filter(function (r) { return r.fl === fl && !r.out; }); if (fl === 1 || !up.length) return;
+      var above = up.some(function (r) { return panel.x >= r.x && panel.x <= r.x + r.L && panel.y >= r.y && panel.y <= r.y + r.W; });
+      subs[fl] = SP[fl] && isNum(SP[fl].x) ? { x: +SP[fl].x, y: +SP[fl].y } : above ? { x: panel.x, y: panel.y } : { x: up[0].x + 0.2, y: up[0].y + up[0].W / 2 }; // else on that floor's first room
+    });
+    var pnOf = function (fl) { return subs[fl] ? fl : 1; }, srcOf = function (pn) { return pn === 1 ? panel : subs[pn]; };
+    // ---- doors & windows: openings {o:'h'|'v' wall line, c: line coord, a..b along it, kind, ri: room it swings into, fl}
+    var walls = [], ops = [];
+    rooms.forEach(function (r, ri) {
+      walls.push({ o: 'h', c: r.y, s0: r.x, s1: r.x + r.L, ri: ri, fl: r.fl, out: r.out }, { o: 'h', c: r.y + r.W, s0: r.x, s1: r.x + r.L, ri: ri, fl: r.fl, out: r.out },
+        { o: 'v', c: r.x, s0: r.y, s1: r.y + r.W, ri: ri, fl: r.fl, out: r.out }, { o: 'v', c: r.x + r.L, s0: r.y, s1: r.y + r.W, ri: ri, fl: r.fl, out: r.out });
+    });
+    function shared(w, outdoor) { // stretches of wall w that another room on the same floor touches (indoor rooms, or outdoor ones when asked)
+      return walls.filter(function (v) { return v.ri !== w.ri && v.fl === w.fl && !!v.out === !!outdoor && onLine(v, w.o, w.c) && Math.min(w.s1, v.s1) - Math.max(w.s0, v.s0) > 0.05; })
+        .map(function (v) { return { a: Math.max(w.s0, v.s0), b: Math.min(w.s1, v.s1), ri: v.ri }; });
+    }
+    function lineOps(o, c, fl) { return ops.filter(function (q) { return q.fl === fl && onLine(q, o, c); }); }
+    function addDoor(w, a, b, ri, wd) {
+      if (b - a < wd + 0.1) return false;
+      var s = b - a >= wd + 0.6 ? a + 0.3 : (a + b - wd) / 2;
+      if (lineOps(w.o, w.c, w.fl).some(function (q) { return q.a < s + wd + 0.1 && q.b > s - 0.1; })) return false;
+      ops.push({ o: w.o, c: w.c, a: s, b: s + wd, kind: 'door', ri: ri, fl: w.fl }); return true;
+    }
+    // the entrance room: the GF indoor room sharing the longest wall with an outdoor space, else the first GF room
+    var entR = gf, entLen = 0;
+    rooms.forEach(function (r, ri) {
+      if (r.out || r.fl !== 1) return;
+      var len = walls.filter(function (w) { return w.ri === ri; }).reduce(function (a, w) { return a + shared(w, true).reduce(function (b, s) { return b + s.b - s.a; }, 0); }, 0);
+      if (len > entLen + 1e-6) { entLen = len; entR = r; }
+    });
+    rooms.forEach(function (r, ri) {
+      if (r.out) return;
+      var nd = r.d, wd = /toilet|bath/i.test(r.t + r.n) ? 0.7 : 0.9, my = walls.filter(function (w) { return w.ri === ri; }), cand = [];
+      if (r === entR && nd > 0) { // main entrance: onto the carport / walk / porch if one touches, else the front wall
+        var ent = [];
+        my.forEach(function (w) { shared(w, true).forEach(function (s) { ent.push({ w: w, a: s.a, b: s.b }); }); });
+        ent.sort(function (p, q) { return (q.b - q.a) - (p.b - p.a); });
+        if (ent.length ? addDoor(ent[0].w, ent[0].a, ent[0].b, ri, 1.0) : addDoor(my[0], r.x + 0.6, r.x + r.L, ri, 1.0)) nd--;
+      }
+      my.forEach(function (w) { shared(w).forEach(function (s) { cand.push({ w: w, a: s.a, b: s.b, early: s.ri < ri ? 1 : 0 }); }); });
+      cand.sort(function (p, q) { return (q.early - p.early) || (q.b - q.a) - (p.b - p.a); }); // connect back toward the entrance first
+      cand.forEach(function (cd) { if (nd > 0 && addDoor(cd.w, cd.a, cd.b, ri, wd)) nd--; });
+    });
+    rooms.forEach(function (r, ri) { // windows on exterior wall stretches, clear of doors
+      if (r.out) return;
+      var segs = [];
+      walls.filter(function (w) { return w.ri === ri; }).forEach(function (w) {
+        var g = [[w.s0, w.s1]];
+        shared(w).forEach(function (s) { g = cut(g, s.a, s.b); });
+        lineOps(w.o, w.c, w.fl).forEach(function (q) { g = cut(g, q.a - 0.25, q.b + 0.25); });
+        var pn = w.fl === 1 ? panel : subs[w.fl]; if (!pn) pn = { x: 1e9, y: 1e9 };
+        var pc = w.o === 'v' ? pn.x : pn.y, pa = w.o === 'v' ? pn.y : pn.x;
+        if (Math.abs(pc - w.c) < 0.4) g = cut(g, pa - 0.6, pa + 0.6); // keep the panel wall clear
+        g.forEach(function (s) { if (s[1] - s[0] >= 1) segs.push({ w: w, a: s[0], b: s[1], k: 0 }); });
+      });
+      segs.sort(function (p, q) { return (q.b - q.a) - (p.b - p.a); });
+      for (var i = 0; i < r.wn && segs.length; i++) segs[i % segs.length].k++;
+      segs.forEach(function (s) {
+        var len = s.b - s.a, ww = s.k ? Math.min(1.2, len / s.k - 0.4) : 0;
+        if (ww < 0.5) return;
+        for (var j = 0; j < s.k; j++) { var m = s.a + (j + 0.5) * len / s.k; ops.push({ o: s.w.o, c: s.w.c, a: m - ww / 2, b: m + ww / 2, kind: 'win', ri: ri, fl: r.fl }); }
+      });
+    });
+
+    var lights = [], cos = [], sws = [];
+    rooms.forEach(function (r, ri) {
+      for (var i = 0; i < r.lu.rows; i++) for (var j = 0; j < r.lu.cols; j++)
+        lights.push({ x: r.x + (j + 0.5) * r.L / r.lu.cols, y: r.y + (i + 0.5) * r.W / r.lu.rows, ri: ri, fl: r.fl });
+      if (r.out) { // one weatherproof GFCI outlet and the light switch on the house wall it touches (Good Practice 5)
+        var hw = [];
+        walls.filter(function (w) { return w.ri === ri; }).forEach(function (w) { shared(w).forEach(function (s) { hw.push({ w: w, a: s.a, b: s.b }); }); });
+        hw.sort(function (p, q) { return (q.b - q.a) - (p.b - p.a); });
+        var h = hw[0] || { w: walls.filter(function (w) { return w.ri === ri; })[0], a: r.x, b: r.x + r.L }, mid = (h.a + h.b) / 2, inn = h.w.c + inward(h.w.o, h.w.c, r) * 0.12;
+        cos.push(h.w.o === 'h' ? { x: mid, y: inn, ri: ri, fl: r.fl, gf: true, wp: true } : { x: inn, y: mid, ri: ri, fl: r.fl, gf: true, wp: true });
+        var sa = Math.min(h.b - 0.2, mid + 0.6);
+        sws.push(h.w.o === 'h' ? { x: sa, y: inn, ri: ri, fl: r.fl } : { x: inn, y: sa, ri: ri, fl: r.fl });
+        return;
+      }
+      var P = 2 * (r.L + r.W), ins = 0.12;
+      for (var m = 0; m < r.co; m++) {
+        var t = (m + 0.5) * P / r.co, o, c, al;
+        if (t < r.L) { o = 'h'; c = r.y; al = r.x + t; } else if (t < r.L + r.W) { o = 'v'; c = r.x + r.L; al = r.y + t - r.L; }
+        else if (t < 2 * r.L + r.W) { o = 'h'; c = r.y + r.W; al = r.x + r.L - (t - r.L - r.W); } else { o = 'v'; c = r.x; al = r.y + r.W - (t - 2 * r.L - r.W); }
+        var lo = o === 'h' ? r.x : r.y, hi = lo + (o === 'h' ? r.L : r.W);
+        lineOps(o, c, r.fl).forEach(function (q) { // keep outlets out of door openings and swings
+          if (q.kind === 'door' && al > q.a - 0.15 && al < q.b + 0.15) al = q.b + 0.3 < hi - 0.1 ? q.b + 0.3 : Math.max(lo + 0.1, q.a - 0.3);
+        });
+        var inn = c + inward(o, c, r) * ins;
+        cos.push({ x: o === 'h' ? al : inn, y: o === 'h' ? inn : al, ri: ri, fl: r.fl, gf: /toilet|bath/i.test(r.t + r.n) });
+      }
+      var dq = ops.filter(function (q) { return q.kind === 'door' && q.fl === r.fl && touches(q, r); })[0], sp = { x: r.x + 0.35, y: r.y + r.W - 0.25 };
+      if (dq) { // switch on the latch side of the door, inside this room
+        var lo2 = dq.o === 'h' ? r.x : r.y, hi2 = lo2 + (dq.o === 'h' ? r.L : r.W), at = dq.b + 0.2 <= hi2 - 0.1 ? dq.b + 0.2 : dq.a - 0.2, inn2 = dq.c + inward(dq.o, dq.c, r) * 0.18;
+        sp = dq.o === 'h' ? { x: at, y: inn2 } : { x: inn2, y: at };
+      }
+      sws.push({ x: sp.x, y: sp.y, ri: ri, fl: r.fl });
+    });
+    var ceil = num(S.ceil) || 3;
+    function chain(items, from) { // nearest-neighbour order from the panel, Manhattan distances
+      var left = items.slice(), cur = from, out = [], run = 0;
+      while (left.length) {
+        var bi = 0, bd = Infinity;
+        left.forEach(function (it, i) { var d = Math.abs(it.x - cur.x) + Math.abs(it.y - cur.y); if (d < bd) { bd = d; bi = i; } });
+        cur = left.splice(bi, 1)[0]; out.push(cur); run += bd;
+      }
+      return { items: out, run: run };
+    }
+    var circuits = [];
+    // like the book's schedules: lighting and receptacles split per floor; an upper-floor circuit fed from LP-1 adds the riser up its storeys
+    floors.forEach(function (fl) {
+      var tag = two ? ' ' + flTag(fl) : '', pn = pnOf(fl), from = srcOf(pn), rise = pn === 1 ? (fl - 1) * (ceil + 0.15) : 0; // with a sub-panel, runs start at it
+      var L = lights.filter(function (p) { return p.fl === fl; }), C = cos.filter(function (p) { return p.fl === fl; }), k = 0;
+      E.split(L.length, 10).forEach(function (cnt) {
+        if (!cnt) return;
+        var ch = chain(L.slice(k, k + cnt), from), rs = {}; k += cnt;
+        ch.items.forEach(function (it) { rs[it.ri] = 1; });
+        var run = ch.run + rise + Object.keys(rs).length * (ceil - 1.4 + 0.5); // switch leg: drop to 1.40 m + 0.5 m to the switch
+        circuits.push({ desc: 'Lighting' + tag, kind: 'light', fl: fl, pn: pn, src: from, rise: rise, outlets: cnt, items: ch.items, run: r2(run), r: E.branch({ kind: 'light', outlets: cnt }, S.ins) });
+      });
+      k = 0;
+      E.split(C.length, 8).forEach(function (cnt) {
+        if (!cnt) return;
+        var ch = chain(C.slice(k, k + cnt), from); k += cnt;
+        var wp = ch.items.some(function (it) { return it.wp; }) ? ' (WP)' : '';
+        circuits.push({ desc: 'Convenience outlets' + tag + wp, kind: 'co', fl: fl, pn: pn, src: from, rise: rise, outlets: cnt, items: ch.items, run: r2(ch.run + rise + cnt * (ceil - 0.3)), r: E.branch({ kind: 'co', outlets: cnt }, S.ins) });
+      });
+    });
+    S.apps.forEach(function (a) {
+      if (!num(a.w)) return;
+      var af = flOf(a.fl);
+      circuits.push({ desc: a.n + (two ? ' (' + flTag(af) + ')' : ''), kind: a.k, fl: af, pn: pnOf(af), outlets: 1, items: [], run: num(a.run), r: E.branch({ kind: a.k, watts: a.w, hp: a.w }, S.ins) });
+    });
+    var pns = [1].concat(Object.keys(subs).map(Number));
+    circuits = [].concat.apply([], pns.map(function (pn) { return circuits.filter(function (c) { return c.pn === pn; }); })); // LP-1 circuits first, then LP-2, LP-3 …
+    circuits.forEach(function (c) { c.cd = cdOf(c.r.wire, c.r.breaker); c.vd = c.r.wire ? E.vdPct(c.r.I, c.run, c.r.wire, 230) : null; });
+    var svc = circuits.length ? E.service(circuits, { method: S.method, wires: S.svc === '3' ? 3 : 2, ins: S.ins }) : null;
+    if (svc) {
+      svc.gec = E.gec(svc.wire); svc.vd = svc.wire ? E.vdPct(svc.I, num(S.feed), svc.wire, 230) : null;
+      svc.fc = E.fault(S.kva, S.z, 230, [{ L: num(S.feed), A: svc.wire }]);
+    }
+    // sub-feeder LP-1 → LP-n: sum of that panel's branch currents, Code minimum 8.0 mm² for feeders (Illus. 4-5, sub-feeder)
+    var feeds = {};
+    pns.slice(1).forEach(function (pn) {
+      var cn = circuits.filter(function (c) { return c.pn === pn; }), sp = subs[pn]; if (!cn.length) return;
+      var I2 = r2(cn.reduce(function (a, c) { return a + c.r.I; }, 0)), s2 = E.pickWire(I2, S.ins, 8), b2 = E.breakerForWire(s2, S.ins), up = pn - 1;
+      var run2 = r2(Math.abs(sp.x - panel.x) + Math.abs(sp.y - panel.y) + up * (ceil + 0.15) + 1.0);   // riser up its storeys + 1.0 m panel tails
+      feeds[pn] = { pn: pn, I: I2, wire: s2, breaker: b2, conduit: E.conduit([s2, s2], S.ins), cd: cdOf(s2, b2), vd: s2 ? E.vdPct(I2, run2, s2, 230) : null, run: run2, steps: [
+        'LP-' + pn + ' load = sum of its ' + cn.length + ' branch circuits = ' + I2 + ' A',
+        'Sub-feeder wire (Table 4-2, 80 % of ampacity ≥ load; Code minimum 8.0 mm² for feeders): 2 – ' + E.wireName(s2, S.ins),
+        'Sub-feeder protection in LP-1 and LP-' + pn + ' main (Table 4-1): ' + b2 + ' AT, 2-pole',
+        'Conduit (Table 4-1a): ' + E.conduitName(E.conduit([s2, s2], S.ins)) + '; run LP-1 → LP-' + pn + ' ≈ ' + run2 + ' m (' + up + ' storey' + (up > 1 ? 's' : '') + ' of riser + 1.0 m tails)'] };
+      if (svc) feeds[pn].fc = E.fault(S.kva, S.z, 230, [{ L: num(S.feed), A: svc.wire }, { L: run2, A: s2 }]);
+    });
+    var feedVd = function (c) { return (svc && svc.vd || 0) + (feeds[c.pn] ? feeds[c.pn].vd || 0 : 0); };
+    // PEC: ≤ 3 % on a branch or feeder, ≤ 5 % from the service to the farthest outlet
+    circuits.forEach(function (c) { c.vdt = c.vd == null ? null : r2(c.vd + feedVd(c)); });
+    // voltage walk along the route to every outlet: run k carries the outlets from k to the end; receptacles add the drop down to them
+    // (and back up to the ceiling when the circuit continues). Replaces the full-load-at-the-end figure for light and outlet circuits.
+    circuits.forEach(function (c) {
+      if (!c.items || !c.items.length || !c.r.wire) return;
+      var each = c.kind === 'light' ? 100 : 360, cur = c.src, vd = 0, n = c.items.length, dz = ceil - 0.3, feedV = feedVd(c);
+      c.items.forEach(function (it, i) {
+        var L = Math.abs(it.x - cur.x) + Math.abs(it.y - cur.y) + (i ? 0 : c.rise) + (c.kind === 'co' ? dz * (i ? 2 : 1) : 0);
+        vd += 2 * L * (each * (n - i) / 230) * 0.0172 / c.r.wire / 230 * 100; cur = it;
+      });
+      c.vd = r2(vd); c.vdt = r2(vd + feedV); c.walked = true;
+      c.vmin = r2(230 * (1 - c.vdt / 100));
+    });
+    return { rooms: rooms, two: two, floors: floors, subs: subs, feeds: feeds, ops: ops, lights: lights, cos: cos, sws: sws, panel: panel, circuits: circuits, svc: svc, lp: lp };
+  }
+
+  // one floor of the plan; the other floor shows as a faint ghost so 2F can be lined up over GF
+  function planSVG(P, live, fl) {
+    if (!P.rooms.length) return '<p class="cap">Add a room to draw the plan</p>';
+    fl = fl || 1;
+    var mx = Math.min.apply(null, P.rooms.map(function (r) { return r.x; })), my = Math.min.apply(null, P.rooms.map(function (r) { return r.y; }));
+    var W = Math.max.apply(null, P.rooms.map(function (r) { return r.x + r.L; })) - mx, H = Math.max.apply(null, P.rooms.map(function (r) { return r.y + r.W; })) - my;
+    var VW = 760, M = 46, V = live && DRAG ? DRAG.view : { mx: mx, my: my, s: Math.min((VW - 2 * M) / W, 520 / H), VH: 0 };
+    if (!V.VH) V.VH = H * V.s + 2 * M + 10;
+    if (live) LAST.view = V;
+    var s = V.s, VH = V.VH, on = function (p) { return p.fl === fl; };
+    var X = function (v) { return M + (v - V.mx) * s; }, Y = function (v) { return M + (v - V.my) * s; };
+    var g = '<svg viewBox="0 0 ' + VW + ' ' + r2(VH) + '" role="img" aria-label="Electrical floor plan, ' + flName(fl).toLowerCase() + ' — drag rooms to rearrange"' + (live ? ' style="touch-action:none;cursor:default"' : '') + '>';
+    var ghost = fl === 1 ? 2 : fl - 1; // the floor below (above, for the GF) shows faintly to line rooms up
+    P.rooms.forEach(function (r) { if (r.fl === ghost) g += rc(X(r.x), Y(r.y), r.L * s, r.W * s, 'none', '#c8bfae', 1).replace('/>', ' stroke-dasharray="4 4"/>'); });
+    P.rooms.forEach(function (r, i) {
+      if (r.fl !== fl) return;
+      var hot = live && DRAG && DRAG.ri === i;
+      g += r.out ? rc(X(r.x), Y(r.y), r.L * s, r.W * s, hot ? '#fff3c4' : (/garden/i.test(r.t) ? '#eef4e4' : '#f1efe9'), '#8a7f68', 1.2).replace('/>', ' stroke-dasharray="6 4"/>')
+        : rc(X(r.x), Y(r.y), r.L * s, r.W * s, hot ? '#fff3c4' : '#fffef9', '#3d3831', 3);
+      g += tx(X(r.x + r.L / 2), Y(r.y + r.W / 2) - 4, esc(r.n.toUpperCase()), 'b', 'middle');
+      g += tx(X(r.x + r.L / 2), Y(r.y + r.W / 2) + 9, f(r.L) + ' × ' + f(r.W) + ' m', 'm', 'middle');
+    });
+    // doors (gap + leaf + swing arc) and windows (triple line), as drawn on the book's layouts
+    P.ops.filter(on).forEach(function (q) {
+      var dir = inward(q.o, q.c, P.rooms[q.ri]), R = (q.b - q.a) * s;
+      if (q.o === 'h') {
+        var y = Y(q.c), xa = X(q.a), xb = X(q.b);
+        g += rc(xa, y - 3.5, R, 7, '#fffef9', 'none', 0) + ln(xa, y - 4, xa, y + 4, '#3d3831', 1.4) + ln(xb, y - 4, xb, y + 4, '#3d3831', 1.4);
+        if (q.kind === 'win') g += ln(xa, y - 3, xb, y - 3, '#1f6fb2', 1) + ln(xa, y, xb, y, '#1f6fb2', 0.8) + ln(xa, y + 3, xb, y + 3, '#1f6fb2', 1);
+        else g += ln(xa, y, xa, y + dir * R, '#26221a', 1.6) + '<path d="M' + r2(xa) + ' ' + r2(y + dir * R) + 'A' + r2(R) + ' ' + r2(R) + ' 0 0 ' + (dir > 0 ? 0 : 1) + ' ' + r2(xb) + ' ' + r2(y) + '" fill="none" stroke="#8a7f68" stroke-width=".9" stroke-dasharray="3 2"/>';
+      } else {
+        var x = X(q.c), ya = Y(q.a), yb = Y(q.b);
+        g += rc(x - 3.5, ya, 7, R, '#fffef9', 'none', 0) + ln(x - 4, ya, x + 4, ya, '#3d3831', 1.4) + ln(x - 4, yb, x + 4, yb, '#3d3831', 1.4);
+        if (q.kind === 'win') g += ln(x - 3, ya, x - 3, yb, '#1f6fb2', 1) + ln(x, ya, x, yb, '#1f6fb2', 0.8) + ln(x + 3, ya, x + 3, yb, '#1f6fb2', 1);
+        else g += ln(x, ya, x + dir * R, ya, '#26221a', 1.6) + '<path d="M' + r2(x + dir * R) + ' ' + r2(ya) + 'A' + r2(R) + ' ' + r2(R) + ' 0 0 ' + (dir > 0 ? 1 : 0) + ' ' + r2(x) + ' ' + r2(yb) + '" fill="none" stroke="#8a7f68" stroke-width=".9" stroke-dasharray="3 2"/>';
+      }
+    });
+    var cs = P.circuits.map(function (c, ci) { return { c: c, ci: ci }; }).filter(function (o) { return o.c.items.length && o.c.fl === fl; });
+    // circuit runs (on upper floors they start at the riser above the panel, or at that floor's sub-panel)
+    cs.forEach(function (o) {
+      var c = o.c, col = PAL[o.ci % PAL.length], cur = c.pn === 1 ? P.panel : P.subs[c.pn], d = '';
+      c.items.forEach(function (it) { d += 'M' + r2(X(cur.x)) + ' ' + r2(Y(cur.y)) + 'L' + r2(X(it.x)) + ' ' + r2(Y(cur.y)) + 'L' + r2(X(it.x)) + ' ' + r2(Y(it.y)); cur = it; });
+      g += '<path d="' + d + '" fill="none" stroke="' + col + '" stroke-width="1.4" opacity=".75"' + (c.kind === 'co' ? ' stroke-dasharray="5 3"' : '') + '/>';
+    });
+    P.lights.filter(on).forEach(function (p) {
+      var cx = X(p.x), cy = Y(p.y);
+      g += '<circle cx="' + r2(cx) + '" cy="' + r2(cy) + '" r="7" fill="#fff" stroke="#26221a" stroke-width="1.3"/>' +
+        ln(cx - 5, cy - 5, cx + 5, cy + 5, '#26221a', 1.1) + ln(cx - 5, cy + 5, cx + 5, cy - 5, '#26221a', 1.1);
+    });
+    P.cos.filter(on).forEach(function (p) {
+      var cx = X(p.x), cy = Y(p.y);
+      g += '<circle cx="' + r2(cx) + '" cy="' + r2(cy) + '" r="5.5" fill="#fff" stroke="#1f6fb2" stroke-width="1.3"/>' +
+        ln(cx - 3, cy - 2, cx + 3, cy - 2, '#1f6fb2', 1.1) + ln(cx - 3, cy + 2, cx + 3, cy + 2, '#1f6fb2', 1.1) +
+        (p.gf ? tx(cx + 7, cy - 5, p.wp ? 'WP-GFCI' : 'GFCI', 'm') : '');
+    });
+    P.sws.filter(on).forEach(function (p) { if (P.rooms[p.ri].lu.got) g += tx(X(p.x), Y(p.y) + 4, 'S', 't', 'middle'); });
+    var sp = P.subs[fl], anySub = Object.keys(P.subs).length;
+    if (sp) g += rc(X(sp.x) - 11, Y(sp.y) - 14, 22, 28, '#26221a', '#26221a', 1) + tx(X(sp.x), Y(sp.y) + 4, 'LP' + fl, 'b', 'middle').replace('class="b"', 'class="b" style="fill:#fff"') + tx(X(sp.x) + 14, Y(sp.y) + 4, 'fed from LP-1', 'm');
+    else if (fl === 1) g += rc(X(P.panel.x) - 9, Y(P.panel.y) - 14, 18, 28, '#26221a', '#26221a', 1) + tx(X(P.panel.x), Y(P.panel.y) + 4, anySub ? 'LP1' : 'LP', 'b', 'middle').replace('class="b"', 'class="b" style="fill:#fff"');
+    else g += '<circle cx="' + r2(X(P.panel.x)) + '" cy="' + r2(Y(P.panel.y)) + '" r="9" fill="#fff" stroke="#26221a" stroke-width="1.4"/>' + tx(X(P.panel.x), Y(P.panel.y) + 4, '↑', 'b', 'middle') + tx(X(P.panel.x) + 12, Y(P.panel.y) + 4, 'riser from LP', 'm');
+    // circuit tags at first outlet
+    cs.forEach(function (o) {
+      var it = o.c.items[0];
+      g += '<circle cx="' + r2(X(it.x) + 11) + '" cy="' + r2(Y(it.y) - 11) + '" r="7" fill="' + PAL[o.ci % PAL.length] + '"/>' + tx(X(it.x) + 11, Y(it.y) - 7.5, o.ci + 1, 'b', 'middle').replace('class="b"', 'class="b" style="fill:#fff"');
+    });
+    g += tx(M + W * s / 2, M - 16, (live && DRAG ? '' : (P.two ? flName(fl).toUpperCase() + ' — ' : '') + 'OVERALL ' + f(W) + ' × ' + f(H) + ' m'), 'd', 'middle');
+    g += '</svg>';
+    var leg = '<div class="legend"><span>⊗ light outlet</span><span style="color:#1f6fb2">⊜ duplex convenience outlet</span><span><b>S</b> 1-gang switch</span><span>◜ door swing</span><span style="color:#1f6fb2">≡ window</span><span>▮ LP lighting panel</span><span>┅ outdoor space</span>' +
+      cs.map(function (o) { return '<span><i style="background:' + PAL[o.ci % PAL.length] + '"></i>Ckt ' + (o.ci + 1) + '</span>'; }).join('') + '</div>';
+    return g + leg + '<div class="cap">' + (P.two ? flName(fl) + ' — ' : '') + 'lighting &amp; convenience outlet layout to scale (solid: lighting home runs, dashed: outlet circuits)</div>';
+  }
+
+  // one-line diagram of a panel: supply at the top, main breaker, bus, one branch per circuit (+ spare)
+  function oneLine(head, sub, main, mainSub, Itxt, branches, cap) {
+    var n = branches.length, VW = 760, gap = Math.min(90, (VW - 140) / n), x0 = 110, busY = 190, VH = 390;
+    var g = '<svg viewBox="0 0 ' + VW + ' ' + VH + '" role="img" aria-label="' + esc(cap) + '">';
+    g += ln(40, 20, 40, 60) + tx(48, 32, head, 't') + (sub ? tx(48, 48, sub, 'd') : '');
+    g += '<circle cx="40" cy="78" r="16" fill="#fff" stroke="#3d3831" stroke-width="1.4"/>' + tx(40, 82, sub ? 'LP' : 'kWh', 'b', 'middle');
+    g += ln(40, 94, 40, 118) + rc(28, 118, 24, 30, '#efeee6') + tx(60, 132, main, 't') + tx(60, 146, mainSub, 'd');
+    g += ln(40, 148, 40, busY) + ln(40, busY, x0 + (n - 1) * gap + 10, busY, '#26221a', 4);
+    branches.forEach(function (b, i) {
+      var x = x0 + i * gap;
+      g += ln(x, busY, x, busY + 28) + rc(x - 6, busY + 28, 12, 18, b.feed ? '#26221a' : '#fff') + ln(x, busY + 46, x, busY + 70, b.col, b.feed ? 4 : 2);
+      g += tx(x, busY + 84, b.label, 'b', 'middle') + tx(x, busY + 97, b.breaker ? b.breaker + ' AT' : '⚠', 'd', 'middle');
+      g += tx(x, busY + 110, b.wire ? '2-' + E.sz(b.wire) + (ground() && b.breaker ? '+' + E.sz(E.egc(b.breaker)) + 'G' : '') : (b.label === 'Spare' ? '' : '⚠ over'), 'd', 'middle');
+      g += '<text x="' + r2(x) + '" y="' + (busY + 124) + '" class="m" text-anchor="end" transform="rotate(-35 ' + r2(x) + ' ' + (busY + 124) + ')">' + esc(b.desc).slice(0, 22) + '</text>';
+    });
+    g += tx(VW - 20, 32, Itxt, 't', 'end') + '</svg>';
+    return g + '<div class="cap">' + cap + '</div>';
+  }
+  function riserSVG(P) {
+    var sv = P.svc; if (!sv) return '';
+    var br = function (pn) {
+      return P.circuits.map(function (c, i) { return { c: c, i: i }; }).filter(function (o) { return o.c.pn === pn; }).map(function (o) {
+        return { label: 'Ckt ' + (o.i + 1), breaker: o.c.r.breaker, wire: o.c.r.wire, desc: o.c.desc, col: PAL[o.i % PAL.length] };
+      }).concat([{ label: 'Spare', breaker: 20, desc: 'Spare', col: '#999' }]);
+    };
+    var b1 = br(1), FS = Object.keys(P.feeds).map(function (k) { return P.feeds[k]; }), F = FS.length;
+    FS.forEach(function (q) { b1.splice(b1.length - 1, 0, { label: 'LP-' + q.pn, breaker: q.breaker, wire: q.wire, desc: 'Sub-feeder to LP-' + q.pn + ' (' + flTag(q.pn) + ')', col: '#26221a', feed: true }); });
+    var out = '<div class="fig">' + oneLine('SERVICE ENTRANCE — ' + (S.svc === '3' ? '115/230 V, 1φ, 3-wire' : '230 V, 1φ, 2-wire') + ', 60 Hz', '',
+      'MAIN ' + (sv.breaker || '⚠') + ' AT, 2P, 250 V',
+      (S.svc === '3' ? '2 – ' + E.wireName(sv.wire, S.ins) + ' + 1 – ' + E.sz(sv.neutral) + ' mm² (N)' : '2 – ' + E.wireName(sv.wire, S.ins)) + ' in ' + E.conduitName(sv.conduit) + ' conduit',
+      'I = ' + f(sv.I) + ' A', b1, F ? 'One-line diagram — LP-1, ground floor' : 'One-line diagram of the lighting panel') + '</div>';
+    FS.forEach(function (q) {
+      out += '<div class="fig">' + oneLine('LP-' + q.pn + ' SUB-PANEL — ' + flName(q.pn).toUpperCase(), 'Fed from LP-1: 2 – ' + E.wireName(q.wire, S.ins) + ' in ' + E.conduitName(q.conduit) + ' conduit',
+        'MAIN ' + q.breaker + ' AT, 2P, 250 V', 'sub-feeder protection at LP-1: ' + q.breaker + ' AT', 'I = ' + f(q.I) + ' A', br(q.pn), 'One-line diagram — LP-' + q.pn + ', ' + flName(q.pn).toLowerCase()) + '</div>';
+    });
+    return out;
+  }
+
+  function calcAll() {
+    E.setAmbient(S.amb);
+    var P = LAST.P = buildPlan(), cs = P.circuits, sv = P.svc;
+    // room outputs
+    [].forEach.call($('roomRows').children, function (tr, i) {
+      var r = S.rooms[i], pr = P.rooms.filter(function (q) { return q.si === i; })[0];
+      tr.querySelector('[data-o=fx]').textContent = pr ? pr.lu.got + ' (' + (E.LUX[r.t] ? E.LUX[r.t] + ' lx' : /carport/i.test(r.t) ? '150 lx' : '1 per 12 m²') + ')' : '—';
+      tr.querySelector('[data-o=co]').textContent = pr ? pr.co : '—';
+      ['x', 'y'].forEach(function (k) { // show where the room sits now (typed, dragged or auto)
+        var el = tr.querySelector('[data-f=' + k + ']');
+        if (el && el !== document.activeElement) { el.value = isNum(r[k]) ? r[k] : ''; el.placeholder = pr ? 'auto ' + f(pr[k]) : 'auto'; }
+      });
+    });
+    var vf = curFl();
+    $('flBar').hidden = !P.two;
+    $('flBar').innerHTML = P.floors.map(function (fl) { return '<button class="btn' + (fl === vf ? '' : ' ghost') + '" data-fl="' + fl + '" aria-pressed="' + (fl === vf) + '">' + flName(fl) + '</button>'; }).join('');
+    $('planFig').innerHTML = planSVG(P, true, vf);
+    var FS = Object.keys(P.feeds).map(function (k) { return P.feeds[k]; }), F = FS.length, nxt = cs.length;
+    var bk = function (b) { return b ? b + ' AT, 2P' : '⚠ beyond Table 4-1'; };
+    var spare = function () { nxt++; return '<tr><td class="n">' + nxt + '</td><td>Spare</td><td></td><td></td><td></td><td></td><td>20 AT, 2P</td><td>' + wtxt(3.5, 20) + '</td><td></td><td></td><td></td></tr>'; };
+    var rows = function (pn) {
+      return cs.map(function (c, i) {
+        if (c.pn !== pn) return '';
+        var r = c.r;
+        return '<tr' + (r.over ? ' style="color:#ff9d66"' : '') + '><td class="n">' + (i + 1) + '</td><td>' + esc(c.desc) + '</td><td class="n">' + c.outlets + '</td><td class="n">230</td><td class="n">' + f(r.W) + '</td><td class="n">' + f(r.I) +
+          '</td><td>' + bk(r.breaker) + '</td><td>' + wtxt(r.wire, r.breaker) + '</td><td>' + E.conduitName(c.cd) + '</td><td class="n">' + f(c.run, 1) + '</td><td class="n" title="branch / service-to-outlet total">' + vdTxt(c.vd) + ' / ' + (c.vdt == null ? '—' : (c.vdt > 5 ? '⚠ ' : '') + f(c.vdt) + ' %') + '</td></tr>';
+      }).join('');
+    };
+    var grp = function (t) { return '<tr class="sub"><td colspan="11"><b>' + t + '</b></td></tr>'; };
+    $('sched').innerHTML = '<table><thead><tr><th>Ckt</th><th>Description</th><th>Outlets</th><th>Volts</th><th>Watts</th><th>Amp</th><th>Protection</th><th>Wire</th><th>Conduit</th><th>Run (m)</th><th>VD branch / total</th></tr></thead><tbody>' +
+      (F ? grp('LP-1 — ground floor') : '') + rows(1) +
+      FS.map(function (q) { return '<tr><td class="n">→</td><td><b>Sub-feeder to LP-' + q.pn + '</b></td><td></td><td class="n">230</td><td></td><td class="n">' + f(q.I) + '</td><td>' + bk(q.breaker) + '</td><td>' + wtxt(q.wire, q.breaker) + '</td><td>' + E.conduitName(q.cd) + '</td><td class="n">' + f(q.run, 1) + '</td><td class="n">' + vdTxt(q.vd) + '</td></tr>'; }).join('') +
+      spare() + FS.map(function (q) { return grp('LP-' + q.pn + ' — ' + flName(q.pn).toLowerCase() + ' (main ' + q.breaker + ' AT, fed from LP-1)') + rows(q.pn) + spare(); }).join('') + '</tbody></table>' +
+      '<p class="src" style="margin:-6px 0 0">VD for lighting and outlet circuits is walked along the plan route to the farthest outlet, each run carrying only the outlets beyond it; appliance circuits and feeders: 2 × run × I × 0.0172 Ω·mm²/m ÷ wire size (copper), at full load; ⚠ above 3 % on the branch or 5 % in total, service to outlet (PEC). ' + (ground() ? 'G = equipment grounding conductor by breaker rating (PEC/NEC 250.122).' : 'Two wires per circuit, as in the book’s examples.') + '</p>';
+    if (sv) {
+      $('svcRes').innerHTML = [[f(sv.conn, 0), 'W connected load'], [f(sv.D, 0), 'W demand load'], [f(sv.I), 'A service current', 'tot'],
+        [sv.wire ? E.sz(sv.wire) + ' mm²' : '⚠ over', S.ins + ' main feeder' + (sv.wire ? '' : ' — beyond Table 4-2')], [sv.breaker ? sv.breaker + ' AT' : '⚠', 'main breaker'], [E.conduitName(sv.conduit), 'service conduit'],
+        [vdTxt(sv.vd), 'drop on the ' + f(num(S.feed)) + ' m service run']].concat(sv.fc ? [[f(sv.fc.kA) + ' kA', 'fault current at LP' + (F ? '-1' : '') + ' → ' + (sv.fc.kaic ? sv.fc.kaic + ' kAIC breakers' : '⚠ over 200 kA')]] : [], FS.filter(function (q) { return q.fc; }).map(function (q) { return [f(q.fc.kA) + ' kA', 'fault current at LP-' + q.pn + ' → ' + q.fc.kaic + ' kAIC']; })).concat(ground() && sv.gec ? [[E.sz(sv.gec) + ' mm²', 'bare Cu GEC to ground rod']] : [])
+        .map(function (s) { return '<div class="stat ' + (s[2] || '') + '"><div class="v">' + s[0] + '</div><div class="u">' + s[1] + '</div></div>'; }).join('');
+      var wk = cs.filter(function (c) { return c.walked; }).reduce(function (a, c) { return !a || c.vmin < a.vmin ? c : a; }, null);
+      if (wk) $('svcRes').innerHTML += '<div class="stat ' + (wk.vdt > 5 ? '' : 'tot') + '"><div class="v">' + (wk.vdt > 5 ? '⚠ ' : '') + f(wk.vmin, 1) + ' V</div><div class="u">lowest outlet voltage (Ckt ' + (cs.indexOf(wk) + 1) + ', ' + f(wk.vdt) + ' % drop)</div></div>';
+      $('svcSteps').innerHTML = sv.steps.concat(wk ? ['Voltage walk: lowest outlet voltage ' + f(wk.vmin, 1) + ' V on circuit ' + (cs.indexOf(wk) + 1) + ' (' + wk.desc + ') — ' + f(wk.vd) + ' % in the branch + ' + f(wk.vdt - wk.vd) + ' % in the service' + (wk.pn !== 1 ? ' and sub-feeder' : '') + (wk.vdt > 5 ? ' — ⚠ over 5 %: shorten the run, split the circuit or upsize the wire' : ' — within the 5 % total limit (PEC)')] : [], 
+        [sv.vd != null ? 'Voltage drop on the service run = 2 × ' + f(num(S.feed)) + ' m × ' + f(sv.I) + ' A × 0.0172 ÷ ' + E.sz(sv.wire) + ' mm² = ' + f(sv.vd) + ' % of 230 V' + (sv.vd > 3 ? ' — over 3 %: use a bigger wire or shorten the run' : '') : ''],
+        sv.fc ? ['Available fault current (not in the book): transformer ' + f(num(S.kva)) + ' kVA at ' + f(num(S.z)) + ' %Z gives ' + f(sv.fc.It) + ' kA; through the ' + f(num(S.feed)) + ' m service wire ' + f(sv.fc.kA) + ' kA at the panel → every breaker rated at least ' + sv.fc.kaic + ' kA interrupting (wire resistance only, so this errs high = safe side). Get the actual transformer size and %Z from the electric cooperative.'] : [],
+        E.corr(S.ins) !== 1 ? ['Ambient ' + S.amb + ' °C: every Table 4-2 ampacity × ' + E.corr(S.ins) + ' (book Table 4-2 correction factors); wires and breakers above already use it'] : [],
+        ground() && sv.gec ? ['Grounding electrode conductor (PEC/NEC 250.66, by the ' + E.sz(sv.wire) + ' mm² service wire): ' + E.sz(sv.gec) + ' mm² bare copper to the ground rod; branch circuits carry a green ground sized by breaker (250.122)'] : []
+      ).filter(Boolean).map(function (s) { return '<li>' + esc(s) + '</li>'; }).join('');
+    } else { $('svcRes').innerHTML = ''; $('svcSteps').innerHTML = '<li>Add rooms or appliances.</li>'; }
+    $('ckSteps').innerHTML = FS.map(function (q) { return '<details open><summary>Sub-feeder LP-1 → LP-' + q.pn + '</summary><ol>' + q.steps.map(function (s) { return '<li>' + esc(s) + '</li>'; }).join('') + '</ol></details>'; }).join('') +
+      cs.map(function (c, i) {
+        return '<details><summary>Circuit ' + (i + 1) + (F ? ' (LP-' + c.pn + ')' : '') + ' — ' + esc(c.desc) + '</summary><ol>' + c.r.steps.map(function (s) { return '<li>' + esc(s) + '</li>'; }).join('') + '</ol></details>';
+      }).join('');
+    $('riserFig').innerHTML = riserSVG(P);
+    buildSheet();
+    window.dispatchEvent(new Event('ee:plan'));
+  }
+  window.EE = { plan: function () { return LAST.P; }, ceil: function () { return num(S.ceil) || 3; } };
+
+  // ---------------- drag rooms & the panel on the plan ----------------
+  var DRAG = null, LASTDOWN = {}, raf = 0, fig = $('planFig');
+  function curFl() { var P = LAST.P; return P && P.floors && P.floors.indexOf(+S.vf) >= 0 ? +S.vf : 1; }
+  $('flBar').addEventListener('click', function (e) { var b = e.target.closest('[data-fl]'); if (b) { S.vf = +b.dataset.fl; save(); calcAll(); } });
+  function toPlan(e) { // pointer → plan metres, through the view the plan was drawn with
+    var b = fig.querySelector('svg').getBoundingClientRect(), V = LAST.view, k = 760 / b.width;
+    return { x: ((e.clientX - b.left) * k - 46) / V.s + V.mx, y: ((e.clientY - b.top) * k - 46) / V.s + V.my };
+  }
+  // move a..a+len so either edge lands on another room's wall (within 0.30 m), else a 5 cm grid
+  function snapAxis(a, len, edges) {
+    var best = null;
+    edges.forEach(function (e) { [e - a, e - a - len].forEach(function (d) { if (Math.abs(d) < 0.3 && (best === null || Math.abs(d) < Math.abs(best))) best = d; }); });
+    return best === null ? Math.round(a * 20) / 20 : a + best;
+  }
+  function roomAt(p) {
+    var P = LAST.P;
+    for (var i = P.rooms.length - 1; i >= 0; i--) { var r = P.rooms[i]; if (r.fl === curFl() && p.x >= r.x && p.x <= r.x + r.L && p.y >= r.y && p.y <= r.y + r.W) return i; }
+    return -1;
+  }
+  fig.addEventListener('pointerdown', function (e) {
+    var P = LAST.P; if (!P || !P.rooms.length || !LAST.view || !fig.querySelector('svg')) return;
+    var p = toPlan(e), pp = curFl() === 1 ? P.panel : P.subs[curFl()], pd = !!pp && Math.abs(p.x - pp.x) < 0.35 && Math.abs(p.y - pp.y) < 0.5, ri = pd ? -1 : roomAt(p);
+    if (!pd && ri < 0) return;
+    // second press on the same room within 400 ms = double-click → rotate 90° (redraws replace the svg, so native dblclick can't fire)
+    if (!pd && LASTDOWN.ri === ri && Date.now() - LASTDOWN.t < 400) {
+      LASTDOWN = {}; var sr0 = S.rooms[P.rooms[ri].si], t0 = sr0.L; sr0.L = sr0.W; sr0.W = t0;
+      save(); roomRows(); calcAll(); e.preventDefault(); return;
+    }
+    LASTDOWN = { ri: ri, t: Date.now() };
+    // pin every room where it is drawn now, so only the dragged one moves
+    P.rooms.forEach(function (r) { S.rooms[r.si].x = r2(r.x); S.rooms[r.si].y = r2(r.y); });
+    S.panel = { x: r2(P.panel.x), y: r2(P.panel.y) };
+    S.panels = {}; Object.keys(P.subs).forEach(function (k) { S.panels[k] = { x: r2(P.subs[k].x), y: r2(P.subs[k].y) }; });
+    var o = pd ? pp : P.rooms[ri];
+    DRAG = { ri: ri, pd: pd, dx: p.x - o.x, dy: p.y - o.y, view: LAST.view };
+    fig.setPointerCapture(e.pointerId); e.preventDefault();
+  });
+  fig.addEventListener('pointermove', function (e) {
+    if (!DRAG) return;
+    var p = toPlan(e), P = LAST.P;
+    DRAG.moved = true;
+    if (DRAG.pd) { var at = { x: Math.round((p.x - DRAG.dx) * 20) / 20, y: Math.round((p.y - DRAG.dy) * 20) / 20 }; if (curFl() === 1) S.panel = at; else (S.panels = S.panels || {})[curFl()] = at; }
+    else {
+      var me = P.rooms[DRAG.ri], others = P.rooms.filter(function (_, i) { return i !== DRAG.ri; }), sr = S.rooms[me.si];
+      sr.x = r2(snapAxis(p.x - DRAG.dx, me.L, [].concat.apply([], others.map(function (r) { return [r.x, r.x + r.L]; }))));
+      sr.y = r2(snapAxis(p.y - DRAG.dy, me.W, [].concat.apply([], others.map(function (r) { return [r.y, r.y + r.W]; }))));
+    }
+    if (!raf) raf = requestAnimationFrame(function () { raf = 0; calcAll(); });
+  });
+  function endDrag() { if (!DRAG) return; var moved = DRAG.moved; DRAG = null; save(); if (moved) calcAll(); }
+  fig.addEventListener('pointerup', endDrag);
+  fig.addEventListener('pointercancel', endDrag);
+  $('autoArr').onclick = function () { S.rooms.forEach(function (r) { delete r.x; delete r.y; }); delete S.panel; delete S.panels; save(); calcAll(); };
+
+  // ---------------- estimate sheet ----------------
+  // sample unit costs (PHP) — the user replaces them; persisted per item key
+  // † = 'Construction Materials – Pampanga' list: THHN 150 m rolls (2.0 ₱1,860, 3.5 ₱2,680, 5.5 ₱4,180, 8.0 ₱7,200) and PVC conduit ½″–2″. Rest are samples.
+  var PRICE = { w2: 12.4, w3_5: 17.87, w5_5: 27.87, w8: 48, w14: 130, w22: 200, w30: 270, w38: 340, w50: 450, w60: 540, w80: 720, w100: 900,
+    c15: 50, c20: 65, c25: 84, c32: 99, c40: 120, c50: 220, c65: 480, c80: 620, cpl: 12, ubox: 25, jbox: 30, co: 120, wp: 650, sw: 90, fx: 450, lamp: 120,
+    b15: 350, b20: 350, b30: 380, b40: 550, b50: 600, b60: 650, bmain: 1800, pnl: 2800, pnl2: 2500, so: 250, meter: 650, cap: 180, grod: 450, tape: 45 };
+  [['el', [25, 35, 50, 80, 120, 180, 260]], ['cp', [10, 15, 20, 30, 45, 60, 90]], ['ma', [15, 20, 25, 40, 55, 80, 120]]].forEach(function (r) {
+    [15, 20, 25, 32, 40, 50, 65].forEach(function (d0, i) { PRICE['f' + r[0] + d0] = r[1][i]; });
+  });
+  PRICE.fwn = 6;
+  var LISTED = { fel15: 1, fel20: 1, fel25: 1, fcp15: 1, fcp20: 1, fcp25: 1, fma15: 1, fma20: 1, fma25: 1, w2: 1, w3_5: 1, w5_5: 1, w8: 1, c15: 1, c20: 1, c25: 1, c32: 1, c40: 1, c50: 1 };
+  /* counted conduit fittings (PVC, orange): long elbows at every turn and at each drop to a switch or receptacle (down and back up
+   * when the circuit continues), a male adaptor + locknut at each box and panel entry, couplings every 3.00 m between boxes,
+   * twist-on connectors in each box (3 at a light box, 2 at a switch or receptacle, + 1 for the ground). Conduits embedded in
+   * slabs and walls need no straps; add clamps for exposed runs. */
+  var FNAME = { el: 'Long elbow for electrical', cp: 'Conduit coupling', ma: 'Male adaptor + locknut (box / panel connector)' };
+  function efittings(P, sv, FS, feed) {
+    var q = {}, add = function (k, size, n) { if (n > 0 && size) { var key = 'f' + k + size; (q[key] = q[key] || { k: k, size: size, n: 0 }).n += n; } }, wn = 0, gx = ground() ? 1 : 0;
+    var turn = function (a, b) { return Math.abs(a.x - b.x) > 1e-6 && Math.abs(a.y - b.y) > 1e-6 ? 1 : 0; };
+    P.circuits.forEach(function (c) {
+      var cd = c.cd; if (!cd) return;
+      if (c.items && c.items.length) {
+        var cur = c.src, n = c.items.length, rooms = {};
+        c.items.forEach(function (it) { add('el', cd, turn(cur, it)); rooms[it.ri] = 1; cur = it; });
+        var sw = c.kind === 'light' ? Object.keys(rooms).length : 0;                         // one switch leg per room on the circuit
+        add('el', cd, c.kind === 'co' ? 2 * n - 1 : sw);
+        add('ma', cd, 2 * n - 1 + sw * (c.kind === 'light' ? 1 : 0) + 1);
+        add('cp', cd, Math.max(0, Math.ceil(c.run / 3) - n));
+        wn += c.kind === 'light' ? n * (3 + gx) + sw * (2 + gx) : n * (2 + gx);
+      } else { add('el', cd, 2); add('ma', cd, 2); add('cp', cd, Math.max(0, Math.ceil(c.run / 3) - 1)); wn += 2 + gx; }
+    });
+    [[sv.conduit, feed]].concat(FS.map(function (q) { return [q.cd, q.run]; })).forEach(function (x) { if (x[0] && x[1]) { add('el', x[0], 2); add('ma', x[0], 2); add('cp', x[0], Math.max(0, Math.ceil(x[1] / 3) - 1)); } });
+    var rows = Object.keys(q).sort(function (a, b) { return q[a].size - q[b].size || (q[a].k > q[b].k ? 1 : -1); }).map(function (key) { var o = q[key]; return [key, FNAME[o.k] + ', ' + E.conduitName(o.size), 'pc', o.n]; });
+    rows.push(['fwn', 'Twist-on wire connector', 'pc', wn]);
+    return rows;
+  }
+  function price(k) { var p = S.prices[k]; return p != null && p !== '' ? +p : (PRICE[k] != null ? PRICE[k] : (k.charAt(0) === 'b' ? 650 : k.charAt(0) === 'w' ? 900 : 700)); }
+  function buildSheet() {
+    var P = LAST.P, cs = P.circuits, sv = P.svc, items = [];
+    if (!sv) { $('reportBox').innerHTML = '<div class="report"><p>Add rooms or appliances on the <b>Layout &amp; Load Schedule</b> tab to build the bill of materials.</p></div>'; return; }
+    var wire = {}, gnd = {}, cond = {}, brk = {}, add = function (o, k, v) { if (k != null && v) o[k] = (o[k] || 0) + v; };
+    // a run: n live conductors + its ground (if on), in its own conduit, with its breaker
+    var run = function (s, n, br, cd, L) { add(wire, s, n * L * 1.1); if (ground()) add(gnd, E.egc(br), L * 1.1); add(cond, cd, Math.ceil(L / 3)); };
+    cs.forEach(function (c) { run(c.r.wire, 2, c.r.breaker, c.cd, c.run); add(brk, c.r.breaker, 1); });
+    var feed = num(S.feed);
+    add(wire, sv.wire, 2 * feed * 1.1);                                  // service conductors: no equipment ground (neutral is bonded at the main)
+    if (S.svc === '3') add(wire, sv.neutral, feed * 1.1);
+    add(cond, sv.conduit, Math.ceil(feed / 3));
+    var FS = Object.keys(P.feeds).map(function (k) { return P.feeds[k]; });
+    FS.forEach(function (q) { run(q.wire, 2, q.breaker, q.cd, q.run); add(brk, q.breaker, 1); }); // sub-feeders LP-1 → LP-n and their breakers in LP-1
+    var g1 = [], g2 = [], g3 = [], g4 = [], bySize = function (a, b) { return a - b; };
+    Object.keys(wire).sort(bySize).forEach(function (s) {
+      var m = Math.ceil(wire[s]);
+      g1.push(['w' + String(s).replace('.', '_'), E.sz(+s) + ' mm² ' + S.ins + ' copper wire (' + (m / 150).toFixed(2) + ' roll @ 150 m)', 'm', m]);
+    });
+    Object.keys(gnd).sort(bySize).forEach(function (s) {
+      g1.push(['w' + String(s).replace('.', '_'), E.sz(+s) + ' mm² ' + S.ins + ' copper wire, green — equipment ground', 'm', Math.ceil(gnd[s])]);
+    });
+    if (ground() && sv.gec) g1.push(['gec' + sv.gec, E.sz(sv.gec) + ' mm² bare copper — grounding electrode conductor to the rod', 'm', 3]);
+    Object.keys(cond).sort(bySize).forEach(function (d) {
+      g2.push(['c' + d, E.conduitName(+d) + ' PVC conduit pipe, 3.00 m long', 'pc', cond[d]]);
+    });
+    efittings(P, sv, FS, feed).forEach(function (r) { g2.push(r); });
+    var lit = P.rooms.filter(function (r) { return r.lu.got; }).length, fx = P.lights.length;
+    g3.push(['fx', 'Fluorescent fixture, ' + (S.lamps || 1) + '-lamp, complete', 'set', fx], ['lamp', esc(S.lamp) + ' lamp', 'pc', fx * (S.lamps || 1)],
+      ['jbox', 'Octagonal junction box with cover (light outlets)', 'pc', fx],
+      ['co', 'Duplex convenience outlet with plate (grounding type)', 'set', P.cos.filter(function (p) { return !p.wp; }).length],
+      ['wp', 'Weatherproof GFCI outlet with in-use cover (outdoor)', 'set', P.cos.filter(function (p) { return p.wp; }).length],
+      ['sw', 'One-gang switch with plate', 'set', lit], ['ubox', 'Utility box 2″ × 4″ (outlets &amp; switches)', 'pc', P.cos.length + lit],
+      ['so', 'Special-purpose outlet / disconnect (appliance circuits)', 'set', S.apps.filter(function (a) { return num(a.w); }).length],
+      ['tape', 'Electrical tape, big', 'roll', Math.max(1, Math.ceil((fx + P.cos.length) / 10))]);
+    Object.keys(brk).sort(function (a, b) { return a - b; }).forEach(function (b) { g4.push(['b' + b, 'Branch circuit breaker ' + b + ' AT, 2-pole, 250 V' + kTxt(sv.fc), 'pc', brk[b]]); });
+    var n1 = cs.filter(function (c) { return c.pn === 1; }).length, ways = n1 + FS.length + 1; ways += ways % 2;
+    var waysOf = function (q) { var w = cs.filter(function (c) { return c.pn === q.pn; }).length + 1; return w + w % 2; };
+    g4.push(['b20', 'Spare branch breaker 20 AT, 2-pole', 'pc', 1], ['bmain', 'Main breaker ' + sv.breaker + ' AT, 2-pole, 250 V' + kTxt(sv.fc), 'pc', 1],
+      ['pnl', 'Panel board' + (FS.length ? ' LP-1' : '') + ', ' + ways + ' branches, with main', 'unit', 1]);
+    FS.forEach(function (q) { g4.push(['pnl2', 'Panel board LP-' + q.pn + ' (' + flTag(q.pn) + '), ' + waysOf(q) + ' branches, with ' + q.breaker + ' AT main', 'unit', 1]); });
+    g4.push(['b20', 'Spare branch breaker 20 AT, 2-pole — sub-panels', 'pc', FS.length], ['meter', 'kWh meter base', 'pc', 1],
+      ['cap', 'Service entrance cap ' + E.conduitName(sv.conduit), 'pc', 1], ['grod', 'Grounding rod 16 mm × 2.40 m with clamp', 'set', 1]);
+    var groups = [['A. WIRES &amp; CABLES', g1], ['B. CONDUITS &amp; FITTINGS', g2], ['C. FIXTURES, DEVICES &amp; BOXES', g3], ['D. PROTECTION &amp; SERVICE', g4]];
+    var mat = 0, body = '';
+    groups.forEach(function (gr) {
+      var sub = 0;
+      body += '<tr class="sub"><td colspan="5">' + gr[0] + '</td></tr>';
+      gr[1].forEach(function (it, i) {
+        if (!it[3]) return;
+        var up = price(it[0]), amt = it[3] * up; sub += amt;
+        body += '<tr><td class="c">' + (i + 1) + '</td><td>' + it[1] + (LISTED[it[0]] ? ' †' : '') + '</td><td class="n">' + f(it[3], 0) + ' ' + it[2] + '</td><td class="n"><input data-p="' + it[0] + '" value="' + up + '" inputmode="decimal" aria-label="Unit cost"></td><td class="n" data-a>' + f(amt) + '</td></tr>';
+      });
+      body += '<tr class="sub"><td></td><td>Subtotal</td><td></td><td></td><td class="n">' + f(sub) + '</td></tr>';
+      mat += sub;
+    });
+    var lab = mat * num(S.labor) / 100;
+    var today = new Date().toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric' });
+    $('reportBox').innerHTML = '<div class="report"><div class="rhead"><div><div class="prj">' + esc(S.prj || 'Electrical Estimate') + '</div>' +
+      '<div style="font-size:.8rem;color:#5c5748">' + esc(S.owner ? 'Owner: ' + S.owner : '') + (S.loc ? ' · ' + esc(S.loc) : '') + '</div></div>' +
+      '<div class="meta">ELECTRICAL BILL OF MATERIALS<br>' + (S.svc === '3' ? '115/230 V, 1φ, 3-wire' : '230 V, 1φ, 2-wire') + ' · ' + f(sv.I) + ' A service<br>' + today + '</div></div>' +
+      '<h3>SCHEDULE OF LOADS</h3>' + $('sched').innerHTML.replace('<table>', '<table class="rpt">') +
+      '<p style="font-size:.78rem;margin:-6px 0 8px">I<sub>t</sub> = ' + f(sv.I) + ' A — use ' + (S.svc === '3' ? 2 : 2) + ' – ' + E.wireName(sv.wire, S.ins) + (S.svc === '3' ? ' and 1 – ' + E.sz(sv.neutral) + ' mm² neutral' : '') + ' in ' + E.conduitName(sv.conduit) + ' conduit; main ' + sv.breaker + ' AT, 2-pole, 250 V.</p>' +
+      P.floors.map(function (fl) { return '<div class="fig">' + planSVG(P, false, fl) + '</div>'; }).join('') +
+      (cs.some(function (c) { return c.r.over; }) || sv.over ? '<p style="color:#a0300b;font-weight:700">⚠ Some loads are beyond Table 4-2 — size those conductors by hand (parallel sets or a 3-phase service). They are not priced below.</p>' : '') +
+      '<h3>BILL OF MATERIALS</h3><table class="rpt"><thead><tr><th>Item</th><th>Description</th><th>Quantity</th><th>Unit cost ₱</th><th>Amount ₱</th></tr></thead><tbody>' + body +
+      '<tr class="sub"><td></td><td>Total materials</td><td></td><td></td><td class="n">' + f(mat) + '</td></tr>' +
+      '<tr><td></td><td>Labor (' + f(num(S.labor)) + ' % of materials)</td><td></td><td></td><td class="n">' + f(lab) + '</td></tr>' +
+      '<tr class="grand"><td></td><td>TOTAL ESTIMATED COST</td><td></td><td></td><td class="n">₱ ' + f(mat + lab) + '</td></tr></tbody></table>' +
+      (window.Building ? (Building.report('electrical', { direct: mat + lab, grand: mat + lab, note: 'materials + ' + f(num(S.labor)) + ' % labor' }), '') : '') +
+      '<div class="foot"><span>† Unit cost from the <i>Construction Materials – Pampanga</i> price list (retail, pick-up; the list sells THHN wire; date not printed — confirm before bidding). Other unit costs are samples.</span><span>Prepared with the Electrical Estimator by Jennifer Rebadeo · methods of Fajardo &amp; Fajardo, <i>Electrical Layout and Estimate</i></span><span>Quantities subject to change depending on actual layout (book, p. 111)</span></div></div>';
+  }
+  $('reportBox').addEventListener('change', function (e) {
+    var k = e.target.dataset.p; if (!k) return;
+    S.prices[k] = e.target.value === '' ? null : +e.target.value; save(); buildSheet();
+  });
+  $('printBtn').onclick = function () { window.print(); };
+
+  // ---------------- illumination ----------------
+  opts($('i-use'), E.LUX, 'Office / library');
+  $('i-use').insertAdjacentHTML('afterbegin', '<option value="" selected>— custom lux —</option>');
+  opts($('i-lamp'), E.LAMPS, 'F40 T12 WW (40 W)');
+  opts($('i-dist'), E.SMH, 'Direct spreading');
+  opts($('i-occ'), E.OCC, 'Office building');
+  $('i-use').onchange = function () { if (this.value) $('i-lux').value = E.LUX[this.value]; calcLight(); };
+  function calcLight() {
+    var L = num($('i-l').value), W = num($('i-w').value), mh = num($('i-mh').value), lp = E.LAMPS[$('i-lamp').value];
+    var o = { L: L, W: W, lux: num($('i-lux').value), lamps: num($('i-n').value) || 1, lm: lp.lm, w: lp.w, cu: num($('i-cu').value), mf: num($('i-mf').value), smh: E.SMH[$('i-dist').value], mh: mh };
+    var r = E.lumen(o), unit = E.OCC[$('i-occ').value], spMax = r.sMax, ok = !spMax || (r.sx <= spMax + 1e-9 && r.sy <= spMax + 1e-9);
+    $('i-res').innerHTML = [[f(r.exact), 'fixtures computed'], [r.got, 'fixtures used (' + r.rows + ' × ' + r.cols + ')', 'tot'], [f(r.lux, 0), 'lux maintained'],
+      [f(r.areaPer), 'sq.m per fixture'], [f(r.watts, 0), 'W lamp load'], [f(r.A * unit, 0), 'W by Table 4-3']]
+      .map(function (s) { return '<div class="stat ' + (s[2] || '') + '"><div class="v">' + s[0] + '</div><div class="u">' + s[1] + '</div></div>'; }).join('');
+    $('i-steps').innerHTML = [
+      'Area = ' + f(L) + ' × ' + f(W) + ' = ' + f(r.A) + ' sq.m',
+      'Lumens per fixture = ' + o.lamps + ' lamps × ' + f(lp.lm, 0) + ' lm (Table 5-3) × cu ' + o.cu + ' × mf ' + o.mf + ' = ' + f(o.lamps * lp.lm * o.cu * o.mf, 1) + ' lm',
+      'Fixtures = ' + f(o.lux) + ' lux × ' + f(r.A) + ' ÷ ' + f(o.lamps * lp.lm * o.cu * o.mf, 1) + ' = ' + f(r.exact) + ' → ' + r.N + ' pcs',
+      'Arrange ' + r.rows + ' rows × ' + r.cols + ' columns = ' + r.got + ' fixtures; spacing ' + f(r.sx) + ' m × ' + f(r.sy) + ' m',
+      'Maintained illumination = ' + r.got + ' × ' + f(o.lamps * lp.lm * o.cu * o.mf, 1) + ' ÷ ' + f(r.A) + ' = ' + f(r.lux, 0) + ' lux ≈ ' + f(r.lux * 0.0929, 1) + ' fc',
+      spMax ? 'Max. spacing (Table 6-8): S = ' + o.smh + ' × ' + f(mh) + ' m = ' + f(spMax) + ' m — ' + (ok ? 'spacing is within the limit ✔' : 'spacing exceeds the limit: add rows/columns ✘') : '',
+      'Check (Table 4-3): ' + $('i-occ').value + ' ' + unit + ' W/sq.m × ' + f(r.A) + ' = ' + f(r.A * unit, 0) + ' W general lighting load'
+    ].filter(Boolean).map(function (s) { return '<li>' + esc(s) + '</li>'; }).join('');
+    // figure
+    var VW = 640, M = 50, s = Math.min((VW - 2 * M) / Math.max(L, 1e-6), 260 / Math.max(W, 1e-6)), VH = W * s + 2 * M, X0 = (VW - L * s) / 2;
+    var g = '<svg viewBox="0 0 ' + VW + ' ' + r2(VH) + '" role="img" aria-label="Fixture layout">' + rc(X0, M, L * s, W * s, '#fffef9', '#3d3831', 3);
+    var fw = Math.min(1.22 * s, L * s / r.cols * 0.8), fh = Math.max(6, Math.min(0.3 * s, W * s / r.rows * 0.5));
+    for (var i = 0; i < r.rows; i++) for (var j = 0; j < r.cols; j++) {
+      var cx = X0 + (j + 0.5) * L * s / r.cols, cy = M + (i + 0.5) * W * s / r.rows;
+      g += rc(cx - fw / 2, cy - fh / 2, fw, fh, '#fff3c4', '#8a5d00', 1.2);
+    }
+    g += tx(VW / 2, M - 14, f(L) + ' m', 'd', 'middle') + '<text x="' + r2(X0 - 14) + '" y="' + r2(M + W * s / 2) + '" class="d" text-anchor="middle" transform="rotate(-90 ' + r2(X0 - 14) + ' ' + r2(M + W * s / 2) + ')">' + f(W) + ' m</text>';
+    g += tx(VW / 2, VH - 14, r.got + ' fixtures · ' + f(r.lux, 0) + ' lux · spacing ' + f(r.sx) + ' × ' + f(r.sy) + ' m', 't', 'middle') + '</svg>';
+    $('i-fig').innerHTML = g + '<div class="cap">Reflected ceiling plan — distribution of fixtures</div>';
+  }
+  ['i-l', 'i-w', 'i-mh', 'i-lux', 'i-lamp', 'i-n', 'i-cu', 'i-mf', 'i-dist', 'i-occ'].forEach(function (id) { $(id).addEventListener('input', calcLight); });
+
+  // ---------------- motors ----------------
+  function calcMotors() {
+    var ins = $('mo-ins').value, oth = num($('mo-oth').value), st = [], rows = '';
+    var fls = S.motors.map(function (m) {
+      var fl = num(m.fl) || E.motorI(m.hp, m.v, m.k, m.pf, m.eff);
+      if (!isFinite(fl)) fl = 0; // blank volts / pf / eff: no current until filled in
+      var w = E.pickWire(fl * 1.25, ins), b = Math.max(15, E.stdNotOver(fl * 2.5));
+      rows += '<tr><td>' + esc(m.n) + '</td><td class="n">' + f(m.hp) + '</td><td class="n">' + f(fl) + '</td><td class="n">' + f(fl * 1.25) + '</td><td>' + (w ? (+m.k >= 1.73 ? 3 : 2) + ' – ' + E.sz(w) + ' mm² ' + ins : 'beyond table') + '</td><td class="n">' + f(fl * 2.5) + '</td><td>' + b + ' AT</td><td>' + (w ? E.conduitName(E.conduit(+m.k >= 1.73 ? [w, w, w] : [w, w], ins)) : '—') + '</td></tr>';
+      st.push(esc(m.n) + ': I = ' + (num(m.fl) ? f(fl) + ' A (nameplate / Table 4-7)' : f(m.hp) + ' × 746 ÷ (' + m.k + ' × ' + m.v + ' × ' + m.pf + ' × ' + m.eff + ') = ' + f(fl) + ' A') + '; wire at 125 % = ' + f(fl * 1.25) + ' A; protection 250 % = ' + f(fl * 2.5) + ' A → ' + b + ' AT');
+      return fl;
+    });
+    $('moTable').innerHTML = '<table><thead><tr><th>Motor</th><th>hp</th><th>FLC A</th><th>125 % A</th><th>Branch wire</th><th>250 % A</th><th>Protection</th><th>Conduit</th></tr></thead><tbody>' + rows + '</tbody></table>';
+    if (!fls.some(function (x) { return x > 0; })) { $('mo-res').innerHTML = ''; $('mo-steps').innerHTML = '<li>Add a motor with hp, volts, power factor and efficiency — or its nameplate full-load current.</li>'; return; }
+    var g = E.motorFeeder(fls, ins, oth);
+    st.push('Feeder: 125 % × ' + f(g.big) + ' A (largest) + others' + (oth ? ' + ' + f(oth) + ' A other load' : '') + ' = ' + f(g.feeder) + ' A');
+    st.push('Feeder wire (Table 4-2, 80 % of ampacity): 3 – ' + (g.wire ? E.wireName(g.wire, ins) : 'beyond Table 4-2 — use parallel conductors'));
+    st.push('Feeder protection: 250 % × ' + f(g.big) + ' A + others = ' + f(g.ocpd) + ' A → ' + g.breaker + ' AT (nearest standard not exceeding, Table 4-1)');
+    $('mo-res').innerHTML = [[f(g.feeder), 'A feeder current', 'tot'], [g.wire ? E.sz(g.wire) + ' mm²' : '—', ins + ' feeder'], [g.breaker + ' AT', 'feeder protection'], [E.conduitName(g.conduit), 'feeder conduit']]
+      .map(function (s) { return '<div class="stat ' + (s[2] || '') + '"><div class="v">' + s[0] + '</div><div class="u">' + s[1] + '</div></div>'; }).join('');
+    $('mo-steps').innerHTML = st.map(function (s) { return '<li>' + s + '</li>'; }).join('');
+  }
+  $('mo-ins').onchange = calcMotors; $('mo-oth').oninput = calcMotors;
+
+  // ---------------- voltage drop ----------------
+  function calcV() {
+    var W = num($('v-w').value), V = num($('v-v').value), R = num($('v-r').value), I = V ? W / V : 0, r = E.vdrop(I, R, V);
+    var w2 = V * 2, I2 = w2 ? W / w2 : 0, r2v = E.vdrop(I2, R, w2);
+    $('v-res').innerHTML = [[f(I), 'A current'], [f(r.vd), 'V voltage drop'], [f(r.pct) + ' %', 'drop of supply', r.pct > 5 ? '' : 'tot'], [f(r.loss, 0), 'W power loss']]
+      .map(function (s) { return '<div class="stat ' + (s[2] || '') + '"><div class="v">' + s[0] + '</div><div class="u">' + s[1] + '</div></div>'; }).join('');
+    $('v-steps').innerHTML = ['I = P ÷ V = ' + f(W) + ' ÷ ' + f(V) + ' = ' + f(I) + ' A',
+      'Wire to carry it without overheating (Table 4-2, 80 %): ' + (E.pickWire(I) ? E.wireName(E.pickWire(I)) : 'beyond table'),
+      'Voltage drop = I × R = ' + f(I) + ' × ' + f(R) + ' = ' + f(r.vd) + ' V = ' + f(r.pct) + ' % of ' + f(V) + ' V',
+      'Power loss = I²R = ' + f(r.loss, 1) + ' W',
+      'At ' + f(w2) + ' V the same load draws ' + f(I2) + ' A: drop ' + f(r2v.vd) + ' V = ' + f(r2v.pct) + ' %, loss ' + f(r2v.loss, 1) + ' W — higher voltage, smaller wire, less loss.'
+    ].map(function (s) { return '<li>' + esc(s) + '</li>'; }).join('');
+  }
+  ['v-w', 'v-v', 'v-r'].forEach(function (id) { $(id).addEventListener('input', calcV); });
+
+  // ---------------- book tables ----------------
+  $('tb41').innerHTML = '<table><tr><th>Rating (A)</th><th>Non-continuous max</th><th>Continuous max</th></tr>' +
+    E.STD.map(function (a) { return '<tr><td class="n">' + a + '</td><td class="n">' + f(a * 0.8, 0) + '</td><td class="n">' + f(a * 0.4, 0) + '</td></tr>'; }).join('') + '</table>';
+  $('tb43').innerHTML = '<table><tr><th>Occupancy</th><th>W / sq.m</th></tr>' + Object.keys(E.OCC).map(function (k) { return '<tr><td>' + esc(k) + '</td><td class="n">' + E.OCC[k] + '</td></tr>'; }).join('') + '</table>';
+  $('tb42').innerHTML = '<table><tr><th>Size mm²</th>' + E.SIZES.map(function (s) { return '<th>' + s + '</th>'; }).join('') + '</tr>' +
+    ['TW', 'THW'].map(function (t) { return '<tr><td>' + t + (t === 'TW' ? ' 60 °C' : ' 75 °C') + '</td>' + E.AMP[t].map(function (a) { return '<td class="n">' + a + '</td>'; }).join('') + '</tr>'; }).join('') + '</table>';
+  var trow = function (lbl, arr) { return '<tr><td>' + lbl + '</td>' + E.TRADE.map(function (_, i) { return '<td class="n">' + (arr[i] || '') + '</td>'; }).join('') + '</tr>'; };
+  $('tb41a').innerHTML = '<table><tr><th>mm² \\ conduit mm</th>' + E.TRADE.map(function (d) { return '<th>' + (d === 15 ? '15 (13)' : d) + '</th>'; }).join('') + '</tr>' +
+    Object.keys(E.FILL.TW).map(function (s) { return trow(s, E.FILL.TW[s]); }).join('') + Object.keys(E.BIG).sort(function (a, b) { return a - b; }).map(function (s) { return trow(s, E.BIG[s]); }).join('') + '</table>';
+  $('tb6').innerHTML = '<table><tr><th>Coefficient of utilization</th><th>cu</th></tr>' + Object.keys(E.CU).map(function (k) { return '<tr><td>' + k + '</td><td class="n">' + E.CU[k] + '</td></tr>'; }).join('') +
+    '<tr><th>Maintenance factor</th><th>mf</th></tr>' + Object.keys(E.MF).map(function (k) { return '<tr><td>' + k + '</td><td class="n">' + E.MF[k].toFixed(2) + '</td></tr>'; }).join('') +
+    '<tr><th>Distribution</th><th>S/MH</th></tr>' + Object.keys(E.SMH).map(function (k) { return '<tr><td>' + k + '</td><td class="n">' + E.SMH[k].toFixed(2) + '</td></tr>'; }).join('') + '</table>';
+  $('tb53').innerHTML = '<table><tr><th>Lamp</th><th>Watts</th><th>Initial lumens</th><th>lm / W</th></tr>' + Object.keys(E.LAMPS).filter(function (k) { return !E.LAMPS[k].led; }).map(function (k) { var l = E.LAMPS[k]; return '<tr><td>' + k + '</td><td class="n">' + l.w + '</td><td class="n">' + f(l.lm, 0) + '</td><td class="n">' + f(l.lm / l.w, 0) + '</td></tr>'; }).join('') + '</table>';
+
+  // ---------------- DXF export: AutoCAD R12 ASCII, 1 drawing unit = 1 metre, one layer per kind ----------------
+  function dxf(P) {
+    var out = ['0', 'SECTION', '2', 'ENTITIES'], seen = {}, ox = 0;
+    var mx = Math.min.apply(null, P.rooms.map(function (r) { return r.x; })), my = Math.min.apply(null, P.rooms.map(function (r) { return r.y; }));
+    var W = Math.max.apply(null, P.rooms.map(function (r) { return r.x + r.L; })) - mx, H = Math.max.apply(null, P.rooms.map(function (r) { return r.y + r.W; })) - my;
+    var r3 = function (v) { return Math.round(v * 1000) / 1000; };
+    var X = function (v) { return r3(v - mx + ox); }, Y = function (v) { return r3(-(v - my)); };      // plan y runs down, DXF y runs up
+    var ascii = function (s) { return String(s).replace(/½/g, '1/2').replace(/″/g, '"').replace(/×/g, 'x').replace(/²/g, '2').replace(/[—–]/g, '-').replace(/[^\x20-\x7E]/g, '?'); };
+    function put(type, layer, color, pairs) { out.push('0', type, '8', layer, '62', String(color)); for (var i = 0; i < pairs.length; i += 2) out.push(String(pairs[i]), String(pairs[i + 1])); }
+    function line(l, c, x1, y1, x2, y2) { put('LINE', l, c, [10, X(x1), 20, Y(y1), 11, X(x2), 21, Y(y2)]); }
+    function circle(l, c, x, y, r) { put('CIRCLE', l, c, [10, X(x), 20, Y(y), 40, r]); }
+    function arc(l, c, x, y, r, a0, a1) { put('ARC', l, c, [10, X(x), 20, Y(y), 40, r3(r), 50, a0, 51, a1]); }
+    function text(l, c, x, y, h, s, mid) { var p = [10, X(x), 20, Y(y), 40, h, 1, ascii(s)]; if (mid) p.push(72, 1, 11, X(x), 21, Y(y)); put('TEXT', l, c, p); }
+    P.floors.forEach(function (fl, fi) {
+      ox = fi * (W + 4);
+      text('TEXT', 7, mx, my - 1, 0.35, (P.two ? flName(fl).toUpperCase() + ' - ' : '') + 'LIGHTING & POWER LAYOUT - ' + (S.prj || ''));
+      P.rooms.forEach(function (r) {
+        if (r.fl !== fl) return;
+        [['h', r.y, r.x, r.x + r.L], ['h', r.y + r.W, r.x, r.x + r.L], ['v', r.x, r.y, r.y + r.W], ['v', r.x + r.L, r.y, r.y + r.W]].forEach(function (e) {
+          var segs = [[e[2], e[3]]];
+          if (!r.out) P.ops.forEach(function (q) { if (q.fl === fl && onLine(q, e[0], e[1])) segs = cut(segs, q.a, q.b); }); // gaps for doors and windows
+          segs.forEach(function (g) {
+            var k = [fl, e[0], r3(e[1]), r3(g[0]), r3(g[1])].join();                                   // shared walls once
+            if (seen[k]) return; seen[k] = 1;
+            if (e[0] === 'h') line(r.out ? 'OUTDOOR' : 'WALLS', r.out ? 8 : 7, g[0], e[1], g[1], e[1]); else line(r.out ? 'OUTDOOR' : 'WALLS', r.out ? 8 : 7, e[1], g[0], e[1], g[1]);
+          });
+        });
+        text('TEXT', 7, r.x + r.L / 2, r.y + r.W / 2, 0.25, r.n.toUpperCase(), true);
+        text('TEXT', 8, r.x + r.L / 2, r.y + r.W / 2 + 0.35, 0.16, f(r.L) + ' x ' + f(r.W) + ' m', true);
+      });
+      P.ops.forEach(function (q) {
+        if (q.fl !== fl) return;
+        var dir = inward(q.o, q.c, P.rooms[q.ri]), w = q.b - q.a;
+        if (q.kind === 'win') [-0.05, 0, 0.05].forEach(function (d) { if (q.o === 'h') line('WINDOWS', 5, q.a, q.c + d, q.b, q.c + d); else line('WINDOWS', 5, q.c + d, q.a, q.c + d, q.b); });
+        else if (q.o === 'h') { line('DOORS', 30, q.a, q.c, q.a, q.c + dir * w); arc('DOORS', 30, q.a, q.c, w, dir > 0 ? 270 : 0, dir > 0 ? 360 : 90); }
+        else { line('DOORS', 30, q.c, q.a, q.c + dir * w, q.a); arc('DOORS', 30, q.c, q.a, w, dir > 0 ? 270 : 180, dir > 0 ? 360 : 270); }
+      });
+      P.lights.forEach(function (p) { if (p.fl !== fl) return; circle('LIGHTS', 2, p.x, p.y, 0.15); line('LIGHTS', 2, p.x - 0.1, p.y - 0.1, p.x + 0.1, p.y + 0.1); line('LIGHTS', 2, p.x - 0.1, p.y + 0.1, p.x + 0.1, p.y - 0.1); });
+      P.cos.forEach(function (p) {
+        if (p.fl !== fl) return;
+        circle('OUTLETS', 4, p.x, p.y, 0.12); line('OUTLETS', 4, p.x - 0.07, p.y - 0.04, p.x + 0.07, p.y - 0.04); line('OUTLETS', 4, p.x - 0.07, p.y + 0.04, p.x + 0.07, p.y + 0.04);
+        if (p.gf) text('OUTLETS', 4, p.x + 0.15, p.y - 0.15, 0.12, p.wp ? 'WP-GFCI' : 'GFCI');
+      });
+      P.sws.forEach(function (p) { if (p.fl === fl && P.rooms[p.ri].lu.got) text('SWITCHES', 6, p.x, p.y, 0.2, 'S', true); });
+      var pn = fl === 1 ? P.panel : P.subs[fl];
+      if (pn) {
+        [[-0.15, -0.25, 0.15, -0.25], [0.15, -0.25, 0.15, 0.25], [0.15, 0.25, -0.15, 0.25], [-0.15, 0.25, -0.15, -0.25]].forEach(function (s) { line('PANEL', 1, pn.x + s[0], pn.y + s[1], pn.x + s[2], pn.y + s[3]); });
+        text('PANEL', 1, pn.x + 0.25, pn.y, 0.2, fl === 1 ? (Object.keys(P.subs).length ? 'LP-1' : 'LP') : 'LP-' + fl);
+      }
+      P.circuits.forEach(function (c, i) {
+        if (c.fl !== fl || !c.items.length) return;
+        var cur = c.pn === 1 ? P.panel : P.subs[c.pn], col = i % 6 + 1, lay = 'CKT-' + (i + 1);
+        c.items.forEach(function (it) { line(lay, col, cur.x, cur.y, it.x, cur.y); line(lay, col, it.x, cur.y, it.x, it.y); cur = it; });
+        text(lay, col, c.items[0].x + 0.2, c.items[0].y - 0.2, 0.16, String(i + 1));
+      });
+    });
+    // schedule of loads as text under the ground floor, like a drawing sheet
+    ox = 0;
+    var y0 = my + H + 1.5, row = function (k, s) { text('SCHEDULE', 7, mx, y0 + k * 0.35, 0.2, s); };
+    row(0, 'SCHEDULE OF LOADS - 230 V, 1-PH' + (P.svc ? ', MAIN ' + (P.svc.breaker || '?') + ' AT 2P' : ''));
+    P.circuits.forEach(function (c, i) {
+      row(i + 1, (i + 1) + '  ' + c.desc + (Object.keys(P.feeds).length ? ' [LP-' + c.pn + ']' : '') + '   ' + f(c.r.W, 0) + ' W  ' + f(c.r.I) + ' A  ' + (c.r.breaker || '?') + ' AT 2P  ' + wtxt(c.r.wire, c.r.breaker) + '  ' + E.conduitName(c.cd) + (c.vd != null ? '  VD ' + f(c.vd) + '%' : ''));
+    });
+    if (P.svc) row(P.circuits.length + 1, 'Service: ' + wtxt(P.svc.wire, null, S.svc === '3' ? 3 : 2) + ' in ' + E.conduitName(P.svc.conduit) + ' conduit, I = ' + f(P.svc.I) + ' A' + (P.svc.fc ? ', ' + P.svc.fc.kA + ' kA available -> ' + P.svc.fc.kaic + ' kAIC' : ''));
+    out.push('0', 'ENDSEC', '0', 'EOF');
+    return out.join('\r\n');
+  }
+  $('dxfP').onclick = function () {
+    var P = LAST.P;
+    if (!P || !P.rooms.length) { $('pMsg').textContent = 'Add rooms first'; return; }
+    var a = document.createElement('a');
+    a.href = URL.createObjectURL(new Blob([dxf(P)], { type: 'application/dxf' }));
+    a.download = (S.prj || 'electrical-layout').replace(/[^\w-]+/g, '-').replace(/^-|-$/g, '') + '.dxf';
+    document.body.appendChild(a); a.click(); a.remove();
+    setTimeout(function () { URL.revokeObjectURL(a.href); }, 1000);
+    $('pMsg').textContent = 'DXF saved — 1 unit = 1 m, one layer per item';
+  };
+
+  // ---------------- save / open / new project (a .json file on the user's computer) ----------------
+  function cleanNum(v) { return v === '' || v == null || !isFinite(+v) ? '' : +v; }
+  function loadProject(d) { // trust boundary: keep only known fields, coerce types
+    if (!d || typeof d !== 'object' || !Array.isArray(d.rooms)) throw new Error('This is not an Electrical Estimator project file.');
+    var n = JSON.parse(JSON.stringify(DEF)), str = function (v, dv) { return typeof v === 'string' ? v.slice(0, 120) : dv; };
+    ['prj', 'owner', 'loc'].forEach(function (k) { n[k] = str(d[k], ''); });
+    if (d.svc === '2' || d.svc === '3') n.svc = d.svc;
+    if (d.ins === 'TW' || d.ins === 'THW') n.ins = d.ins;
+    if (d.method === 'opt' || d.method === 'flat') n.method = d.method;
+    if (E.LAMPS[d.lamp]) n.lamp = d.lamp;
+    ['lamps', 'cu', 'mf', 'ceil', 'feed', 'labor'].forEach(function (k) { if (num(d[k])) n[k] = +d[k]; });
+    if ([30, 40, 50, 60, 70].indexOf(+d.amb) >= 0) n.amb = String(+d.amb);
+    ['kva', 'z'].forEach(function (k) { if (num(d[k])) n[k] = +d[k]; });
+    n.lp2 = d.lp2 ? '1' : ''; n.egc = d.egc === '0' ? '0' : '1'; n.vf = flOf(d.vf);
+    n.rooms = d.rooms.filter(function (r) { return r && typeof r === 'object'; }).slice(0, 200).map(function (r) {
+      return { n: str(r.n, 'Room'), fl: flOf(r.fl), L: cleanNum(r.L), W: cleanNum(r.W), t: LUXK.indexOf(r.t) >= 0 ? r.t : 'Bedroom',
+        d: cleanNum(r.d), wn: cleanNum(r.wn), x: cleanNum(r.x), y: cleanNum(r.y) };
+    });
+    if (Array.isArray(d.apps)) n.apps = d.apps.filter(Boolean).slice(0, 100).map(function (a) {
+      return { n: str(a.n, 'Appliance'), k: KINDS[a.k] ? a.k : 'app', w: cleanNum(a.w), run: cleanNum(a.run), fl: flOf(a.fl) };
+    });
+    if (Array.isArray(d.motors)) n.motors = d.motors.filter(Boolean).slice(0, 100).map(function (m) {
+      return { n: str(m.n, 'Motor'), hp: cleanNum(m.hp), v: cleanNum(m.v), k: [1, 2, 1.73, 3].indexOf(+m.k) >= 0 ? +m.k : 1.73, pf: cleanNum(m.pf), eff: cleanNum(m.eff), fl: cleanNum(m.fl) };
+    });
+    var okPt = function (p) { return p && isFinite(+p.x) && isFinite(+p.y) ? { x: +p.x, y: +p.y } : null; };
+    if (okPt(d.panel)) n.panel = okPt(d.panel);
+    var pp = d.panels && typeof d.panels === 'object' ? d.panels : d.panel2 ? { 2: d.panel2 } : {};
+    Object.keys(pp).forEach(function (k) { if (+k >= 2 && +k <= MAXFL && okPt(pp[k])) (n.panels = n.panels || {})[+k] = okPt(pp[k]); });
+    if (d.prices && typeof d.prices === 'object') Object.keys(d.prices).forEach(function (k) { if (/^\w{1,12}$/.test(k) && isFinite(+d.prices[k])) n.prices[k] = +d.prices[k]; });
+    S = n; save(); syncInputs(); roomRows(); appRows(); moRows(); calcAll(); calcMotors();
+  }
+  $('saveP').onclick = function () {
+    var a = document.createElement('a');
+    a.href = URL.createObjectURL(new Blob([JSON.stringify(S, null, 1)], { type: 'application/json' }));
+    a.download = (S.prj || 'electrical-project').replace(/[^\w-]+/g, '-').replace(/^-|-$/g, '') + '.electrical.json';
+    document.body.appendChild(a); a.click(); a.remove();
+    setTimeout(function () { URL.revokeObjectURL(a.href); }, 1000);
+  };
+  $('openP').onchange = function () {
+    var file = this.files[0], inp = this; if (!file) return;
+    file.text().then(function (t) {
+      try { loadProject(JSON.parse(t)); $('pMsg').textContent = 'Opened ' + file.name; }
+      catch (e) { $('pMsg').textContent = '⚠ ' + (e instanceof SyntaxError ? 'That file is not valid JSON.' : e.message); }
+      inp.value = '';
+    });
+  };
+  $('newP').onclick = function () {
+    if (!confirm('Start a new project from the sample house? Save first if you want to keep this one.')) return;
+    loadProject(JSON.parse(JSON.stringify(DEF))); $('pMsg').textContent = 'New project started';
+  };
+
+  roomRows(); appRows(); moRows();
+  calcAll(); calcLight(); calcMotors(); calcV();
+})();
+</script>
+
+</body>
+</html>
