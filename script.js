@@ -8,6 +8,51 @@ window.addEventListener("scroll", () => {
 });
 document.getElementById("year").textContent = new Date().getFullYear();
 
+const portfolioVisitCount = document.getElementById("portfolioVisitCount");
+const portfolioVisitStatus = portfolioVisitCount?.closest(".footer-visits");
+const isHostedPortfolio = window.location.hostname === "engr-sam-jhr.github.io" &&
+  /^\/Jennifer-Rebadeo-Portfolio(?:\/|$)/.test(window.location.pathname);
+if (portfolioVisitCount && portfolioVisitStatus && isHostedPortfolio) {
+  portfolioVisitStatus.dataset.state = "loading";
+  portfolioVisitStatus.setAttribute("aria-busy", "true");
+  portfolioVisitCount.textContent = "Loading…";
+
+  const goatCounterScript = document.createElement("script");
+  goatCounterScript.src = "https://gc.zgo.at/count.js";
+  goatCounterScript.async = true;
+  goatCounterScript.dataset.goatcounter = "https://jhr-engr-sam.goatcounter.com/count";
+  goatCounterScript.addEventListener("error", () => {
+    console.error("GoatCounter could not load; this page view may not be recorded.");
+  }, { once: true });
+  document.head.append(goatCounterScript);
+
+  fetch("https://jhr-engr-sam.goatcounter.com/counter/TOTAL.json", {
+    headers: { Accept: "application/json" },
+    cache: "no-store"
+  })
+    .then(response => {
+      if (!response.ok) {
+        throw new Error(`GoatCounter returned HTTP ${response.status}.`);
+      }
+      return response.json();
+    })
+    .then(data => {
+      if (typeof data.count !== "string" || !data.count.trim()) {
+        throw new TypeError("GoatCounter returned an invalid total.");
+      }
+      portfolioVisitCount.textContent = data.count;
+      portfolioVisitStatus.dataset.state = "loaded";
+    })
+    .catch(error => {
+      console.error("Could not load the portfolio page-view total:", error);
+      portfolioVisitCount.textContent = "Unavailable";
+      portfolioVisitStatus.dataset.state = "error";
+    })
+    .finally(() => {
+      portfolioVisitStatus.removeAttribute("aria-busy");
+    });
+}
+
 const menuToggle = document.getElementById("menuToggle");
 const mainNav = document.getElementById("mainNav");
 menuToggle.addEventListener("click", () => {

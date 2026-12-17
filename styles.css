@@ -99,3 +99,10 @@
 .tool-body .button{align-self:flex-start}
 @media(max-width:900px){.tool-grid{grid-template-columns:1fr}}
 :root{--sans:"Helvetica Neue",Helvetica,Arial,sans-serif}
+.footer-meta{display:flex;align-items:center;gap:24px}
+.footer-meta>span{font:9px var(--mono);color:var(--muted)}
+.footer-visits{display:inline-flex;align-items:baseline;gap:8px;white-space:nowrap}
+.footer-visits__label{font:8px var(--mono);letter-spacing:1px;color:var(--blue)}
+.footer-visits__count{color:var(--text);font-variant-numeric:tabular-nums}
+.footer-visits[data-state="error"] .footer-visits__count{color:var(--muted)}
+@media(max-width:650px){.footer-inner{gap:12px}.footer-meta{order:3;width:100%;justify-content:space-between;gap:12px;flex-wrap:wrap}}
