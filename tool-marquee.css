@@ -77,29 +77,30 @@
   letter-spacing: -0.08em;
 }
 
-.tool-marquee__mark--autocad {
-  color: #e97575;
-}
-
-.tool-marquee__mark--staad,
-.tool-marquee__mark--revit {
+.tool-marquee__mark--staad {
   color: var(--blue);
 }
 
-.tool-marquee__mark--sketchup {
-  color: #e5a078;
+.tool-marquee__logo-plate {
+  display: inline-flex;
+  box-sizing: border-box;
+  height: 40px;
+  flex: 0 0 auto;
+  align-items: center;
+  justify-content: center;
+  padding: 4px 8px;
+  border: 1px solid rgba(0, 0, 0, 0.06);
+  border-radius: 3px;
+  background: #fff;
 }
 
-.tool-marquee__mark--planswift {
-  color: #a4ca8b;
-}
-
-.tool-marquee__mark--etabs {
-  color: #c99be8;
-}
-
-.tool-marquee__mark--movein {
-  color: #76c9be;
+.tool-marquee__logo {
+  display: block;
+  width: auto;
+  height: auto;
+  max-width: 110px;
+  max-height: 28px;
+  object-fit: contain;
 }
 
 .tool-marquee__microsoft-mark {
@@ -193,9 +194,26 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
+  .tool-marquee__viewport {
+    overflow: visible;
+    mask-image: none;
+  }
+
   .tool-marquee__track {
+    display: block;
+    width: 100%;
     animation: none;
     transform: none;
+  }
+
+  .tool-marquee__group {
+    width: 100%;
+    flex-wrap: wrap;
+    justify-content: flex-start;
+  }
+
+  .tool-marquee__group[aria-hidden="true"] {
+    display: none;
   }
 
   .tool-marquee__toggle {
