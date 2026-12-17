@@ -9,6 +9,20 @@
   background: var(--bg);
 }
 
+.tool-marquee + .hero {
+  padding-top: 24px;
+}
+
+.tool-marquee + .hero .hero-copy {
+  padding-top: 0;
+}
+
+@media (max-width: 650px) {
+  .tool-marquee + .hero {
+    padding-top: 20px;
+  }
+}
+
 .tool-marquee__sr-only {
   position: absolute;
   width: 1px;
