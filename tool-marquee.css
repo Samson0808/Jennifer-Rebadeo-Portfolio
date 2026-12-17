@@ -64,23 +64,6 @@
   white-space: nowrap;
 }
 
-.tool-marquee__mark {
-  display: inline-flex;
-  width: 26px;
-  height: 26px;
-  flex: 0 0 26px;
-  align-items: center;
-  justify-content: center;
-  border: 1px solid currentColor;
-  border-radius: 4px;
-  font: 700 12px/1 "DM Mono", monospace;
-  letter-spacing: -0.08em;
-}
-
-.tool-marquee__mark--staad {
-  color: var(--blue);
-}
-
 .tool-marquee__logo-plate {
   display: inline-flex;
   box-sizing: border-box;
